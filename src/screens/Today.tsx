@@ -5,6 +5,7 @@ import { hoursThisWeek, studyStreak, type Session } from "../lib/engine";
 import { Badge, Bar, Card, Dot, Icon, fmtH } from "../components/ui";
 import { LogSheet, type LogPreset } from "../components/LogSheet";
 import { AppsLink } from "../components/Tools";
+import { ShiftNotice } from "../components/ShiftNotice";
 
 export function Today() {
   const { data, plan, today } = useStore();
@@ -131,6 +132,7 @@ export function Today() {
           ))}
         </section>
 
+        <ShiftNotice />
         {plan.totals.workload > 0 &&
           (shortfall > 0 ? (
             <div role="status" className="bg-[#FEE2E2] text-[#7F1D1D] rounded-xl px-3 py-2.5 text-[13px] font-semibold flex gap-2 items-start">

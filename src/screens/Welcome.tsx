@@ -21,6 +21,14 @@ const COPY = {
     cta: "Try it free: add my first assignment",
     next: "cc",
   },
+  balance: {
+    name: "Student Balance",
+    title: "Balance your shifts, your money and your studies.",
+    body: "Plan your shifts and see your pay worked out, track spending and savings, and check that work still leaves time to study.",
+    points: ["Shift pay worked out for you, breaks and night shifts included", "Budgets and savings goals that update as you go", "Warnings when work squeezes out study time"],
+    cta: "Try it free: set up in under 10 minutes",
+    next: "sb",
+  },
 } as const;
 
 export function Welcome({ product = "exam-rescue" }: { product?: keyof typeof COPY }) {
@@ -58,7 +66,7 @@ export function Welcome({ product = "exam-rescue" }: { product?: keyof typeof CO
           </button>
           <p className="m-0 text-[13px] text-[#CBD5E1] text-center">Free for {TRIAL_DAYS} days · no card needed</p>
           {!DEMO_MODE && (
-            <button onClick={() => { setNextRoute(c.next === "cc" ? "cc" : null); setSignIn("existing"); }} className="h-[52px] rounded-2xl border border-[#475569] text-white font-semibold text-[15px] mt-2">
+            <button onClick={() => { setNextRoute(c.next === "setup/exams" ? null : c.next); setSignIn("existing"); }} className="h-[52px] rounded-2xl border border-[#475569] text-white font-semibold text-[15px] mt-2">
               I already have an account
             </button>
           )}
@@ -66,9 +74,11 @@ export function Welcome({ product = "exam-rescue" }: { product?: keyof typeof CO
         <p className="mt-5 text-xs text-[#94A3B8] text-center">
           {DEMO_MODE ? "Demo mode: your data is saved in this browser only." : "One Clutch Up! account for every tool. Sign in with email or Google."}
         </p>
-        <a href={product === "coursework" ? "#/" : "#/cc"} className="mt-3 text-xs text-[#93C5FD] text-center font-semibold">
-          {product === "coursework" ? "Looking for Exam Rescue, the revision planner?" : "Need help with assignments? See Coursework Command"}
-        </a>
+        <p className="mt-3 text-xs text-[#93C5FD] text-center font-semibold flex flex-wrap justify-center gap-x-3 gap-y-1">
+          {product !== "exam-rescue" && <a href="#/" className="text-[#93C5FD]">Exam Rescue: revision planner</a>}
+          {product !== "coursework" && <a href="#/cc" className="text-[#93C5FD]">Coursework Command: assignments</a>}
+          {product !== "balance" && <a href="#/sb" className="text-[#93C5FD]">Student Balance: work and money</a>}
+        </p>
       </div>
       <SignInSheet mode={signIn} onClose={() => setSignIn(null)} />
     </div>

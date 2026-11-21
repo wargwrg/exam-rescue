@@ -40,9 +40,35 @@ describe("payment reference", () => {
     expect(parseReference(`${u}__coursework`)).toEqual({ userId: u, product: "coursework" });
   });
   it("rejects unknown products and junk", () => {
-    expect(parseReference(`${u}__balance`)).toBeNull();
+    expect(parseReference(`${u}__balance`)).toEqual({ userId: u, product: "balance" });
+    expect(parseReference(`${u}__bundle-all`)).toEqual({ userId: u, product: "bundle-all" });
+    expect(parseReference(`${u}__bundle-everything`)).toBeNull();
     expect(parseReference("not-a-user")).toBeNull();
     expect(parseReference(null)).toBeNull();
     expect(parseReference(`${u}x`)).toBeNull();
+  });
+});
+
+import { GRANTS } from "../api/stripe-webhook";
+import { OFFER_TOOLS, optionsFor, bundleUpsell, PRICES } from "../src/lib/pricing";
+describe("pricing and bundles", () => {
+  it("webhook grants match what the app sells", () => {
+    expect(Object.fromEntries(Object.entries(GRANTS).map(([k, v]) => [k, [...v]]))).toEqual(OFFER_TOOLS);
+  });
+  it("new student: All Access is recommended, with the saving shown", () => {
+    const o = optionsFor([]);
+    expect(o[0].offer.id).toBe("bundle-all");
+    expect(o[0].recommended).toBe(true);
+    expect(o[0].saving).toBeCloseTo(3 * PRICES.single - PRICES.all, 2);
+  });
+  it("owns Exam Rescue: the two-tool bundle for the other two is recommended", () => {
+    const o = optionsFor(["exam-rescue"]);
+    expect(o[0].offer.id).toBe("bundle-cw-sb");
+    expect(o.find((x) => x.offer.id === "bundle-all")?.renews).toEqual(["exam-rescue"]);
+    expect(bundleUpsell("coursework", ["exam-rescue"])?.offer.id).toBe("bundle-cw-sb");
+  });
+  it("owns two tools: the single remaining tool is recommended; owns all: nothing to buy", () => {
+    expect(optionsFor(["exam-rescue", "coursework"])[0].offer.id).toBe("balance");
+    expect(optionsFor(["exam-rescue", "coursework", "balance"])).toEqual([]);
   });
 });

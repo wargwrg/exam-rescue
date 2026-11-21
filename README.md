@@ -4,7 +4,8 @@ One web app, one account, several tools:
 
 - **Exam Rescue** (`#/today`): students add their exams, topics and free time, and the app plans every study session until their last exam, then re-plans as they log progress.
 - **Coursework Command** (`#/cc`): assignments, deadlines and milestones, planned automatically before each deadline. When a student also uses Exam Rescue, both plans share the same study hours with no double-booking.
-- **Clutch Up! home** (`#/hub`): every tool, the account, and billing for each product.
+- **Student Balance** (`#/sb`): work shifts and pay, income, expenses, budgets, savings goals, a work–study balance check and a "what if I work more or less?" calculator.
+- **Clutch Up! home** (`#/hub`): every tool, the account, billing and bundles.
 
 It runs in two modes:
 
@@ -78,6 +79,31 @@ The student enters the code on the Unlock screen and gets a year of access. Each
 - Priority score: 35% deadline urgency, 35% time pressure, 15% importance, 15% behind schedule. Critical ≥ 65 (or overdue, due within a day, or won't fit), High ≥ 45, Medium ≥ 25.
 - Shared time with Exam Rescue (`src/lib/cw/shared.ts`): coursework uses spare time first; if a deadline still won't fit, it can use up to 50% of a day (changeable in Settings), then Exam Rescue re-plans its revision into the remaining hours and shows its usual warning.
 
+## Student Balance
+
+**Database:** `supabase/balance.sql` (already applied). One `balance` row per student (jobs, shifts, payments, expenses, budgets, goals, recurring costs, commitments, settings as JSON), readable and writable only by that student. Manual tracking only: no bank details are stored or requested. `start_product_trial('balance')` starts the 3-day trial.
+
+**How the numbers work** (details at the top of `src/lib/sb/engine.ts`):
+- A shift whose end time is earlier than its start ends the next day. Paid hours = length − unpaid break. Gross pay = paid hours × rate (the shift's own rate, or the job's). Everything is labelled gross; the optional take-home estimate uses the student's own deduction %, never built-in tax rules.
+- Savings contributions are transfers, not spending, and each belongs to one goal. A recurring bill only becomes spending when marked paid (one expense is recorded and its next date moves on), so it's never counted twice.
+- Work–study balance: usable hours = 24 − sleep − personal time per day. Work (overnight shifts split across days), classes, other commitments and planned study are compared with that: Balanced ≤ 85%, Tight ≤ 100%, Overloaded above.
+- "Plan study around my shifts" (off by default): Exam Rescue and Coursework Command get a daily study limit of what's left after shifts and classes. Those planners work in hours per day, not clock times, so this limits daily totals; it doesn't place sessions at specific times. Plans re-plan automatically and show a note.
+
+## Prices and bundles
+
+All prices and Payment Links are set in Vercel environment variables (see `src/lib/pricing.ts`); nothing is hard-coded:
+
+| Variable | Default | What |
+|---|---|---|
+| `VITE_PRICE_SINGLE` | 14.99 | one tool |
+| `VITE_PRICE_TWO` | 24.99 | any two tools |
+| `VITE_PRICE_ALL` | 29.99 | all three |
+| `VITE_PASS_MONTHS` | 12 | pass length shown to students |
+| `VITE_SB_CHECKOUT_URL` | – | Student Balance Payment Link (redirect: `#/sb/paid`) |
+| `VITE_BUNDLE_ER_CW_URL`, `VITE_BUNDLE_ER_SB_URL`, `VITE_BUNDLE_CW_SB_URL`, `VITE_BUNDLE_ALL_URL` | – | bundle Payment Links (redirect: `#/hub/paid`) |
+
+An offer without a Payment Link shows "Not on sale yet". The webhook reads the offer from the payment reference (`<user id>__bundle-all`, etc.) and unlocks each tool in it for 365 days (`GRANTS` in `api/stripe-webhook.ts`). The hub recommends the cheapest option that covers exactly the tools the student doesn't own yet.
+
 ## Running it on your computer (optional)
 
 ```bash
@@ -97,7 +123,10 @@ npm test         # runs the planner and payment tests
 | `api/stripe-webhook.ts` | Unlocks accounts after a Stripe payment. |
 | `src/lib/cw/` | Coursework Command: data types, milestone templates, planning engine, shared time with Exam Rescue. |
 | `src/cw/` | Coursework Command screens (setup, dashboard, assignments, calendar, settings, unlock). |
-| `src/screens/Hub.tsx` | Clutch Up! home: tools, account and billing. |
+| `src/lib/sb/` | Student Balance: data types and all money/time calculations. |
+| `src/sb/` | Student Balance screens. |
+| `src/lib/pricing.ts` | Prices, bundles and which offer is best for each student. |
+| `src/screens/Hub.tsx` | Clutch Up! home: tools, account, billing and bundles. |
 | `supabase/coursework.sql` | Coursework and per-product access tables and security rules. |
 | `tests/` | Automated tests (engine vs spreadsheet, 300 random schedules, coursework scenarios and 150 random workloads, webhook security). |
 

@@ -1,20 +1,21 @@
-// Storage + login.
+// Storage + login for every Clutch Up! tool.
 // If VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set, accounts and data live in
 // Supabase. Otherwise the app runs in DEMO MODE and keeps everything in this browser.
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import type { AppData } from "./types";
+import { OFFERS, type OfferId, type ToolId } from "./pricing";
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-export const CHECKOUT_URL = (import.meta.env.VITE_CHECKOUT_URL as string | undefined) || "";
-export const PRICE_LABEL = (import.meta.env.VITE_PRICE_LABEL as string | undefined) || "€14.99";
 export const TRIAL_DAYS = 3;
-// Coursework Command: its own Stripe Payment Link (client_reference_id gets "__coursework" added).
-export const CW_CHECKOUT_URL = (import.meta.env.VITE_CW_CHECKOUT_URL as string | undefined) || "";
-export const CW_PRICE_LABEL = (import.meta.env.VITE_CW_PRICE_LABEL as string | undefined) || PRICE_LABEL;
+// Kept for older screens; prices and links now live in pricing.ts.
+export const CHECKOUT_URL = OFFERS["exam-rescue"].url;
+export const PRICE_LABEL = OFFERS["exam-rescue"].label;
+export const CW_PRICE_LABEL = OFFERS.coursework.label;
 
 /** Products sold under Clutch Up!. Exam Rescue's access lives on the accounts row; newer products in product_access. */
-export type ProductId = "exam-rescue" | "coursework";
+export type ProductId = ToolId;
+export type NewProduct = Exclude<ProductId, "exam-rescue">;
 export interface ProductRecord {
   trialStartedAt: string | null;
   paidUntil: string | null;
@@ -26,17 +27,20 @@ export const DEMO_MODE = !supabase;
 export interface Account {
   userId: string;
   email: string | null;
-  trialStartedAt: string; // ISO timestamp
-  paidUntil: string | null; // ISO timestamp
-  data: AppData | null;
+  trialStartedAt: string; // Exam Rescue trial start (ISO timestamp)
+  paidUntil: string | null; // Exam Rescue paid until (ISO timestamp)
+  data: AppData | null; // Exam Rescue plan
   /** Coursework Command data as saved (normalised by the store), null if never used. */
   cw: unknown | null;
+  /** Student Balance data as saved (normalised by the store), null if never used. */
+  sb: unknown | null;
   /** Access records for products other than Exam Rescue. */
-  products: Partial<Record<Exclude<ProductId, "exam-rescue">, ProductRecord>>;
+  products: Partial<Record<NewProduct, ProductRecord>>;
 }
 
 const LS_ACCOUNT = "clutchup.account.v1";
 const LS_CW = "clutchup.coursework.v1";
+const LS_SB = "clutchup.balance.v1";
 const LS_PRODUCTS = "clutchup.products.v1";
 const LS_NEXT = "clutchup.next";
 
@@ -61,17 +65,15 @@ function lsSet(k: string, v: unknown) {
 function loadLocal(): Account | null {
   const a = lsGet<Account>(LS_ACCOUNT);
   if (!a) return null;
-  return { ...a, cw: lsGet(LS_CW), products: lsGet(LS_PRODUCTS) ?? {} };
+  return { ...a, cw: lsGet(LS_CW), sb: lsGet(LS_SB), products: lsGet(LS_PRODUCTS) ?? {} };
 }
 function saveLocal(a: Account | null) {
   if (!a) {
-    lsSet(LS_ACCOUNT, null);
-    lsSet(LS_CW, null);
-    lsSet(LS_PRODUCTS, null);
+    for (const k of [LS_ACCOUNT, LS_CW, LS_SB, LS_PRODUCTS]) lsSet(k, null);
     return;
   }
-  // coursework data and product access are stored under their own keys
-  const { cw: _cw, products: _p, ...rest } = a;
+  // each tool's data and the product access are stored under their own keys
+  const { cw: _cw, sb: _sb, products: _p, ...rest } = a;
   lsSet(LS_ACCOUNT, rest);
 }
 
@@ -86,36 +88,45 @@ export async function getAccount(): Promise<Account | null> {
 
 async function fetchOrCreateRow(user: User): Promise<Account> {
   const sb = supabase!;
-  const [acc, cwRow, access] = await Promise.all([
+  const [acc, cwRow, sbRow, access] = await Promise.all([
     sb.from("accounts").select("*").eq("user_id", user.id).maybeSingle(),
     sb.from("coursework").select("data").eq("user_id", user.id).maybeSingle(),
+    sb.from("balance").select("data").eq("user_id", user.id).maybeSingle(),
     sb.from("product_access").select("product, trial_started_at, paid_until").eq("user_id", user.id),
   ]);
-  if (acc.error) throw acc.error;
-  if (cwRow.error) throw cwRow.error;
-  if (access.error) throw access.error;
+  for (const r of [acc, cwRow, sbRow, access]) if (r.error) throw r.error;
   const products: Account["products"] = {};
   for (const r of access.data ?? []) {
-    if (r.product === "coursework") products.coursework = { trialStartedAt: r.trial_started_at, paidUntil: r.paid_until };
+    if (r.product === "coursework" || r.product === "balance") products[r.product as NewProduct] = { trialStartedAt: r.trial_started_at, paidUntil: r.paid_until };
   }
-  const cw = cwRow.data?.data ?? null;
-  cwRowExists = !!cwRow.data;
+  cwDoc.setExists(!!cwRow.data);
+  sbDoc.setExists(!!sbRow.data);
   let row = acc.data;
   if (!row) {
     const { data: created, error: e2 } = await sb.from("accounts").insert({ user_id: user.id, data: null }).select("*").single();
     if (e2) throw e2;
     row = created;
   }
-  return { userId: user.id, email: user.email ?? null, trialStartedAt: row.trial_started_at, paidUntil: row.paid_until, data: row.data, cw, products };
+  return {
+    userId: user.id,
+    email: user.email ?? null,
+    trialStartedAt: row.trial_started_at,
+    paidUntil: row.paid_until,
+    data: row.data,
+    cw: cwRow.data?.data ?? null,
+    sb: sbRow.data?.data ?? null,
+    products,
+  };
 }
 
 /** Demo mode only: start a local trial without an account. */
 export function startLocalTrial(): Account {
-  const a: Account = { userId: "local", email: null, trialStartedAt: new Date().toISOString(), paidUntil: null, data: null, cw: null, products: {} };
+  const a: Account = { userId: "local", email: null, trialStartedAt: new Date().toISOString(), paidUntil: null, data: null, cw: null, sb: null, products: {} };
   saveLocal(a);
   return a;
 }
 
+// ------------------------------------------------------------------ Exam Rescue plan storage
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let pending: { a: Account; d: AppData } | null = null;
 export function saveData(account: Account, data: AppData) {
@@ -123,7 +134,6 @@ export function saveData(account: Account, data: AppData) {
     saveLocal({ ...account, data });
     return;
   }
-  // debounce cloud saves
   pending = { a: account, d: data };
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(flushSave, 800);
@@ -135,35 +145,51 @@ export async function flushSave() {
   await supabase.from("accounts").update({ data: d, updated_at: new Date().toISOString() }).eq("user_id", a.userId);
 }
 
-// ------------------------------------------------------------------ Coursework Command storage
-let cwRowExists = false;
-let cwTimer: ReturnType<typeof setTimeout> | null = null;
-let cwPending: { a: Account; d: unknown } | null = null;
-export function saveCw(account: Account, data: unknown) {
-  if (!supabase) {
-    lsSet(LS_CW, data);
-    return;
+// ------------------------------------------------------------------ one JSON document per student per tool
+function makeDoc(table: "coursework" | "balance", lsKey: string) {
+  let exists = false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let waiting: { a: Account; d: unknown } | null = null;
+  async function flush() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (!supabase || !waiting) return;
+    const { a, d } = waiting;
+    waiting = null;
+    const now = new Date().toISOString();
+    if (exists) {
+      const { data: upd, error } = await supabase.from(table).update({ data: d, updated_at: now }).eq("user_id", a.userId).select("user_id");
+      if (!error && upd && upd.length) return;
+    }
+    const { error } = await supabase.from(table).insert({ user_id: a.userId, data: d, updated_at: now });
+    if (!error) exists = true;
+    else if (error.code === "23505") {
+      exists = true;
+      await supabase.from(table).update({ data: d, updated_at: now }).eq("user_id", a.userId);
+    }
   }
-  cwPending = { a: account, d: data };
-  if (cwTimer) clearTimeout(cwTimer);
-  cwTimer = setTimeout(flushCw, 500);
+  return {
+    setExists(v: boolean) {
+      exists = v;
+    },
+    save(account: Account, data: unknown) {
+      if (!supabase) {
+        lsSet(lsKey, data);
+        return;
+      }
+      waiting = { a: account, d: data };
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(flush, 500);
+    },
+    flush,
+  };
 }
-export async function flushCw() {
-  if (!supabase || !cwPending) return;
-  const { a, d } = cwPending;
-  cwPending = null;
-  const now = new Date().toISOString();
-  if (cwRowExists) {
-    const { data: upd, error } = await supabase.from("coursework").update({ data: d, updated_at: now }).eq("user_id", a.userId).select("user_id");
-    if (!error && upd && upd.length) return;
-  }
-  const { error } = await supabase.from("coursework").insert({ user_id: a.userId, data: d, updated_at: now });
-  if (!error) cwRowExists = true;
-  else if (error.code === "23505") {
-    cwRowExists = true;
-    await supabase.from("coursework").update({ data: d, updated_at: now }).eq("user_id", a.userId);
-  }
-}
+const cwDoc = makeDoc("coursework", LS_CW);
+const sbDoc = makeDoc("balance", LS_SB);
+export const saveCw = (a: Account, d: unknown) => cwDoc.save(a, d);
+export const saveSb = (a: Account, d: unknown) => sbDoc.save(a, d);
 
 /** Saves anything still waiting (called when the tab is hidden or closed). */
 export function flushAll() {
@@ -171,15 +197,11 @@ export function flushAll() {
     clearTimeout(saveTimer);
     saveTimer = null;
   }
-  if (cwTimer) {
-    clearTimeout(cwTimer);
-    cwTimer = null;
-  }
-  return Promise.all([flushSave(), flushCw()]);
+  return Promise.all([flushSave(), cwDoc.flush(), sbDoc.flush()]);
 }
 
 /** Starts a product's free trial the first time a student opens it (never resets an existing one). */
-export async function startProductTrial(a: Account, product: Exclude<ProductId, "exam-rescue">): Promise<Account> {
+export async function startProductTrial(a: Account, product: NewProduct): Promise<Account> {
   if (!supabase) {
     const products = { ...a.products, [product]: a.products[product] ?? { trialStartedAt: new Date().toISOString(), paidUntil: null } };
     lsSet(LS_PRODUCTS, products);
@@ -227,38 +249,36 @@ export async function redeemCode(code: string): Promise<string> {
 
 /** Demo mode only: pretend a purchase happened so the full app can be tested. */
 export function demoUnlock(a: Account, data: AppData): Account {
+  return demoGrant({ ...a, data }, ["exam-rescue"]);
+}
+export function demoUnlockProduct(a: Account, product: NewProduct): Account {
+  return demoGrant(a, [product]);
+}
+/** Demo mode only: grant one or more tools for a year (used for bundles too). */
+export function demoGrant(a: Account, tools: ToolId[]): Account {
   const until = new Date(Date.now() + 365 * 86400000).toISOString();
-  const next = { ...a, paidUntil: until, data };
+  let next: Account = { ...a, products: { ...a.products } };
+  for (const t of tools) {
+    if (t === "exam-rescue") next = { ...next, paidUntil: until };
+    else next.products[t] = { trialStartedAt: next.products[t]?.trialStartedAt ?? new Date().toISOString(), paidUntil: until };
+  }
   saveLocal(next);
+  lsSet(LS_PRODUCTS, next.products);
   return next;
 }
 
-/** Demo mode only: pretend Coursework Command was bought. */
-export function demoUnlockProduct(a: Account, product: Exclude<ProductId, "exam-rescue">): Account {
-  const until = new Date(Date.now() + 365 * 86400000).toISOString();
-  const products = { ...a.products, [product]: { trialStartedAt: a.products[product]?.trialStartedAt ?? new Date().toISOString(), paidUntil: until } };
-  lsSet(LS_PRODUCTS, products);
-  return { ...a, products };
-}
-
-/** Stripe Payment Link with the student's account id attached, so the webhook knows who paid. */
-export function checkoutLink(a: Account): string | null {
-  if (!CHECKOUT_URL) return null;
-  const u = new window.URL(CHECKOUT_URL);
-  u.searchParams.set("client_reference_id", a.userId);
+/** Stripe Payment Link for any single tool or bundle, with the student's id attached for the webhook. */
+export function offerLink(a: Account, offer: OfferId): string | null {
+  const o = OFFERS[offer];
+  if (!o?.url) return null;
+  const u = new window.URL(o.url);
+  // Exam Rescue's original link sends just the id; every other offer adds "__<offer>".
+  u.searchParams.set("client_reference_id", offer === "exam-rescue" ? a.userId : `${a.userId}__${offer}`);
   if (a.email) u.searchParams.set("prefilled_email", a.email);
   return u.toString();
 }
-
-/** Payment Link for any product; the webhook reads the product from the reference suffix. */
-export function productCheckoutLink(a: Account, product: ProductId): string | null {
-  if (product === "exam-rescue") return checkoutLink(a);
-  if (!CW_CHECKOUT_URL) return null;
-  const u = new window.URL(CW_CHECKOUT_URL);
-  u.searchParams.set("client_reference_id", `${a.userId}__${product}`);
-  if (a.email) u.searchParams.set("prefilled_email", a.email);
-  return u.toString();
-}
+export const checkoutLink = (a: Account) => offerLink(a, "exam-rescue");
+export const productCheckoutLink = (a: Account, product: ProductId) => offerLink(a, product);
 
 export function onAuthChange(cb: () => void) {
   if (!supabase) return () => {};

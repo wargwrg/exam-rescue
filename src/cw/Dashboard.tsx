@@ -3,6 +3,7 @@ import { useStore } from "../lib/store";
 import { addDays, dayShort, fmtLong, fmtShort, weekStart } from "../lib/dates";
 import { Bar, Card, Dot, Icon } from "../components/ui";
 import { AppsLink } from "../components/Tools";
+import { ShiftNotice } from "../components/ShiftNotice";
 import { CwLogSheet, type CwLogPreset } from "./LogSheet";
 import { AssignmentSheet } from "./AssignmentForm";
 import { LabelBadge, Warning, countdown, countdownTone, dueText, useSubjectColor, fmtDur } from "./ui";
@@ -80,6 +81,7 @@ export function CwDashboard() {
           ))}
         </div>
 
+        <ShiftNotice />
         {warnings.length > 0 && (
           <section aria-label="Alerts" className="flex flex-col gap-2">
             {warnings.map((w, i) => (

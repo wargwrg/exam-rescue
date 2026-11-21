@@ -12,13 +12,14 @@ import { TopicDetail } from "./screens/TopicDetail";
 import { Progress } from "./screens/Progress";
 import { Settings } from "./screens/Settings";
 import { PaymentReturn, Unlock } from "./screens/Unlock";
-import { Hub } from "./screens/Hub";
+import { Hub, HubPaid } from "./screens/Hub";
 import { CwApp } from "./cw/CwApp";
+import { SbApp } from "./sb/SbApp";
 import { takeNextRoute } from "./lib/backend";
 import { go } from "./lib/router";
 
 export default function App() {
-  const { loading, error, account, data, access, cw } = useStore();
+  const { loading, error, account, data, access, cw, sb } = useStore();
   const parts = useRoute();
   const [page = "", arg] = parts;
 
@@ -48,12 +49,14 @@ export default function App() {
     );
 
   // not signed in / no trial yet
-  if (!account) return page === "cc" ? <Welcome product="coursework" /> : <Welcome />;
+  if (!account) return page === "cc" ? <Welcome product="coursework" /> : page === "sb" ? <Welcome product="balance" /> : <Welcome />;
 
   // Clutch Up! home and Coursework Command have their own access rules, so they come before Exam Rescue's
+  if (page === "hub" && arg === "paid") return <HubPaid />;
   if (page === "hub") return <Hub />;
   if (page === "cc") return <CwApp sub={parts[1]} arg={parts[2]} />;
-  if (page === "" && !data.setupDone && cw.setupDone) return <Hub />;
+  if (page === "sb") return <SbApp sub={parts[1]} />;
+  if (page === "" && !data.setupDone && (cw.setupDone || sb.setupDone)) return <Hub />;
 
   // first-time setup
   if (!data.setupDone) {

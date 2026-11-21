@@ -1,26 +1,34 @@
 // Clutch Up! home: every tool, the student's account and billing in one place.
 import { useState } from "react";
 import { useStore } from "../lib/store";
-import { DEMO_MODE, PRICE_LABEL, CW_PRICE_LABEL, TRIAL_DAYS, signOut, type ProductAccess } from "../lib/backend";
+import { DEMO_MODE, TRIAL_DAYS, signOut, type ProductAccess } from "../lib/backend";
+import { OFFERS, PASS_MONTHS, type ToolId } from "../lib/pricing";
 import { fmtShort, toISO } from "../lib/dates";
 import { go } from "../lib/router";
-import { Card, Icon, Logo } from "../components/ui";
+import { Card, Logo } from "../components/ui";
 import { askConfirm } from "../components/Confirm";
+import { OfferList } from "../components/Offers";
+import { PaidReturn } from "../sb/Unlock";
 
 export function accessText(a: ProductAccess | null): { text: string; tone: "green" | "amber" | "red" | "grey" } {
   if (!a || a.kind === "none") return { text: `Not started · ${TRIAL_DAYS}-day free trial`, tone: "grey" };
-  if (a.kind === "paid") return { text: `Active until ${fmtShort(toISO(new Date(a.until)))}`, tone: "green" };
+  if (a.kind === "paid") return { text: `Active until ${fmtShort(toISO(new Date(a.until)))} ${a.until.slice(0, 4)}`, tone: "green" };
   if (a.kind === "trial") return { text: `Free trial · ${a.daysLeft > 1 ? `${a.daysLeft} days left` : `${a.hoursLeft}h left`}`, tone: "amber" };
   return { text: "Trial ended", tone: "red" };
 }
 
 const TONE = { green: "bg-[#DCFCE7] text-[#14532D]", amber: "bg-[#FEF3C7] text-[#78350F]", red: "bg-[#FEE2E2] text-[#7F1D1D]", grey: "bg-[#E2E8F0] text-[#334155]" };
 
+/** Back from a bundle checkout: waits until the newly bought tools show as paid. */
+export function HubPaid() {
+  const { ownedTools } = useStore();
+  const [before] = useState(ownedTools.length);
+  return <PaidReturn next="hub" isPaid={ownedTools.length > before || ownedTools.length === 3} name="your tools" />;
+}
+
 export function Hub() {
-  const { account, access, cwAccess, data, cw, cwPlan, plan, setAccount } = useStore();
+  const { account, access, cwAccess, sbAccess, data, cw, cwPlan, plan, sb, setAccount } = useStore();
   const [busy, setBusy] = useState(false);
-  const er = accessText(access);
-  const cc = accessText(cwAccess);
 
   const out = async () => {
     if (!(await askConfirm(DEMO_MODE ? "Reset the demo? This clears everything saved in this browser." : "Sign out? Your plans stay saved in your account.", DEMO_MODE ? "Reset demo" : "Sign out", DEMO_MODE))) return;
@@ -30,88 +38,96 @@ export function Hub() {
     go("");
   };
 
-  const tools = [
+  const tools: { id: ToolId; blurb: string; href: string; cta: string; a: ProductAccess | null; stat: string; unlock: string }[] = [
     {
-      key: "er",
-      name: "Exam Rescue",
+      id: "exam-rescue",
       blurb: "A day-by-day revision plan that protects every exam.",
       href: data.setupDone ? "#/today" : "#/setup/exams",
       cta: data.setupDone ? "Open" : "Set up",
-      status: er,
+      a: access,
       stat: data.setupDone ? `${plan.subjects.filter((s) => s.open).length} exams · ${plan.sessions.filter((s) => s.date === plan.today && s.kind !== "buffer").length} sessions today` : "Not set up yet",
+      unlock: "#/unlock",
     },
     {
-      key: "cc",
-      name: "Coursework Command",
+      id: "coursework",
       blurb: "Your assignments. Your deadlines. Your plan. All under control.",
       href: "#/cc",
       cta: cw.setupDone ? "Open" : "Start",
-      status: cc,
+      a: cwAccess,
       stat: cw.setupDone ? `${cwPlan.totals.active} active · ${cwPlan.totals.dueThisWeek} due this week` : "Add your first assignment in under 5 minutes",
+      unlock: "#/cc/unlock",
+    },
+    {
+      id: "balance",
+      blurb: "Balance your shifts, your money and your studies.",
+      href: "#/sb",
+      cta: sb.setupDone ? "Open" : "Start",
+      a: sbAccess,
+      stat: sb.setupDone ? `${sb.jobs.length} job${sb.jobs.length === 1 ? "" : "s"} · ${sb.goals.length} savings goal${sb.goals.length === 1 ? "" : "s"}` : "Set up in under 10 minutes",
+      unlock: "#/sb/unlock",
     },
   ];
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
       <div className="bg-[#14213D] text-white">
-        <div className="max-w-[880px] mx-auto px-5 lg:px-8 pt-8 pb-10 flex flex-col gap-6">
-          <div className="flex items-center justify-between">
-            <Logo size={20} subtitle={false} />
-          </div>
+        <div className="max-w-[920px] mx-auto px-5 lg:px-8 pt-8 pb-10 flex flex-col gap-6">
+          <Logo size={20} subtitle={false} />
           <div>
             <h1 className="m-0 text-[28px] lg:text-[34px] font-extrabold tracking-tight">{data.name ? `Hi ${data.name}` : "Your Clutch Up! tools"}</h1>
-            <p className="m-0 mt-1 text-[#CBD5E1] text-[15px]">One account for everything. Switch tools any time without signing in again.</p>
+            <p className="m-0 mt-1 text-[#CBD5E1] text-[15px]">One account for revision, coursework, work and money. Switch tools any time without signing in again.</p>
           </div>
         </div>
       </div>
-      <main className="max-w-[880px] mx-auto px-5 lg:px-8 -mt-5 pb-16 flex flex-col gap-6">
+      <main className="max-w-[920px] mx-auto px-5 lg:px-8 -mt-5 pb-16 flex flex-col gap-6">
         <section aria-label="Tools" className="grid gap-3 lg:grid-cols-3">
-          {tools.map((t) => (
-            <Card key={t.key} className="p-5 flex flex-col gap-3 shadow-sm">
-              <div className="flex flex-col gap-1">
-                <h2 className="m-0 text-lg font-extrabold">{t.name}</h2>
-                <p className="m-0 text-sm text-[#475569] leading-snug">{t.blurb}</p>
-              </div>
-              <span className={`self-start text-[11px] font-bold px-2 py-[3px] rounded-full ${TONE[t.status.tone]}`}>{t.status.text}</span>
-              <span className="text-xs text-[#475569]">{t.stat}</span>
-              <a href={t.href} className="mt-auto h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold text-sm flex items-center justify-center no-underline">
-                {t.cta} {t.name}
-              </a>
-            </Card>
-          ))}
-          <Card className="p-5 flex flex-col gap-3 bg-[#F1F5F9] border-dashed">
-            <h2 className="m-0 text-lg font-extrabold text-[#334155]">Student Balance</h2>
-            <p className="m-0 text-sm text-[#475569] leading-snug">Balance study, work and rest across your week.</p>
-            <span className="self-start text-[11px] font-bold px-2 py-[3px] rounded-full bg-[#DBEAFE] text-[#1E3A8A]">Coming soon</span>
-          </Card>
+          {tools.map((t) => {
+            const s = accessText(t.a);
+            return (
+              <Card key={t.id} className="p-5 flex flex-col gap-3 shadow-sm">
+                <div className="flex flex-col gap-1">
+                  <h2 className="m-0 text-lg font-extrabold">{OFFERS[t.id].name.replace(" pass", "")}</h2>
+                  <p className="m-0 text-sm text-[#475569] leading-snug">{t.blurb}</p>
+                </div>
+                <span className={`self-start text-[11px] font-bold px-2 py-[3px] rounded-full ${TONE[s.tone]}`}>{s.text}</span>
+                <span className="text-xs text-[#475569]">{t.stat}</span>
+                <a href={t.href} className="mt-auto h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold text-sm flex items-center justify-center no-underline">
+                  {t.cta}
+                </a>
+              </Card>
+            );
+          })}
         </section>
 
         <section aria-labelledby="billing" className="flex flex-col gap-2">
-          <h2 id="billing" className="m-0 text-[17px] font-extrabold">Subscription & billing</h2>
+          <h2 id="billing" className="m-0 text-[17px] font-extrabold">
+            Subscription & billing
+          </h2>
           <Card className="divide-y divide-[#E2E8F0]">
-            {[
-              { name: "Exam Rescue season pass", price: PRICE_LABEL, s: er, a: access, unlock: "#/unlock" },
-              { name: "Coursework Command pass", price: CW_PRICE_LABEL, s: cc, a: cwAccess, unlock: "#/cc/unlock" },
-            ].map((p) => (
-              <div key={p.name} className="p-4 flex flex-wrap items-center gap-3">
-                <div className="flex-1 min-w-[180px] flex flex-col gap-1">
-                  <span className="font-bold text-[15px]">{p.name}</span>
-                  <span className="text-xs text-[#475569]">{p.price} · 12 months · pay once, no subscription</span>
+            {tools.map((t) => {
+              const s = accessText(t.a);
+              return (
+                <div key={t.id} className="p-4 flex flex-wrap items-center gap-3">
+                  <div className="flex-1 min-w-[180px] flex flex-col gap-0.5">
+                    <span className="font-bold text-[15px]">{OFFERS[t.id].name}</span>
+                    <span className="text-xs text-[#475569]">
+                      {OFFERS[t.id].label} · {PASS_MONTHS} months · pay once, no subscription
+                    </span>
+                  </div>
+                  <span className={`text-[11px] font-bold px-2 py-[3px] rounded-full ${TONE[s.tone]}`}>{s.text}</span>
                 </div>
-                <span className={`text-[11px] font-bold px-2 py-[3px] rounded-full ${TONE[p.s.tone]}`}>{p.s.text}</span>
-                {p.a?.kind !== "paid" && (
-                  <a href={p.unlock} className="h-10 px-4 rounded-xl border border-[#CBD5E1] text-[#0F172A] font-bold text-sm flex items-center gap-1.5 no-underline">
-                    {Icon.lock()} Unlock
-                  </a>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </Card>
-          <p className="m-0 text-xs text-[#475569]">Each tool is bought separately. Buying one never removes your data in another.</p>
+          <h3 className="m-0 mt-3 text-[15px] font-extrabold">Ways to unlock</h3>
+          <OfferList />
+          <p className="m-0 text-xs text-[#475569]">Each tool has its own pass. Buying one never unlocks or removes another, and bundles simply unlock several at once.</p>
         </section>
 
         <section aria-labelledby="acct" className="flex flex-col gap-2">
-          <h2 id="acct" className="m-0 text-[17px] font-extrabold">Account</h2>
+          <h2 id="acct" className="m-0 text-[17px] font-extrabold">
+            Account
+          </h2>
           <Card className="p-4 flex flex-wrap items-center gap-3">
             <div className="flex-1 min-w-[180px] flex flex-col gap-0.5">
               <span className="text-xs font-bold text-[#475569] uppercase tracking-wide">Signed in as</span>

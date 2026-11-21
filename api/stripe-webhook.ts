@@ -9,11 +9,21 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
 const PASS_DAYS = 365;
-/** Products that can be bought. Exam Rescue links send just the user id; others add "__<product>". */
-export const PRODUCTS = ["exam-rescue", "coursework"] as const;
-export type Product = (typeof PRODUCTS)[number];
+const TOLERANCE_SECONDS = 300;
+/** Everything that can be bought, and the tools each one unlocks. Must match OFFER_TOOLS in src/lib/pricing.ts. */
+export const GRANTS = {
+  "exam-rescue": ["exam-rescue"],
+  coursework: ["coursework"],
+  balance: ["balance"],
+  "bundle-er-cw": ["exam-rescue", "coursework"],
+  "bundle-er-sb": ["exam-rescue", "balance"],
+  "bundle-cw-sb": ["coursework", "balance"],
+  "bundle-all": ["exam-rescue", "coursework", "balance"],
+} as const;
+export type Product = keyof typeof GRANTS;
+export const PRODUCTS = Object.keys(GRANTS) as Product[];
 
-/** "uuid" → Exam Rescue, "uuid__coursework" → Coursework Command. Anything else is ignored. */
+/** "uuid" → Exam Rescue; "uuid__coursework", "uuid__bundle-all" … → that offer. Anything else is ignored. */
 export function parseReference(ref: string | null | undefined): { userId: string; product: Product } | null {
   const m = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:__([a-z-]+))?$/i.exec(ref ?? "");
   if (!m) return null;
@@ -21,7 +31,6 @@ export function parseReference(ref: string | null | undefined): { userId: string
   if (!PRODUCTS.includes(product)) return null;
   return { userId: m[1].toLowerCase(), product };
 }
-const TOLERANCE_SECONDS = 300;
 
 /** Verifies Stripe's "Stripe-Signature" header (t=…,v1=…) against the raw request body. */
 export function verifyStripeSignature(rawBody: string, header: string | null, secret: string, nowSeconds = Math.floor(Date.now() / 1000)): boolean {
@@ -69,23 +78,23 @@ export async function POST(request: Request): Promise<Response> {
     return new Date(from + PASS_DAYS * 86400000).toISOString();
   };
 
-  if (ref.product === "exam-rescue") {
-    // Exam Rescue keeps its access on the accounts row.
-    const { data: row, error: readErr } = await supabase.from("accounts").select("paid_until").eq("user_id", ref.userId).maybeSingle();
-    if (readErr) return new Response(readErr.message, { status: 500 });
-    const paidUntil = extend(row?.paid_until);
-    const { error } = row
-      ? await supabase.from("accounts").update({ paid_until: paidUntil }).eq("user_id", ref.userId)
-      : await supabase.from("accounts").insert({ user_id: ref.userId, paid_until: paidUntil });
-    if (error) return new Response(error.message, { status: 500 });
-  } else {
-    // Newer products keep their access in product_access, one row per student per product.
-    const { data: row, error: readErr } = await supabase.from("product_access").select("paid_until").eq("user_id", ref.userId).eq("product", ref.product).maybeSingle();
-    if (readErr) return new Response(readErr.message, { status: 500 });
-    const { error } = await supabase
-      .from("product_access")
-      .upsert({ user_id: ref.userId, product: ref.product, paid_until: extend(row?.paid_until) }, { onConflict: "user_id,product" });
-    if (error) return new Response(error.message, { status: 500 });
+  for (const tool of GRANTS[ref.product]) {
+    if (tool === "exam-rescue") {
+      // Exam Rescue keeps its access on the accounts row.
+      const { data: row, error: readErr } = await supabase.from("accounts").select("paid_until").eq("user_id", ref.userId).maybeSingle();
+      if (readErr) return new Response(readErr.message, { status: 500 });
+      const paidUntil = extend(row?.paid_until);
+      const { error } = row
+        ? await supabase.from("accounts").update({ paid_until: paidUntil }).eq("user_id", ref.userId)
+        : await supabase.from("accounts").insert({ user_id: ref.userId, paid_until: paidUntil });
+      if (error) return new Response(error.message, { status: 500 });
+    } else {
+      // Newer tools keep their access in product_access, one row per student per tool.
+      const { data: row, error: readErr } = await supabase.from("product_access").select("paid_until").eq("user_id", ref.userId).eq("product", tool).maybeSingle();
+      if (readErr) return new Response(readErr.message, { status: 500 });
+      const { error } = await supabase.from("product_access").upsert({ user_id: ref.userId, product: tool, paid_until: extend(row?.paid_until) }, { onConflict: "user_id,product" });
+      if (error) return new Response(error.message, { status: 500 });
+    }
   }
 
   return new Response("OK", { status: 200 });
