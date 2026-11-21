@@ -1,5 +1,5 @@
 // Vercel serverless function: Stripe calls this after someone pays.
-// It checks the request really came from Stripe, then unlocks that student for 365 days.
+// It checks the request really came from Stripe, then unlocks that student's product for 365 days.
 //
 // Environment variables needed in Vercel (Settings → Environment Variables):
 //   STRIPE_WEBHOOK_SECRET      – "Signing secret" (whsec_…) shown on the Stripe webhook page
@@ -9,6 +9,18 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
 const PASS_DAYS = 365;
+/** Products that can be bought. Exam Rescue links send just the user id; others add "__<product>". */
+export const PRODUCTS = ["exam-rescue", "coursework"] as const;
+export type Product = (typeof PRODUCTS)[number];
+
+/** "uuid" → Exam Rescue, "uuid__coursework" → Coursework Command. Anything else is ignored. */
+export function parseReference(ref: string | null | undefined): { userId: string; product: Product } | null {
+  const m = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:__([a-z-]+))?$/i.exec(ref ?? "");
+  if (!m) return null;
+  const product = (m[2] ?? "exam-rescue") as Product;
+  if (!PRODUCTS.includes(product)) return null;
+  return { userId: m[1].toLowerCase(), product };
+}
 const TOLERANCE_SECONDS = 300;
 
 /** Verifies Stripe's "Stripe-Signature" header (t=…,v1=…) against the raw request body. */
@@ -47,20 +59,34 @@ export async function POST(request: Request): Promise<Response> {
   if (!event.type || !handled.includes(event.type)) return new Response("Ignored", { status: 200 });
   const session = event.data?.object ?? {};
   if (session.payment_status !== "paid") return new Response("Not paid yet", { status: 200 });
-  const userId = session.client_reference_id;
-  if (!userId || !/^[0-9a-f-]{36}$/i.test(userId)) return new Response("No user id on payment", { status: 200 });
+  const ref = parseReference(session.client_reference_id);
+  if (!ref) return new Response("No user id on payment", { status: 200 });
 
   const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
-  const { data: row, error: readErr } = await supabase.from("accounts").select("paid_until").eq("user_id", userId).maybeSingle();
-  if (readErr) return new Response(readErr.message, { status: 500 });
-
   const now = Date.now();
-  const from = row?.paid_until && Date.parse(row.paid_until) > now ? Date.parse(row.paid_until) : now;
-  const paidUntil = new Date(from + PASS_DAYS * 86400000).toISOString();
-  const { error } = row
-    ? await supabase.from("accounts").update({ paid_until: paidUntil }).eq("user_id", userId)
-    : await supabase.from("accounts").insert({ user_id: userId, paid_until: paidUntil });
-  if (error) return new Response(error.message, { status: 500 });
+  const extend = (current: string | null | undefined) => {
+    const from = current && Date.parse(current) > now ? Date.parse(current) : now;
+    return new Date(from + PASS_DAYS * 86400000).toISOString();
+  };
+
+  if (ref.product === "exam-rescue") {
+    // Exam Rescue keeps its access on the accounts row.
+    const { data: row, error: readErr } = await supabase.from("accounts").select("paid_until").eq("user_id", ref.userId).maybeSingle();
+    if (readErr) return new Response(readErr.message, { status: 500 });
+    const paidUntil = extend(row?.paid_until);
+    const { error } = row
+      ? await supabase.from("accounts").update({ paid_until: paidUntil }).eq("user_id", ref.userId)
+      : await supabase.from("accounts").insert({ user_id: ref.userId, paid_until: paidUntil });
+    if (error) return new Response(error.message, { status: 500 });
+  } else {
+    // Newer products keep their access in product_access, one row per student per product.
+    const { data: row, error: readErr } = await supabase.from("product_access").select("paid_until").eq("user_id", ref.userId).eq("product", ref.product).maybeSingle();
+    if (readErr) return new Response(readErr.message, { status: 500 });
+    const { error } = await supabase
+      .from("product_access")
+      .upsert({ user_id: ref.userId, product: ref.product, paid_until: extend(row?.paid_until) }, { onConflict: "user_id,product" });
+    if (error) return new Response(error.message, { status: 500 });
+  }
 
   return new Response("OK", { status: 200 });
 }

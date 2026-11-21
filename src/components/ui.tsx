@@ -43,13 +43,37 @@ export const Icon = {
   x: (s = 20) => (
     <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
   ),
+  apps: (s = 22) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+  ),
+  clock: (s = 16) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+  ),
+  users: (s = 18) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6" /></svg>
+  ),
+  edit: (s = 18) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
+  ),
+  up: (s = 18) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+  ),
+  down: (s = 18) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+  ),
+  flag: (s = 16) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" /></svg>
+  ),
+  dashboard: (s = 22) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><rect x="3" y="3" width="8" height="9" rx="1.5" /><rect x="13" y="3" width="8" height="5" rx="1.5" /><rect x="13" y="10" width="8" height="11" rx="1.5" /><rect x="3" y="14" width="8" height="7" rx="1.5" /></svg>
+  ),
   chevron: (s = 18) => (
     <svg width={s} height={s} viewBox="0 0 24 24" {...P} aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
   ),
 };
 
 // ---------------------------------------------------------------- brand
-export function Logo({ dark = true, size = 20, subtitle = true }: { dark?: boolean; size?: number; subtitle?: boolean }) {
+export function Logo({ dark = true, size = 20, subtitle = true, product = "Exam Rescue" }: { dark?: boolean; size?: number; subtitle?: boolean; product?: string }) {
   // Wordmark images live in /public/brand. White version on dark backgrounds, blue version on light ones.
   const src = dark ? "/brand/clutchup-white.png" : "/brand/clutchup-blue.png";
   return (
@@ -57,7 +81,7 @@ export function Logo({ dark = true, size = 20, subtitle = true }: { dark?: boole
       <img src={src} alt="Clutch Up!" style={{ height: size * 1.4, width: "auto" }} draggable={false} />
       {subtitle && (
         <span className={`font-semibold tracking-wide ${dark ? "text-[#93C5FD]" : "text-[#0038D1]"}`} style={{ fontSize: size * 0.62 }}>
-          Exam Rescue
+          {product}
         </span>
       )}
     </div>

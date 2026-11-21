@@ -1,30 +1,51 @@
 import { useState } from "react";
-import { DEMO_MODE, TRIAL_DAYS, sendMagicLink, signInWithGoogle, startLocalTrial } from "../lib/backend";
+import { DEMO_MODE, TRIAL_DAYS, sendMagicLink, setNextRoute, signInWithGoogle, startLocalTrial } from "../lib/backend";
 import { useStore } from "../lib/store";
 import { go } from "../lib/router";
 import { Icon, Logo, Sheet, inputCls } from "../components/ui";
 
-export function Welcome() {
+const COPY = {
+  "exam-rescue": {
+    name: "Exam Rescue",
+    title: "Your revision plan, built for you.",
+    body: "Tell us your exams, topics and free time. We plan every session until your last exam, and re-plan as you go.",
+    points: ["A day-by-day plan in about 5 minutes", "Weakest topics first, every exam protected", "Re-plans itself when life gets in the way"],
+    cta: "Try it free: build my plan",
+    next: "setup/exams",
+  },
+  coursework: {
+    name: "Coursework Command",
+    title: "Your assignments. Your deadlines. Your plan.",
+    body: "Add your assignments and how long they'll take. We break them into steps and plan the work around your week, and your revision if you use Exam Rescue.",
+    points: ["First assignment planned in under 5 minutes", "Big projects split into clear milestones", "Warnings before a deadline gets tight"],
+    cta: "Try it free: add my first assignment",
+    next: "cc",
+  },
+} as const;
+
+export function Welcome({ product = "exam-rescue" }: { product?: keyof typeof COPY }) {
   const { setAccount } = useStore();
   const [signIn, setSignIn] = useState<null | "new" | "existing">(null);
+  const c = COPY[product];
 
   const start = () => {
     if (DEMO_MODE) {
       setAccount(startLocalTrial());
-      go("setup/exams");
-    } else setSignIn("new");
+      go(c.next);
+    } else {
+      setNextRoute(c.next);
+      setSignIn("new");
+    }
   };
 
   return (
     <div className="min-h-screen bg-[#14213D] text-white flex justify-center">
       <div className="w-full max-w-[440px] px-7 pt-16 pb-10 flex flex-col min-h-screen">
-        <Logo size={20} />
-        <h1 className="mt-14 text-[36px] leading-[1.1] font-extrabold tracking-tight">Your revision plan, built for you.</h1>
-        <p className="mt-4 text-base leading-relaxed text-[#CBD5E1]">
-          Tell us your exams, topics and free time. We plan every session until your last exam, and re-plan as you go.
-        </p>
+        <Logo size={20} product={c.name} />
+        <h1 className="mt-14 text-[36px] leading-[1.1] font-extrabold tracking-tight">{c.title}</h1>
+        <p className="mt-4 text-base leading-relaxed text-[#CBD5E1]">{c.body}</p>
         <ul className="mt-7 flex flex-col gap-2.5 text-sm text-[#E2E8F0]">
-          {["A day-by-day plan in about 5 minutes", "Weakest topics first, every exam protected", "Re-plans itself when life gets in the way"].map((t) => (
+          {c.points.map((t) => (
             <li key={t} className="flex gap-2.5 items-center">
               <span className="text-[#4ADE80]">{Icon.check()}</span>
               {t}
@@ -33,18 +54,21 @@ export function Welcome() {
         </ul>
         <div className="mt-auto pt-10 flex flex-col gap-3">
           <button onClick={start} className="h-14 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-[17px]">
-            Try it free: build my plan
+            {c.cta}
           </button>
           <p className="m-0 text-[13px] text-[#CBD5E1] text-center">Free for {TRIAL_DAYS} days · no card needed</p>
           {!DEMO_MODE && (
-            <button onClick={() => setSignIn("existing")} className="h-[52px] rounded-2xl border border-[#475569] text-white font-semibold text-[15px] mt-2">
+            <button onClick={() => { setNextRoute(c.next === "cc" ? "cc" : null); setSignIn("existing"); }} className="h-[52px] rounded-2xl border border-[#475569] text-white font-semibold text-[15px] mt-2">
               I already have an account
             </button>
           )}
         </div>
         <p className="mt-5 text-xs text-[#94A3B8] text-center">
-          {DEMO_MODE ? "Demo mode: your data is saved in this browser only." : "Sign in with email or Google. Works on phone and laptop."}
+          {DEMO_MODE ? "Demo mode: your data is saved in this browser only." : "One Clutch Up! account for every tool. Sign in with email or Google."}
         </p>
+        <a href={product === "coursework" ? "#/" : "#/cc"} className="mt-3 text-xs text-[#93C5FD] text-center font-semibold">
+          {product === "coursework" ? "Looking for Exam Rescue, the revision planner?" : "Need help with assignments? See Coursework Command"}
+        </a>
       </div>
       <SignInSheet mode={signIn} onClose={() => setSignIn(null)} />
     </div>
@@ -97,7 +121,7 @@ function SignInSheet({ mode, onClose }: { mode: null | "new" | "existing"; onClo
               {err}
             </p>
           )}
-          <p className="text-xs text-[#64748B]">No password needed. Your {TRIAL_DAYS}-day trial starts when you first sign in.</p>
+          <p className="text-xs text-[#64748B]">No password needed. Your {TRIAL_DAYS}-day free trial starts when you first sign in.</p>
         </form>
       )}
     </Sheet>

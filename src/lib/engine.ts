@@ -65,7 +65,7 @@ export interface Plan {
   topics: TopicMetrics[];
   subjects: SubjectStats[];
   sessions: Session[];
-  days: { date: ISODate; capacity: number; sessions: number; examDay: boolean }[];
+  days: { date: ISODate; capacity: number; sessions: number; examDay: boolean; coursework?: number }[];
   totals: {
     workload: number;
     scheduled: number;
@@ -74,6 +74,7 @@ export interface Plan {
     topics: number;
     mastered: number;
     hoursLogged: number;
+    coursework?: number; // hours of Coursework Command work placed in former buffer time
   };
   nextExam: { subject: Subject; date: ISODate; days: number } | null;
 }

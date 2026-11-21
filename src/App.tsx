@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useStore } from "./lib/store";
 import { useRoute } from "./lib/router";
 import { Shell } from "./components/Shell";
@@ -11,10 +12,23 @@ import { TopicDetail } from "./screens/TopicDetail";
 import { Progress } from "./screens/Progress";
 import { Settings } from "./screens/Settings";
 import { PaymentReturn, Unlock } from "./screens/Unlock";
+import { Hub } from "./screens/Hub";
+import { CwApp } from "./cw/CwApp";
+import { takeNextRoute } from "./lib/backend";
+import { go } from "./lib/router";
 
 export default function App() {
-  const { loading, error, account, data, access } = useStore();
-  const [page = "", arg] = useRoute();
+  const { loading, error, account, data, access, cw } = useStore();
+  const parts = useRoute();
+  const [page = "", arg] = parts;
+
+  // after signing in, continue to the tool the student chose (e.g. Coursework Command)
+  useEffect(() => {
+    if (!account) return;
+    const next = takeNextRoute();
+    if (next && next !== parts.join("/")) go(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [account?.userId]);
 
   if (loading)
     return (
@@ -34,7 +48,12 @@ export default function App() {
     );
 
   // not signed in / no trial yet
-  if (!account) return <Welcome />;
+  if (!account) return page === "cc" ? <Welcome product="coursework" /> : <Welcome />;
+
+  // Clutch Up! home and Coursework Command have their own access rules, so they come before Exam Rescue's
+  if (page === "hub") return <Hub />;
+  if (page === "cc") return <CwApp sub={parts[1]} arg={parts[2]} />;
+  if (page === "" && !data.setupDone && cw.setupDone) return <Hub />;
 
   // first-time setup
   if (!data.setupDone) {

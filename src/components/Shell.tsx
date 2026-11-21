@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon, Logo } from "./ui";
+import { ToolSwitcher } from "./Tools";
 import { useStore } from "../lib/store";
 import { go } from "../lib/router";
 
@@ -15,7 +16,7 @@ export function Shell({ active, children }: { active: string; children: ReactNod
   return (
     <div className="min-h-screen bg-[#F8FAFC] lg:flex">
       {/* laptop sidebar */}
-      <aside className="hidden lg:flex w-[248px] shrink-0 bg-[#14213D] px-4 py-6 flex-col gap-6 sticky top-0 h-screen">
+      <aside className="hidden lg:flex w-[248px] shrink-0 bg-[#14213D] px-4 py-6 flex-col gap-6 sticky top-0 h-screen overflow-y-auto">
         <Logo size={18} />
         <nav aria-label="Main" className="flex flex-col gap-1">
           {[...TABS, { key: "settings", label: "Settings", icon: Icon.gear }].map((t) => (
@@ -31,14 +32,8 @@ export function Shell({ active, children }: { active: string; children: ReactNod
             </a>
           ))}
         </nav>
-        <div className="mt-auto flex flex-col gap-1.5">
-          <span className="text-[11px] font-extrabold text-[#94A3B8] tracking-wider px-3">CLUTCH UP TOOLS</span>
-          <span className="flex items-center justify-between h-10 px-3 rounded-[10px] bg-[#1E2B4A] text-white text-sm font-bold">
-            Exam Rescue <span className="w-2 h-2 rounded-full bg-[#4ADE80]" />
-          </span>
-          <span className="flex items-center justify-between h-10 px-3 text-[#94A3B8] text-sm font-semibold">
-            More tools <span className="text-[11px] border border-[#475569] rounded-full px-2 py-0.5">Soon</span>
-          </span>
+        <div className="mt-auto">
+          <ToolSwitcher current="exam-rescue" />
         </div>
       </aside>
 

@@ -29,3 +29,20 @@ describe("Stripe webhook", () => {
     expect(await res.text()).toBe("Ignored");
   });
 });
+
+import { parseReference } from "../api/stripe-webhook";
+describe("payment reference", () => {
+  const u = "44eaa79c-bb1c-4db2-8729-e3f92ead172c";
+  it("plain id is Exam Rescue (existing links keep working)", () => {
+    expect(parseReference(u)).toEqual({ userId: u, product: "exam-rescue" });
+  });
+  it("suffix picks the product", () => {
+    expect(parseReference(`${u}__coursework`)).toEqual({ userId: u, product: "coursework" });
+  });
+  it("rejects unknown products and junk", () => {
+    expect(parseReference(`${u}__balance`)).toBeNull();
+    expect(parseReference("not-a-user")).toBeNull();
+    expect(parseReference(null)).toBeNull();
+    expect(parseReference(`${u}x`)).toBeNull();
+  });
+});

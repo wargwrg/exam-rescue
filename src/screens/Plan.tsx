@@ -86,6 +86,11 @@ export function PlanScreen() {
                 Exam day: {s.name}. Good luck!
               </div>
             ))}
+            {(plan.days.find((x) => x.date === sel)?.coursework ?? 0) > 0 && (
+              <a href="#/cc/calendar" className="bg-[#EFF6FF] text-[#1E3A8A] rounded-xl px-3 py-2.5 text-[13px] font-semibold no-underline">
+                + {fmtH(plan.days.find((x) => x.date === sel)!.coursework!)} of coursework planned in Coursework Command
+              </a>
+            )}
             {sel === today && data.logs.some((l) => l.date === today) && (
               <p className="m-0 text-xs text-[#475569]">Showing what's left today, after the sessions you've already logged.</p>
             )}

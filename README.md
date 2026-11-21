@@ -1,6 +1,10 @@
-# Exam Rescue · by Clutch Up
+# Clutch Up! · student tools
 
-A revision-planner web app. Students add their exams, topics and free time, and the app plans every study session until their last exam, then re-plans as they log progress.
+One web app, one account, several tools:
+
+- **Exam Rescue** (`#/today`): students add their exams, topics and free time, and the app plans every study session until their last exam, then re-plans as they log progress.
+- **Coursework Command** (`#/cc`): assignments, deadlines and milestones, planned automatically before each deadline. When a student also uses Exam Rescue, both plans share the same study hours with no double-booking.
+- **Clutch Up! home** (`#/hub`): every tool, the account, and billing for each product.
 
 It runs in two modes:
 
@@ -60,6 +64,20 @@ The student enters the code on the Unlock screen and gets a year of access. Each
 
 ---
 
+## Coursework Command
+
+**Database:** run `supabase/coursework.sql` once (already applied to the live project). It adds:
+- `coursework`: one row per student with their assignments, tasks and time logs (JSON), readable and writable only by that student.
+- `product_access`: trial and paid dates per product. Students can read their own rows but can never write them. `start_product_trial()` starts a 3-day trial the first time a student opens the tool.
+
+**Payments:** create a second Stripe Payment Link (€14.99, redirect after payment to `https://YOUR-APP.vercel.app/#/cc/paid`) and add it in Vercel as `VITE_CW_CHECKOUT_URL`. The app adds `__coursework` to the student's id in `client_reference_id`, and the same webhook unlocks Coursework Command only (365 days). Exam Rescue links are unchanged. Optional: `VITE_CW_PRICE_LABEL` (defaults to Exam Rescue's price).
+
+**How the plan works** (details at the top of `src/lib/cw/engine.ts`):
+- Work is planned to finish the day before each due date. Tasks run in order, and a task starts only after the tasks it depends on are done.
+- Each day: assignments whose deadline is at risk (earliest-deadline-first test) get time first; the rest get a fair daily share, capped per assignment, so big projects start early; anything left still gets 30 minutes.
+- Priority score: 35% deadline urgency, 35% time pressure, 15% importance, 15% behind schedule. Critical ≥ 65 (or overdue, due within a day, or won't fit), High ≥ 45, Medium ≥ 25.
+- Shared time with Exam Rescue (`src/lib/cw/shared.ts`): coursework uses spare time first; if a deadline still won't fit, it can use up to 50% of a day (changeable in Settings), then Exam Rescue re-plans its revision into the remaining hours and shows its usual warning.
+
 ## Running it on your computer (optional)
 
 ```bash
@@ -77,7 +95,11 @@ npm test         # runs the planner and payment tests
 | `src/screens/` | One file per screen (Today, Plan, Topics, Progress, Settings, Unlock, setup). |
 | `supabase/schema.sql` | Database tables and security rules. |
 | `api/stripe-webhook.ts` | Unlocks accounts after a Stripe payment. |
-| `tests/` | Automated tests (engine vs spreadsheet, 300 random schedules, webhook security). |
+| `src/lib/cw/` | Coursework Command: data types, milestone templates, planning engine, shared time with Exam Rescue. |
+| `src/cw/` | Coursework Command screens (setup, dashboard, assignments, calendar, settings, unlock). |
+| `src/screens/Hub.tsx` | Clutch Up! home: tools, account and billing. |
+| `supabase/coursework.sql` | Coursework and per-product access tables and security rules. |
+| `tests/` | Automated tests (engine vs spreadsheet, 300 random schedules, coursework scenarios and 150 random workloads, webhook security). |
 
 ## Rules worth knowing
 

@@ -4,6 +4,7 @@ import { addDays, diffDays, fmtLong, fmtShort } from "../lib/dates";
 import { hoursThisWeek, studyStreak, type Session } from "../lib/engine";
 import { Badge, Bar, Card, Dot, Icon, fmtH } from "../components/ui";
 import { LogSheet, type LogPreset } from "../components/LogSheet";
+import { AppsLink } from "../components/Tools";
 
 export function Today() {
   const { data, plan, today } = useStore();
@@ -90,9 +91,12 @@ export function Today() {
             {data.name ? `, ${data.name}` : ""}
           </h1>
         </div>
-        <a href="#/settings" aria-label="Settings" className="lg:hidden w-11 h-11 -mr-2.5 flex items-center justify-center text-[#334155]">
-          {Icon.gear()}
-        </a>
+        <div className="lg:hidden flex -mr-2.5">
+          <AppsLink />
+          <a href="#/settings" aria-label="Settings" className="w-11 h-11 flex items-center justify-center text-[#334155]">
+            {Icon.gear()}
+          </a>
+        </div>
       </header>
 
       <div className="flex flex-col gap-3.5">
@@ -180,6 +184,15 @@ export function Today() {
             <button onClick={() => setLogging("free")} className="self-start text-sm font-semibold text-[#1D4ED8] min-h-11">
               + Log something else you studied
             </button>
+            {(plan.days[0]?.date === today ? plan.days[0]?.coursework ?? 0 : 0) > 0 && (
+              <a href="#/cc" className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl px-3.5 py-3 flex items-center gap-3 no-underline text-[#1E3A8A]">
+                <span className="flex-1 text-sm">
+                  <b>Also today: {fmtH(plan.days[0].coursework!)} of coursework</b>
+                  <span className="block text-xs text-[#475569]">Planned in Coursework Command, using today's study hours. Your revision is planned around it.</span>
+                </span>
+                {Icon.chevron()}
+              </a>
+            )}
           </section>
 
           <aside className="flex flex-col gap-3">
