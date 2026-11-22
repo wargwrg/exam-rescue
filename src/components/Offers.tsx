@@ -1,3 +1,4 @@
+import { BuyNote } from "../screens/Legal";
 // Single tools and bundles, with the best option for this student shown first.
 import { useState } from "react";
 import { useStore } from "../lib/store";
@@ -65,6 +66,7 @@ export function OfferList() {
           {msg}
         </p>
       )}
+      <BuyNote className="mt-1" />
     </div>
   );
 }

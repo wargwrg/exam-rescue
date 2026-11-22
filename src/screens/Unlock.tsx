@@ -3,6 +3,7 @@ import { useStore } from "../lib/store";
 import { DEMO_MODE, PRICE_LABEL, checkoutLink, demoUnlock, redeemCode } from "../lib/backend";
 import { go } from "../lib/router";
 import { Icon, Logo, inputCls } from "../components/ui";
+import { BuyNote } from "../screens/Legal";
 import { BundleNudge } from "../components/Offers";
 
 const FEATURES = [
@@ -108,6 +109,7 @@ export function Unlock({ locked = false }: { locked?: boolean }) {
             <span className="font-extrabold text-lg">{PRICE_LABEL}</span>
           </div>
           <BundleNudge tool="exam-rescue" />
+          <BuyNote />
           <div className="mt-auto flex flex-col gap-2">
             <button onClick={buy} className="h-14 rounded-2xl bg-[#2563EB] text-white font-bold text-[17px] flex items-center justify-center gap-2">
               {Icon.lock()} {DEMO_MODE && !link ? "Unlock (demo: no payment)" : "Unlock my plan"}

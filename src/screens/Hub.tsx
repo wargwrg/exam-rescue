@@ -9,6 +9,7 @@ import { Card, Logo } from "../components/ui";
 import { askConfirm } from "../components/Confirm";
 import { OfferList } from "../components/Offers";
 import { PaidReturn } from "../sb/Unlock";
+import { LegalLinks } from "./Legal";
 
 export function accessText(a: ProductAccess | null): { text: string; tone: "green" | "amber" | "red" | "grey" } {
   if (!a || a.kind === "none") return { text: `Not started · ${TRIAL_DAYS}-day free trial`, tone: "grey" };
@@ -138,6 +139,7 @@ export function Hub() {
             </button>
           </Card>
         </section>
+        <LegalLinks className="mt-8" />
       </main>
     </div>
   );

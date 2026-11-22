@@ -3,6 +3,7 @@ import { useStore } from "../lib/store";
 import { CW_PRICE_LABEL, DEMO_MODE, demoUnlockProduct, productCheckoutLink } from "../lib/backend";
 import { go } from "../lib/router";
 import { Icon, Logo } from "../components/ui";
+import { BuyNote } from "../screens/Legal";
 import { BundleNudge } from "../components/Offers";
 
 const FEATURES = [
@@ -92,6 +93,7 @@ export function CwUnlock({ locked = false }: { locked?: boolean }) {
             <span className="font-extrabold text-lg">{CW_PRICE_LABEL}</span>
           </div>
           <BundleNudge tool="coursework" />
+          <BuyNote />
           <div className="mt-auto flex flex-col gap-2">
             <button onClick={buy} className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px] flex items-center justify-center gap-2">
               {Icon.lock()} {DEMO_MODE && !link ? "Unlock (demo: no payment)" : "Unlock Coursework Command"}

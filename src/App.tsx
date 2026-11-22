@@ -15,6 +15,7 @@ import { PaymentReturn, Unlock } from "./screens/Unlock";
 import { Hub, HubPaid } from "./screens/Hub";
 import { CwApp } from "./cw/CwApp";
 import { SbApp } from "./sb/SbApp";
+import { Legal } from "./screens/Legal";
 import { takeNextRoute } from "./lib/backend";
 import { go } from "./lib/router";
 
@@ -47,6 +48,9 @@ export default function App() {
         </button>
       </div>
     );
+
+  // legal pages are open to everyone
+  if (page === "legal") return <Legal page={arg} />;
 
   // not signed in / no trial yet
   if (!account) return page === "cc" ? <Welcome product="coursework" /> : page === "sb" ? <Welcome product="balance" /> : <Welcome />;

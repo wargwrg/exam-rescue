@@ -3,6 +3,7 @@ import { DEMO_MODE, TRIAL_DAYS, sendMagicLink, setNextRoute, signInWithGoogle, s
 import { useStore } from "../lib/store";
 import { go } from "../lib/router";
 import { Icon, Logo, Sheet, inputCls } from "../components/ui";
+import { LegalLinks } from "./Legal";
 
 const COPY = {
   "exam-rescue": {
@@ -79,6 +80,7 @@ export function Welcome({ product = "exam-rescue" }: { product?: keyof typeof CO
           {product !== "coursework" && <a href="#/cc" className="text-[#93C5FD]">Coursework Command: assignments</a>}
           {product !== "balance" && <a href="#/sb" className="text-[#93C5FD]">Student Balance: work and money</a>}
         </p>
+        <LegalLinks dark className="mt-4" />
       </div>
       <SignInSheet mode={signIn} onClose={() => setSignIn(null)} />
     </div>
@@ -131,7 +133,9 @@ function SignInSheet({ mode, onClose }: { mode: null | "new" | "existing"; onClo
               {err}
             </p>
           )}
-          <p className="text-xs text-[#64748B]">No password needed. Your {TRIAL_DAYS}-day free trial starts when you first sign in.</p>
+          <p className="text-xs text-[#64748B]">No password needed. Your {TRIAL_DAYS}-day free trial starts when you first sign in. By continuing you agree to the{" "}
+            <a className="underline" href="#/legal/terms">Terms</a> and <a className="underline" href="#/legal/privacy">Privacy policy</a>.
+          </p>
         </form>
       )}
     </Sheet>

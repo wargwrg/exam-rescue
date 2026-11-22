@@ -4,6 +4,7 @@ import { DEMO_MODE } from "../lib/backend";
 import { OFFERS } from "../lib/pricing";
 import { go } from "../lib/router";
 import { Icon, Logo } from "../components/ui";
+import { BuyNote } from "../screens/Legal";
 import { BundleNudge, useBuy } from "../components/Offers";
 
 const FEATURES = [
@@ -82,6 +83,7 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
             <span className="font-extrabold text-lg">{offer.label}</span>
           </div>
           <BundleNudge tool="balance" />
+          <BuyNote />
           <div className="mt-auto flex flex-col gap-2">
             <button onClick={() => buy("balance", () => go("sb"))} className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px] flex items-center justify-center gap-2">
               {Icon.lock()} {DEMO_MODE && !offer.url ? "Unlock (demo: no payment)" : "Unlock Student Balance"}
