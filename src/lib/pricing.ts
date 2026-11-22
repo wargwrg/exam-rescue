@@ -4,7 +4,7 @@
 // change without code changes. An offer with no Payment Link shows as "not on sale yet".
 //   VITE_PRICE_SINGLE  (default: from VITE_PRICE_LABEL, else 14.99)    one tool
 //   VITE_PRICE_TWO     (default 24.99)                                  any two tools
-//   VITE_PRICE_ALL     (default 29.99)                                  all three tools
+//   VITE_PRICE_ALL     (default 34.99)                                  all three tools
 //   VITE_PRICE_CURRENCY (default EUR)   VITE_PASS_MONTHS (default 12)
 // Payment Links (Stripe, one per offer; after payment redirect to #/hub/paid, or the tool's own /paid page):
 //   VITE_CHECKOUT_URL (Exam Rescue), VITE_CW_CHECKOUT_URL, VITE_SB_CHECKOUT_URL,
@@ -47,7 +47,7 @@ export const PASS_MONTHS = parse(env.VITE_PASS_MONTHS) ?? 12;
 export const PRICES = {
   single: parse(env.VITE_PRICE_SINGLE) ?? parse(env.VITE_PRICE_LABEL) ?? 14.99,
   two: parse(env.VITE_PRICE_TWO) ?? 24.99,
-  all: parse(env.VITE_PRICE_ALL) ?? 29.99,
+  all: parse(env.VITE_PRICE_ALL) ?? 34.99,
 };
 
 export function money(n: number) {

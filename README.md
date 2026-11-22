@@ -97,7 +97,7 @@ All prices and Payment Links are set in Vercel environment variables (see `src/l
 |---|---|---|
 | `VITE_PRICE_SINGLE` | 14.99 | one tool |
 | `VITE_PRICE_TWO` | 24.99 | any two tools |
-| `VITE_PRICE_ALL` | 29.99 | all three |
+| `VITE_PRICE_ALL` | 34.99 | all three |
 | `VITE_PASS_MONTHS` | 12 | pass length shown to students |
 | `VITE_SB_CHECKOUT_URL` | – | Student Balance Payment Link (redirect: `#/sb/paid`) |
 | `VITE_BUNDLE_ER_CW_URL`, `VITE_BUNDLE_ER_SB_URL`, `VITE_BUNDLE_CW_SB_URL`, `VITE_BUNDLE_ALL_URL` | – | bundle Payment Links (redirect: `#/hub/paid`) |
