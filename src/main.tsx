@@ -4,6 +4,10 @@ import "./index.css";
 import App from "./App";
 import { StoreProvider } from "./lib/store";
 import { ConfirmHost } from "./components/Confirm";
+import { applyTheme, watchSystemTheme } from "./lib/theme";
+
+applyTheme();
+watchSystemTheme();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

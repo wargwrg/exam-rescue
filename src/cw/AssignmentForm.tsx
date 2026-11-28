@@ -65,14 +65,14 @@ export function AssignmentFields({ d, set, isNew, compact = false }: { d: Assign
         <Label htmlFor="a-hours">Estimated hours of work</Label>
         <div className="flex gap-2 items-center">
           <input id="a-hours" type="number" inputMode="decimal" min={0.5} max={1000} step={0.5} className={inputCls.replace("w-full", "w-[120px]")} value={d.estHours} onChange={(e) => p({ estHours: e.target.value })} />
-          <span className="text-xs text-[#475569]">Typical {TYPE_LABELS[d.type].toLowerCase()}: about {DEFAULT_HOURS[d.type]}h</span>
+          <span className="text-xs text-[var(--tx-475569)]">Typical {TYPE_LABELS[d.type].toLowerCase()}: about {DEFAULT_HOURS[d.type]}h</span>
         </div>
         {d.type === "essay" && (
-          <div className="flex gap-2 items-center text-xs text-[#475569]">
+          <div className="flex gap-2 items-center text-xs text-[var(--tx-475569)]">
             <label htmlFor="a-words">Word count (optional)</label>
             <input id="a-words" type="number" inputMode="numeric" min={0} className={inputCls.replace("w-full", "w-[110px]").replace("h-11", "h-9")} value={d.words} onChange={(e) => p({ words: e.target.value })} placeholder="3000" />
             {words !== null && (
-              <button type="button" onClick={() => p({ estHours: String(words) })} className="text-[#1D4ED8] font-bold min-h-9">
+              <button type="button" onClick={() => p({ estHours: String(words) })} className="text-[var(--tx-1D4ED8)] font-bold min-h-9">
                 Use ≈{words}h
               </button>
             )}
@@ -88,12 +88,12 @@ export function AssignmentFields({ d, set, isNew, compact = false }: { d: Assign
           <input type="checkbox" className="mt-1 w-4 h-4" checked={d.useTemplate} onChange={(e) => p({ useTemplate: e.target.checked })} />
           <span>
             <b>Split it into milestones for me</b>
-            <span className="block text-xs text-[#475569]">Uses the {TYPE_LABELS[d.type].toLowerCase()} template. You can edit, add, remove or reorder them later.</span>
+            <span className="block text-xs text-[var(--tx-475569)]">Uses the {TYPE_LABELS[d.type].toLowerCase()} template. You can edit, add, remove or reorder them later.</span>
           </span>
         </label>
       )}
       {!more ? (
-        <button type="button" onClick={() => setMore(true)} className="self-start text-sm font-semibold text-[#1D4ED8] min-h-11">
+        <button type="button" onClick={() => setMore(true)} className="self-start text-sm font-semibold text-[var(--tx-1D4ED8)] min-h-11">
           + More details (start date, grade weight, notes)
         </button>
       ) : (
@@ -166,7 +166,7 @@ export function AssignmentSheet({ open, onClose, editId }: { open: boolean; onCl
       >
         <AssignmentFields d={d} set={setD} isNew={!existing} compact={!existing} />
         {err && (
-          <p role="alert" className="m-0 text-sm text-[#B91C1C] font-semibold">
+          <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] font-semibold">
             {err}
           </p>
         )}

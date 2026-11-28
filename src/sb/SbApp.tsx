@@ -35,7 +35,7 @@ export function SbApp({ sub }: { sub?: string }) {
 
   if (sbAccess.kind === "none")
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#14213D] text-white p-8 text-center" role="status">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[var(--bg-14213D)] text-white p-8 text-center" role="status">
         {err ? (
           <>
             <p className="font-bold m-0">Couldn't open Student Balance.</p>

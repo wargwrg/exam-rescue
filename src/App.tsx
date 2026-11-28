@@ -16,7 +16,8 @@ import { Hub, HubPaid } from "./screens/Hub";
 import { CwApp } from "./cw/CwApp";
 import { SbApp } from "./sb/SbApp";
 import { Legal } from "./screens/Legal";
-import { DEMO_MODE, demoGrant, offerLink, takeNextRoute, takePendingOffer } from "./lib/backend";
+import { DEMO_MODE, demoGrant, hasStoredSession, offerLink, takeNextRoute, takePendingOffer } from "./lib/backend";
+import { AppSkeleton } from "./components/fx";
 import { OFFERS } from "./lib/pricing";
 import { go } from "./lib/router";
 
@@ -49,16 +50,16 @@ export default function App() {
   }, [account?.userId]);
 
   if (loading)
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#14213D] text-white" role="status">
-        Loading your plan…
-      </div>
+    return hasStoredSession() ? (
+      <AppSkeleton />
+    ) : (
+      <div className="min-h-screen bg-[#0B1630]" role="status" aria-label="Loading" />
     );
   if (error)
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 p-8 text-center">
         <p className="font-bold">Something went wrong loading your data.</p>
-        <p className="text-sm text-[#475569]">{error}</p>
+        <p className="text-sm text-[var(--tx-475569)]">{error}</p>
         <button className="underline" onClick={() => location.reload()}>
           Try again
         </button>
@@ -83,7 +84,7 @@ export default function App() {
     if (page === "setup" && arg === "time") return <SetupTime />;
     if (page === "setup" && arg === "topics")
       return (
-        <div className="min-h-screen bg-[#F8FAFC]">
+        <div className="min-h-screen bg-[var(--bg-F8FAFC)]">
           <main className="max-w-[720px] mx-auto px-5 pb-12">
             <Topics setup />
           </main>

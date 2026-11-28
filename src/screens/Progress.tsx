@@ -4,6 +4,8 @@ import { uid } from "../lib/demo";
 import { fmtShort } from "../lib/dates";
 import { hoursThisWeek, studyStreak } from "../lib/engine";
 import { Bar, Card, Dot, Icon, Label, PageHeader, Sheet, fmtH, inputCls } from "../components/ui";
+import { tx, bgc } from "../lib/theme";
+import { PercentRing } from "../components/fx";
 
 export function Progress() {
   const { data, plan, today, update } = useStore();
@@ -31,14 +33,8 @@ export function Progress() {
       <PageHeader eyebrow={msg} title="Progress" />
       <div className="grid gap-4 lg:grid-cols-2 items-start">
         <div className="flex flex-col gap-3.5">
-          <section className="bg-[#14213D] text-white rounded-2xl p-4 flex items-center gap-4">
-            <svg width="84" height="84" viewBox="0 0 36 36" role="img" aria-label={`${Math.round(pct * 100)} percent of topics mastered`}>
-              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1E3A8A" strokeWidth="4" />
-              <circle cx="18" cy="18" r="15.9" fill="none" stroke="#22C55E" strokeWidth="4" strokeDasharray={`${pct * 100} ${100 - pct * 100}`} strokeDashoffset="25" strokeLinecap="round" />
-              <text x="18" y="21" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff">
-                {Math.round(pct * 100)}%
-              </text>
-            </svg>
+          <section className="sidebar ui-card text-white rounded-2xl p-4 flex items-center gap-4">
+            <PercentRing pct={pct * 100} size={88} stroke={9} color="#22C55E" track="rgba(255,255,255,0.14)" textClass="text-[19px] text-white" label={`${Math.round(pct * 100)} percent of topics mastered`} />
             <div className="flex flex-col gap-1">
               <span className="text-lg font-extrabold">
                 {plan.totals.mastered} of {plan.totals.topics} topics mastered
@@ -56,11 +52,11 @@ export function Progress() {
             ].map(([v, l]) => (
               <Card key={l} className="px-3 py-2.5 flex flex-col gap-0.5">
                 <span className="text-[17px] font-extrabold">{v}</span>
-                <span className="text-[11px] font-semibold text-[#475569]">{l}</span>
+                <span className="text-[11px] font-semibold text-[var(--tx-475569)]">{l}</span>
               </Card>
             ))}
           </div>
-          {target > 0 && week >= target && <p className="m-0 text-sm font-bold text-[#15803D]">Weekly target hit. Great consistency!</p>}
+          {target > 0 && week >= target && <p className="m-0 text-sm font-bold text-[var(--tx-15803D)]">Weekly target hit. Great consistency!</p>}
           <Card className="p-4 flex flex-col gap-2.5">
             <h2 className="m-0 text-[15px] font-extrabold">By subject</h2>
             {plan.subjects.map((s) => (
@@ -70,7 +66,7 @@ export function Progress() {
                     <Dot color={s.subject.color} />
                     {s.subject.name}
                   </span>
-                  <span className="text-[#475569] font-semibold">
+                  <span className="text-[var(--tx-475569)] font-semibold">
                     {s.topicsMastered} of {s.topicsTotal} mastered
                   </span>
                 </div>
@@ -83,37 +79,37 @@ export function Progress() {
         <Card className="p-4 flex flex-col gap-3">
           <div className="flex justify-between items-center">
             <h2 className="m-0 text-[15px] font-extrabold">Past papers</h2>
-            <button onClick={() => setAdding(true)} className="h-9 px-3 rounded-[10px] border border-[#CBD5E1] font-bold text-[13px] text-[#1D4ED8]">
+            <button onClick={() => setAdding(true)} className="h-9 px-3 rounded-[10px] border border-[var(--bd-CBD5E1)] font-bold text-[13px] text-[var(--tx-1D4ED8)]">
               + Add result
             </button>
           </div>
-          {trends.length === 0 && <p className="m-0 text-sm text-[#475569]">Add your practice paper scores to track improvement. Topics you lost marks on get pushed up your plan.</p>}
+          {trends.length === 0 && <p className="m-0 text-sm text-[var(--tx-475569)]">Add your practice paper scores to track improvement. Topics you lost marks on get pushed up your plan.</p>}
           {trends.map((t) => (
             <div key={t.s.id} className="flex items-center gap-2 text-sm">
               <Dot color={t.s.color} />
               <span className="font-bold">{t.s.name}</span>
-              <span className="text-[#475569]">
+              <span className="text-[var(--tx-475569)]">
                 {Math.round(t.first * 100)}% → {Math.round(t.last * 100)}%
               </span>
-              <span className={`ml-auto font-bold ${t.n < 2 ? "text-[#475569]" : t.change > 0 ? "text-[#15803D]" : t.change < 0 ? "text-[#B91C1C]" : "text-[#475569]"}`}>
+              <span className={`ml-auto font-bold ${t.n < 2 ? "text-[var(--tx-475569)]" : t.change > 0 ? "text-[var(--tx-15803D)]" : t.change < 0 ? "text-[var(--tx-B91C1C)]" : "text-[var(--tx-475569)]"}`}>
                 {t.n < 2 ? "1 paper" : t.change > 0 ? `▲ ${Math.round(t.change * 100)} pts` : t.change < 0 ? `▼ ${Math.round(-t.change * 100)} pts` : "► steady"}
               </span>
             </div>
           ))}
           <ul className="list-none m-0 p-0 flex flex-col">
             {papers.map((p, i) => (
-              <li key={p.id} className={`flex items-center gap-2 py-2.5 ${i ? "border-t border-[#F1F5F9]" : ""}`}>
+              <li key={p.id} className={`flex items-center gap-2 py-2.5 ${i ? "border-t border-[var(--bd-F1F5F9)]" : ""}`}>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-bold truncate">
                     {subj(p.subjectId)?.name} · {p.name || "Paper"}
                   </div>
-                  <div className="text-xs text-[#475569] truncate">
+                  <div className="text-xs text-[var(--tx-475569)] truncate">
                     {fmtShort(p.date)}
                     {p.weakTopicIds.length ? ` · weak: ${p.weakTopicIds.map((id) => data.topics.find((t) => t.id === id)?.name).filter(Boolean).join(", ")}` : ""}
                   </div>
                 </div>
-                <span className={`font-extrabold ${p.marks / p.total >= 0.7 ? "text-[#15803D]" : p.marks / p.total < 0.5 ? "text-[#B91C1C]" : ""}`}>{Math.round((p.marks / p.total) * 100)}%</span>
-                <button aria-label="Delete result" onClick={() => update((d) => void (d.pastPapers = d.pastPapers.filter((x) => x.id !== p.id)))} className="w-9 h-9 flex items-center justify-center text-[#94A3B8]">
+                <span className={`font-extrabold ${p.marks / p.total >= 0.7 ? "text-[var(--tx-15803D)]" : p.marks / p.total < 0.5 ? "text-[var(--tx-B91C1C)]" : ""}`}>{Math.round((p.marks / p.total) * 100)}%</span>
+                <button aria-label="Delete result" onClick={() => update((d) => void (d.pastPapers = d.pastPapers.filter((x) => x.id !== p.id)))} className="w-9 h-9 flex items-center justify-center text-[var(--tx-94A3B8)]">
                   {Icon.trash(16)}
                 </button>
               </li>
@@ -192,17 +188,17 @@ function PaperSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
                     key={t.id}
                     aria-pressed={on}
                     onClick={() => setWeak(on ? weak.filter((x) => x !== t.id) : [...weak, t.id])}
-                    className={`min-h-9 px-3 rounded-full text-[13px] font-semibold border ${on ? "bg-[#DC2626] border-[#DC2626] text-white" : "bg-white border-[#CBD5E1]"}`}
+                    className={`min-h-9 px-3 rounded-full text-[13px] font-semibold border ${on ? "bg-[#DC2626] border-[#DC2626] text-white" : "bg-[var(--bg-FFFFFF)] border-[var(--bd-CBD5E1)]"}`}
                   >
                     {t.name}
                   </button>
                 );
               })}
           </div>
-          <span className="text-xs text-[#475569]">These topics move up your plan for the next {data.settings.ppLookback} days.</span>
+          <span className="text-xs text-[var(--tx-475569)]">These topics move up your plan for the next {data.settings.ppLookback} days.</span>
         </div>
         {err && (
-          <p role="alert" className="m-0 text-sm text-[#B91C1C]">
+          <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)]">
             {err}
           </p>
         )}

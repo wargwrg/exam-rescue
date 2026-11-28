@@ -7,6 +7,8 @@ import { AppsLink } from "../components/Tools";
 import { Alert, HBars, Section, Stat, fmtHours, useMoney } from "./ui";
 import { ExpenseSheet, ShiftSheet } from "./Sheets";
 import { useAcademic } from "./Academic";
+import { tx, bgc } from "../lib/theme";
+import { Num, PercentRing } from "../components/fx";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -27,14 +29,14 @@ export function SbOverview() {
     <>
       <header className="pt-6 pb-3 flex justify-between items-start gap-3">
         <div className="flex flex-col gap-1">
-          <span className="text-[13px] font-semibold text-[#475569]">{fmtLong(today)}</span>
+          <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
           <h1 className="m-0 text-[26px] lg:text-[32px] font-extrabold tracking-tight">Your balance</h1>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <button onClick={() => setAddExp(true)} className="h-11 px-3.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
             {Icon.plus(18)} Expense
           </button>
-          <button onClick={() => setAddShift(true)} className="hidden sm:flex h-11 px-3.5 rounded-xl border border-[#CBD5E1] bg-white font-bold text-sm items-center gap-1.5">
+          <button onClick={() => setAddShift(true)} className="hidden sm:flex h-11 px-3.5 rounded-xl border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] font-bold text-sm items-center gap-1.5">
             {Icon.plus(18)} Shift
           </button>
           <AppsLink />
@@ -42,11 +44,11 @@ export function SbOverview() {
       </header>
 
       <div className="flex flex-col gap-4">
-        <section aria-label="Money this month" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Stat label="Expected income" value={fmt(o.expectedIncome)} sub={`${MONTHS[Number(o.month.slice(5)) - 1]} shifts · gross estimate`} />
-          <Stat label="Received" value={fmt(o.mm.received)} sub={o.pendingIncome > 0 ? `${fmt(o.pendingIncome)} still to come` : "pay you've recorded"} tone="#15803D" />
-          <Stat label="Spent" value={fmt(o.mm.spent)} sub={o.changeVsPrev === null ? `${fmt(o.avgDaily)} a day` : `${o.changeVsPrev > 0 ? "+" : ""}${o.changeVsPrev}% vs last month`} tone="#B45309" />
-          <Stat label="Net this month" value={fmt(o.moneyLeft)} sub={`received − spent − saved · forecast ${fmt(o.forecastLeft)}`} tone={o.moneyLeft < 0 ? "#B91C1C" : "#1E3A8A"} />
+        <section aria-label="Money this month" className="stagger grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <Stat label="Expected income" value={<Num value={o.expectedIncome} format={fmt} />} sub={`${MONTHS[Number(o.month.slice(5)) - 1]} shifts · gross estimate`} />
+          <Stat label="Received" value={<Num value={o.mm.received} format={fmt} />} sub={o.pendingIncome > 0 ? `${fmt(o.pendingIncome)} still to come` : "pay you've recorded"} tone="#15803D" />
+          <Stat label="Spent" value={<Num value={o.mm.spent} format={fmt} />} sub={o.changeVsPrev === null ? `${fmt(o.avgDaily)} a day` : `${o.changeVsPrev > 0 ? "+" : ""}${o.changeVsPrev}% vs last month`} tone="#B45309" />
+          <Stat label="Net this month" value={<Num value={o.moneyLeft} format={fmt} />} sub={`received − spent − saved · forecast ${fmt(o.forecastLeft)}`} tone={o.moneyLeft < 0 ? "#B91C1C" : "#1E3A8A"} />
         </section>
 
         {o.alerts.length > 0 && (
@@ -64,34 +66,34 @@ export function SbOverview() {
             <Section
               title="Work this week"
               right={
-                <a href="#/sb/work" className="text-[13px] font-bold text-[#1D4ED8] no-underline">
+                <a href="#/sb/work" className="text-[13px] font-bold text-[var(--tx-1D4ED8)] no-underline">
                   Schedule
                 </a>
               }
             >
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="bg-[#F1F5F9] rounded-xl py-2.5">
+                <div className="bg-[var(--bg-F1F5F9)] rounded-xl py-2.5">
                   <div className="text-lg font-extrabold">{fmtHours(o.weekWork.paidHours)}</div>
-                  <div className="text-[11px] text-[#475569]">paid hours</div>
+                  <div className="text-[11px] text-[var(--tx-475569)]">paid hours</div>
                 </div>
-                <div className="bg-[#F1F5F9] rounded-xl py-2.5">
+                <div className="bg-[var(--bg-F1F5F9)] rounded-xl py-2.5">
                   <div className="text-lg font-extrabold">{fmt(o.weekWork.gross)}</div>
-                  <div className="text-[11px] text-[#475569]">gross estimate</div>
+                  <div className="text-[11px] text-[var(--tx-475569)]">gross estimate</div>
                 </div>
-                <div className="bg-[#F1F5F9] rounded-xl py-2.5">
+                <div className="bg-[var(--bg-F1F5F9)] rounded-xl py-2.5">
                   <div className="text-lg font-extrabold">{o.weekWork.shifts}</div>
-                  <div className="text-[11px] text-[#475569]">shifts</div>
+                  <div className="text-[11px] text-[var(--tx-475569)]">shifts</div>
                 </div>
               </div>
               {o.upcomingShifts.length === 0 ? (
-                <p className="m-0 text-sm text-[#475569]">No upcoming shifts in the next two weeks.</p>
+                <p className="m-0 text-sm text-[var(--tx-475569)]">No upcoming shifts in the next two weeks.</p>
               ) : (
                 <ul className="list-none m-0 p-0 flex flex-col gap-1.5">
                   {o.upcomingShifts.slice(0, 4).map((s) => {
                     const job = sb.jobs.find((j) => j.id === s.jobId);
                     const c = calcShift(sb, s);
                     return (
-                      <li key={s.id} className="flex items-center gap-3 text-sm border border-[#E2E8F0] rounded-xl px-3 py-2">
+                      <li key={s.id} className="flex items-center gap-3 text-sm border border-[var(--bd-E2E8F0)] rounded-xl px-3 py-2">
                         <span className="w-1.5 self-stretch rounded-full" style={{ background: job?.color }} />
                         <span className="flex-1 min-w-0">
                           <b>
@@ -99,7 +101,7 @@ export function SbOverview() {
                           </b>{" "}
                           · {s.start}–{s.end}
                           {c.overnight ? " (+1)" : ""}
-                          <span className="block text-xs text-[#475569] truncate">{job?.name}</span>
+                          <span className="block text-xs text-[var(--tx-475569)] truncate">{job?.name}</span>
                         </span>
                         <b className="text-sm">{fmt(c.gross)}</b>
                       </li>
@@ -118,11 +120,11 @@ export function SbOverview() {
                       <div className="w-3 rounded-t bg-[#D97706]" style={{ height: `${(m.spent / maxFlow) * 120}px` }} title={`Spent ${fmt(m.spent)}`} />
                       <div className="w-3 rounded-t bg-[#1D4ED8]" style={{ height: `${(m.saved / maxFlow) * 120}px` }} title={`Saved ${fmt(m.saved)}`} />
                     </div>
-                    <span className={`text-[11px] ${m.month === o.month ? "font-extrabold text-[#1D4ED8]" : "text-[#64748B]"}`}>{MONTHS[Number(m.month.slice(5)) - 1]}</span>
+                    <span className={`text-[11px] ${m.month === o.month ? "font-extrabold text-[var(--tx-1D4ED8)]" : "text-[var(--tx-64748B)]"}`}>{MONTHS[Number(m.month.slice(5)) - 1]}</span>
                   </div>
                 ))}
               </div>
-              <div className="flex gap-4 text-[11px] text-[#475569]">
+              <div className="flex gap-4 text-[11px] text-[var(--tx-475569)]">
                 <span className="flex items-center gap-1">
                   <span className="w-2.5 h-2.5 rounded-sm bg-[#16A34A]" /> Received
                 </span>
@@ -138,13 +140,13 @@ export function SbOverview() {
             <Section
               title="Spending by category"
               right={
-                <a href="#/sb/expenses" className="text-[13px] font-bold text-[#1D4ED8] no-underline">
+                <a href="#/sb/expenses" className="text-[13px] font-bold text-[var(--tx-1D4ED8)] no-underline">
                   All expenses
                 </a>
               }
             >
               {o.mm.spent === 0 ? (
-                <p className="m-0 text-sm text-[#475569]">No spending logged this month yet. Tap “Expense” to add one in seconds.</p>
+                <p className="m-0 text-sm text-[var(--tx-475569)]">No spending logged this month yet. Tap “Expense” to add one in seconds.</p>
               ) : (
                 <HBars
                   fmt={fmt}
@@ -158,7 +160,7 @@ export function SbOverview() {
           </div>
 
           <aside className="flex flex-col gap-4">
-            <div className="bg-white rounded-2xl p-4 flex flex-col gap-2.5 border-2" style={{ borderColor: statusColor + "55" }}>
+            <div className="bg-[var(--bg-FFFFFF)] rounded-2xl p-4 flex flex-col gap-2.5 border-2" style={{ borderColor: statusColor + "55" }}>
               <div className="flex justify-between items-center">
                 <h2 className="m-0 text-[15px] font-extrabold">Work–study balance</h2>
                 <span className="text-xs font-extrabold px-2 py-0.5 rounded-full text-white" style={{ background: statusColor }}>
@@ -169,13 +171,13 @@ export function SbOverview() {
                 <b>{fmtHours(bal.totals.committed)}</b> of <b>{fmtHours(bal.totals.usable)}</b> usable hours committed this week ({bal.totals.pct}%)
               </span>
               <Bar pct={bal.totals.pct} color={statusColor} />
-              <div className="grid grid-cols-2 gap-1 text-xs text-[#334155]">
+              <div className="grid grid-cols-2 gap-1 text-xs text-[var(--tx-334155)]">
                 <span>Work: {fmtHours(bal.totals.work)}</span>
                 <span>Classes: {fmtHours(bal.totals.classes)}</span>
                 <span>Study planned: {fmtHours(bal.totals.study)}</span>
                 <span>Study target: {fmtHours(bal.totals.studyTarget)}</span>
               </div>
-              <a href="#/sb/balance" className="text-[13px] font-bold text-[#1D4ED8] no-underline">
+              <a href="#/sb/balance" className="text-[13px] font-bold text-[var(--tx-1D4ED8)] no-underline">
                 See the full week →
               </a>
             </div>
@@ -183,30 +185,31 @@ export function SbOverview() {
             <Section
               title="Savings"
               right={
-                <a href="#/sb/savings" className="text-[13px] font-bold text-[#1D4ED8] no-underline">
+                <a href="#/sb/savings" className="text-[13px] font-bold text-[var(--tx-1D4ED8)] no-underline">
                   Goals
                 </a>
               }
             >
-              {o.goals.length === 0 && <p className="m-0 text-sm text-[#475569]">No savings goals yet.</p>}
+              {o.goals.length === 0 && <p className="m-0 text-sm text-[var(--tx-475569)]">No savings goals yet.</p>}
               {o.goals.map((g) => {
                 const goal = sb.goals.find((x) => x.id === g.goalId)!;
                 return (
-                  <div key={g.goalId} className="flex flex-col gap-1">
-                    <span className="flex justify-between text-sm">
-                      <b className="truncate">{goal.title}</b>
-                      <span className="text-[#475569] text-xs shrink-0">
-                        {fmt(g.saved)} / {fmt(goal.target)}
+                  <a key={g.goalId} href="#/sb/savings" className="flex items-center gap-3 no-underline text-[var(--tx-0F172A)]">
+                    <PercentRing pct={g.pct} size={52} stroke={6} textClass="text-[12px]" color={g.atRisk ? "#D97706" : "var(--accent)"} />
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <b className="truncate text-sm">{goal.title}</b>
+                      <span className="text-[var(--tx-475569)] text-xs">
+                        {fmt(g.saved)} of {fmt(goal.target)}
+                        {g.atRisk ? " · at risk" : ""}
                       </span>
                     </span>
-                    <Bar pct={g.pct} color={g.atRisk ? "#D97706" : "#16A34A"} />
-                  </div>
+                  </a>
                 );
               })}
             </Section>
 
             <Section title="Coming up">
-              {o.upcomingRecurring.length === 0 && academic.items.length === 0 && <p className="m-0 text-sm text-[#475569]">Nothing in the next 30 days.</p>}
+              {o.upcomingRecurring.length === 0 && academic.items.length === 0 && <p className="m-0 text-sm text-[var(--tx-475569)]">Nothing in the next 30 days.</p>}
               <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-sm">
                 {[
                   ...o.upcomingRecurring.slice(0, 5).map((u) => ({ date: u.date, text: `${u.r.name} · ${fmt(u.r.amount)}`, tone: "#B45309", href: "#/sb/expenses" })),
@@ -216,8 +219,8 @@ export function SbOverview() {
                   .slice(0, 8)
                   .map((x, i) => (
                     <li key={i}>
-                      <a href={x.href} className="flex gap-2 no-underline text-[#0F172A]">
-                        <span className="w-14 shrink-0 text-xs font-bold" style={{ color: x.tone }}>
+                      <a href={x.href} className="flex gap-2 no-underline text-[var(--tx-0F172A)]">
+                        <span className="w-14 shrink-0 text-xs font-bold" style={{ color: tx(x.tone) }}>
                           {fmtShort(x.date)}
                         </span>
                         <span className="truncate">{x.text}</span>
@@ -225,7 +228,7 @@ export function SbOverview() {
                     </li>
                   ))}
               </ul>
-              {academic.note && <p className="m-0 text-xs text-[#475569]">{academic.note}</p>}
+              {academic.note && <p className="m-0 text-xs text-[var(--tx-475569)]">{academic.note}</p>}
             </Section>
           </aside>
         </div>

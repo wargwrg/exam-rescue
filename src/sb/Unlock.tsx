@@ -21,11 +21,11 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
   const offer = OFFERS.balance;
   if (sbAccess.kind === "paid" && !locked)
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[var(--bg-F8FAFC)] flex items-center justify-center p-6">
         <div className="max-w-sm text-center flex flex-col gap-3">
-          <span className="mx-auto text-[#16A34A]">{Icon.check(40)}</span>
+          <span className="mx-auto text-[var(--tx-16A34A)]">{Icon.check(40)}</span>
           <h1 className="text-2xl font-extrabold m-0">You're unlocked</h1>
-          <p className="text-[#475569] m-0">Your Student Balance pass is active.</p>
+          <p className="text-[var(--tx-475569)] m-0">Your Student Balance pass is active.</p>
           <button onClick={() => go("sb")} className="h-12 rounded-xl bg-[#1D4ED8] text-white font-bold mt-2">
             Back to Student Balance
           </button>
@@ -33,9 +33,9 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
       </div>
     );
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex justify-center">
-      <div className="w-full max-w-[480px] flex flex-col min-h-screen bg-white lg:my-8 lg:rounded-3xl lg:overflow-hidden lg:min-h-0 lg:shadow-xl">
-        <div className="bg-[#14213D] text-white px-6 pt-6 pb-7 flex flex-col gap-4">
+    <div className="min-h-screen bg-[var(--bg-F8FAFC)] flex justify-center">
+      <div className="w-full max-w-[480px] flex flex-col min-h-screen bg-[var(--bg-FFFFFF)] lg:my-8 lg:rounded-3xl lg:overflow-hidden lg:min-h-0 lg:shadow-xl">
+        <div className="bg-[var(--bg-14213D)] text-white px-6 pt-6 pb-7 flex flex-col gap-4">
           <div className="flex justify-between items-center">
             <Logo size={16} product="Student Balance" />
             {locked ? (
@@ -59,7 +59,7 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
               [sb.expenses.length, "expenses logged"],
               [sb.goals.length, "savings goals"],
             ].map(([v, l]) => (
-              <div key={l} className="bg-[#1E2B4A] rounded-xl p-2.5">
+              <div key={l} className="bg-[var(--bg-1E2B4A)] rounded-xl p-2.5">
                 <div className="text-xl font-extrabold">{v}</div>
                 <div className="text-[11px] text-[#CBD5E1]">{l}</div>
               </div>
@@ -70,15 +70,15 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
           <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
             {FEATURES.map((f) => (
               <li key={f} className="flex gap-2.5 text-sm leading-snug">
-                <span className="text-[#16A34A] mt-0.5">{Icon.check()}</span>
+                <span className="text-[var(--tx-16A34A)] mt-0.5">{Icon.check()}</span>
                 {f}
               </li>
             ))}
           </ul>
-          <div className="border-2 border-[#1D4ED8] bg-[#EFF6FF] rounded-2xl px-4 py-3.5 flex items-center gap-3">
+          <div className="border-2 border-[#1D4ED8] bg-[var(--bg-EFF6FF)] rounded-2xl px-4 py-3.5 flex items-center gap-3">
             <span className="flex-1 flex flex-col gap-0.5">
               <span className="font-extrabold">Student Balance pass</span>
-              <span className="text-xs text-[#475569]">12 months · pay once, no subscription</span>
+              <span className="text-xs text-[var(--tx-475569)]">12 months · pay once, no subscription</span>
             </span>
             <span className="font-extrabold text-lg">{offer.label}</span>
           </div>
@@ -88,9 +88,9 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
             <button onClick={() => buy("balance", () => go("sb"))} className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px] flex items-center justify-center gap-2">
               {Icon.lock()} {DEMO_MODE && !offer.url ? "Unlock (demo: no payment)" : "Unlock Student Balance"}
             </button>
-            <p className="m-0 text-xs text-[#475569] text-center">Secure checkout · VAT included · your data is kept</p>
+            <p className="m-0 text-xs text-[var(--tx-475569)] text-center">Secure checkout · VAT included · your data is kept</p>
             {msg && (
-              <p role="alert" className="m-0 text-sm text-[#B91C1C] text-center">
+              <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] text-center">
                 {msg}
               </p>
             )}
@@ -117,7 +117,7 @@ export function PaidReturn({ next, isPaid, name }: { next: string; isPaid: boole
     return () => clearTimeout(t);
   }, [isPaid, tries, refresh, next]);
   return (
-    <div className="min-h-screen bg-[#14213D] text-white flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[var(--bg-14213D)] text-white flex items-center justify-center p-6">
       <div className="max-w-sm text-center flex flex-col gap-3 items-center" role="status">
         <Logo size={18} subtitle={false} />
         {isPaid ? (

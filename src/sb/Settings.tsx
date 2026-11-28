@@ -9,6 +9,7 @@ import { askConfirm } from "../components/Confirm";
 import { JobSheet } from "./Sheets";
 import { CURRENCIES } from "./Setup";
 import { parseAmount, selectCls, useMoney } from "./ui";
+import { AppearanceRow } from "../components/fx";
 
 function toCsv(sb: SbData) {
   const esc = (v: unknown) => {
@@ -46,6 +47,10 @@ export function SbSettings() {
     <>
       <PageHeader title="Settings" right={<AppsLink />} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 items-start">
+        <div className="ui-card rounded-2xl border border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)] p-4 lg:col-span-2">
+          <AppearanceRow />
+        </div>
+        
         <Card className="p-4 flex flex-col gap-3.5">
           <h2 className="m-0 text-[17px] font-extrabold">Money</h2>
           <div className="flex flex-col gap-1.5">
@@ -76,7 +81,7 @@ export function SbSettings() {
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm">
               <b>Deduction estimate</b>
-              <span className="block text-xs text-[#475569]">Your own guess at tax and other deductions, used only for “take-home” estimates. Leave at 0% to see gross pay only.</span>
+              <span className="block text-xs text-[var(--tx-475569)]">Your own guess at tax and other deductions, used only for “take-home” estimates. Leave at 0% to see gross pay only.</span>
             </span>
             <Stepper label="deduction percent" value={sb.prefs.deductionPct} step={1} max={60} suffix="%" onChange={(v) => set({ deductionPct: v })} />
           </div>
@@ -97,10 +102,10 @@ export function SbSettings() {
               <Stepper label={label} value={sb.prefs[key]} step={step} min={min} max={max} onChange={(v) => set({ [key]: v })} />
             </div>
           ))}
-          <div className="flex items-start justify-between gap-3 border-t border-[#E2E8F0] pt-3">
+          <div className="flex items-start justify-between gap-3 border-t border-[var(--bd-E2E8F0)] pt-3">
             <span className="text-sm">
               <b>Plan study around my shifts</b>
-              <span className="block text-xs text-[#475569]">Exam Rescue and Coursework Command won't plan more study on a day than fits after shifts and classes (daily totals, not exact times).</span>
+              <span className="block text-xs text-[var(--tx-475569)]">Exam Rescue and Coursework Command won't plan more study on a day than fits after shifts and classes (daily totals, not exact times).</span>
             </span>
             <Toggle on={sb.prefs.syncStudyPlans} onChange={(v) => set({ syncStudyPlans: v })} label="Plan study around my shifts" />
           </div>
@@ -109,13 +114,13 @@ export function SbSettings() {
         <Card className="p-4 flex flex-col gap-2.5">
           <div className="flex justify-between items-center">
             <h2 className="m-0 text-[17px] font-extrabold">Jobs and pay rates</h2>
-            <button onClick={() => setJob(null)} className="text-[13px] font-bold text-[#1D4ED8]">
+            <button onClick={() => setJob(null)} className="text-[13px] font-bold text-[var(--tx-1D4ED8)]">
               + Add job
             </button>
           </div>
-          {sb.jobs.length === 0 && <p className="m-0 text-sm text-[#475569]">No jobs yet.</p>}
+          {sb.jobs.length === 0 && <p className="m-0 text-sm text-[var(--tx-475569)]">No jobs yet.</p>}
           {sb.jobs.map((j) => (
-            <button key={j.id} onClick={() => setJob(j.id)} className="flex items-center gap-3 text-left text-sm border border-[#E2E8F0] rounded-xl px-3 py-2.5">
+            <button key={j.id} onClick={() => setJob(j.id)} className="flex items-center gap-3 text-left text-sm border border-[var(--bd-E2E8F0)] rounded-xl px-3 py-2.5">
               <span className="w-3 h-3 rounded-full" style={{ background: j.color }} />
               <span className="flex-1">
                 <b>{j.name}</b> · {fmt(j.rate)}/hour{j.active ? "" : " · not active"}
@@ -127,11 +132,11 @@ export function SbSettings() {
 
         <Card className="p-4 flex flex-col gap-2.5">
           <h2 className="m-0 text-[17px] font-extrabold">Account & data</h2>
-          <p className="m-0 text-xs text-[#475569]">Student Balance only stores what you type in. It never asks for bank details or connects to your bank.</p>
-          <a href="#/hub" className="h-10 px-4 rounded-xl border border-[#CBD5E1] font-bold text-sm flex items-center no-underline text-[#0F172A] self-start">
+          <p className="m-0 text-xs text-[var(--tx-475569)]">Student Balance only stores what you type in. It never asks for bank details or connects to your bank.</p>
+          <a href="#/hub" className="h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm flex items-center no-underline text-[var(--tx-0F172A)] self-start">
             Account, billing and other tools
           </a>
-          <button onClick={exportCsv} className="h-10 px-4 rounded-xl border border-[#CBD5E1] font-bold text-sm self-start">
+          <button onClick={exportCsv} className="h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm self-start">
             Export to CSV
           </button>
           <button
@@ -140,7 +145,7 @@ export function SbSettings() {
               updateSb(() => emptySb());
               go("sb");
             }}
-            className="h-10 px-4 rounded-xl border border-[#FECACA] text-[#B91C1C] font-bold text-sm self-start"
+            className="h-10 px-4 rounded-xl border border-[var(--bd-FECACA)] text-[var(--tx-B91C1C)] font-bold text-sm self-start"
           >
             Clear all Student Balance data
           </button>

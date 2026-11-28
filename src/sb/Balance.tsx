@@ -8,8 +8,9 @@ import { AppsLink } from "../components/Tools";
 import { askConfirm } from "../components/Confirm";
 import { useAcademic } from "./Academic";
 import { Alert, Section, Stat, fmtHours, selectCls } from "./ui";
+import { tx, bgc } from "../lib/theme";
 
-const C = { work: "#1D4ED8", classes: "#0891B2", other: "#64748B", study: "#7C3AED", free: "#E2E8F0" };
+const C = { work: "#1D4ED8", classes: "#0891B2", other: "#64748B", study: "#7C3AED", free: bgc("#E2E8F0") };
 
 export function SbBalance() {
   const { sb, updateSb, today, studySource, studyLimitedDays, access, cwAccess, data, cw } = useStore();
@@ -45,9 +46,9 @@ export function SbBalance() {
           <Stat label="Free time" value={fmtHours(Math.max(0, t.free))} sub="after everything above" tone="#15803D" />
         </div>
 
-        <div className="bg-white rounded-2xl p-4 flex flex-col gap-2 border-2" style={{ borderColor: statusColor + "66" }}>
+        <div className="bg-[var(--bg-FFFFFF)] rounded-2xl p-4 flex flex-col gap-2 border-2" style={{ borderColor: statusColor + "66" }}>
           <span className="text-sm">
-            <b style={{ color: statusColor }}>{t.status === "overloaded" ? "Overloaded." : t.status === "tight" ? "Tight." : "Balanced."}</b>{" "}
+            <b style={{ color: tx(statusColor) }}>{t.status === "overloaded" ? "Overloaded." : t.status === "tight" ? "Tight." : "Balanced."}</b>{" "}
             {t.status === "overloaded"
               ? "You've committed more hours than you have once sleep and personal time are counted. Something will give: think about dropping a shift or moving study."
               : t.status === "tight"
@@ -65,7 +66,7 @@ export function SbBalance() {
               </>
             )}
           </span>
-          <span className="text-xs text-[#475569]">
+          <span className="text-xs text-[var(--tx-475569)]">
             Usable hours = 24h − {sb.prefs.sleepHours}h sleep − {sb.prefs.personalHours}h personal time each day. Change these in Settings.
           </span>
         </div>
@@ -79,7 +80,7 @@ export function SbBalance() {
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr] items-start">
           <Section title="Day by day">
-            <div className="flex flex-wrap gap-3 text-[11px] text-[#475569]">
+            <div className="flex flex-wrap gap-3 text-[11px] text-[var(--tx-475569)]">
               {[
                 ["Work", C.work],
                 ["Classes", C.classes],
@@ -97,19 +98,19 @@ export function SbBalance() {
                 const free = Math.max(0, d.usable - d.committed);
                 const seg = (h: number, c: string) => (h > 0 ? <div style={{ width: `${(h / dayMax) * 100}%`, background: c }} className="h-full" /> : null);
                 return (
-                  <li key={d.date} className={`flex flex-col gap-1 rounded-xl p-2 ${d.conflict ? "bg-[#FEF2F2]" : ""}`}>
+                  <li key={d.date} className={`flex flex-col gap-1 rounded-xl p-2 ${d.conflict ? "bg-[var(--bg-FEF2F2)]" : ""}`}>
                     <div className="flex justify-between text-xs">
-                      <b className={d.date === today ? "text-[#1D4ED8]" : ""}>
+                      <b className={d.date === today ? "text-[var(--tx-1D4ED8)]" : ""}>
                         {dayShort(d.date)} {dayNum(d.date)}
                       </b>
-                      <span className="text-[#475569]">
+                      <span className="text-[var(--tx-475569)]">
                         {d.work ? `work ${fmtHours(d.work)} · ` : ""}
                         {d.classes ? `classes ${fmtHours(d.classes)} · ` : ""}
                         {d.study ? `study ${fmtHours(d.study)} · ` : ""}
-                        {d.conflict ? <b className="text-[#B91C1C]">only {fmtHours(d.studyCap)} fits for study</b> : `${fmtHours(free)} free`}
+                        {d.conflict ? <b className="text-[var(--tx-B91C1C)]">only {fmtHours(d.studyCap)} fits for study</b> : `${fmtHours(free)} free`}
                       </span>
                     </div>
-                    <div className="h-3 rounded-full bg-[#F1F5F9] overflow-hidden flex" aria-hidden="true">
+                    <div className="h-3 rounded-full bg-[var(--bg-F1F5F9)] overflow-hidden flex" aria-hidden="true">
                       {seg(d.work, C.work)}
                       {seg(d.classes, C.classes)}
                       {seg(d.other, C.other)}
@@ -127,15 +128,15 @@ export function SbBalance() {
               <div className="flex items-start justify-between gap-3">
                 <span className="text-sm">
                   Exam Rescue and Coursework Command won't plan more study on a day than fits after your shifts and classes.
-                  {!hasPlanners && <span className="block text-xs text-[#475569] mt-1">Works once you use Exam Rescue or Coursework Command.</span>}
+                  {!hasPlanners && <span className="block text-xs text-[var(--tx-475569)] mt-1">Works once you use Exam Rescue or Coursework Command.</span>}
                 </span>
                 <Toggle on={sb.prefs.syncStudyPlans} onChange={(v) => updateSb((d) => void (d.prefs.syncStudyPlans = v))} label="Plan study around my shifts" />
               </div>
-              <p className="m-0 text-xs text-[#475569]">
+              <p className="m-0 text-xs text-[var(--tx-475569)]">
                 Good to know: those planners work in hours per day, not exact clock times. This limits each day's total study hours. It can't stop a session being done at the same time of day as a shift. Your plans aren't deleted: they re-plan into the hours you have, and you'll see a note in each tool.
               </p>
               {sb.prefs.syncStudyPlans && studyLimitedDays.length > 0 && (
-                <p className="m-0 text-xs font-semibold text-[#1E3A8A]">Study limited by work on {studyLimitedDays.map((d) => `${dayShort(d)} ${dayNum(d)}`).join(", ")} (next 2 weeks).</p>
+                <p className="m-0 text-xs font-semibold text-[var(--tx-1E3A8A)]">Study limited by work on {studyLimitedDays.map((d) => `${dayShort(d)} ${dayNum(d)}`).join(", ")} (next 2 weeks).</p>
               )}
             </Section>
 
@@ -144,7 +145,7 @@ export function SbBalance() {
                 <div className="flex flex-col gap-1 text-sm">
                   <span className="flex justify-between">
                     <b>Exam Rescue revision</b>
-                    <span className="text-[#475569]">
+                    <span className="text-[var(--tx-475569)]">
                       {fmtHours(academic.doneRevision)} done / {fmtHours(academic.plannedRevision)} planned
                     </span>
                   </span>
@@ -155,25 +156,25 @@ export function SbBalance() {
                 <div className="flex flex-col gap-1 text-sm">
                   <span className="flex justify-between">
                     <b>Coursework</b>
-                    <span className="text-[#475569]">
+                    <span className="text-[var(--tx-475569)]">
                       {fmtHours(academic.doneCw)} done / {fmtHours(academic.plannedCw)} planned
                     </span>
                   </span>
                   <Bar pct={academic.plannedCw ? (academic.doneCw / (academic.plannedCw + academic.doneCw)) * 100 : 0} color={C.study} />
                 </div>
               )}
-              {academic.note && <p className="m-0 text-xs text-[#475569]">{academic.note}</p>}
+              {academic.note && <p className="m-0 text-xs text-[var(--tx-475569)]">{academic.note}</p>}
               <ul className="list-none m-0 p-0 flex flex-col gap-1 text-sm">
                 {academic.items.slice(0, 6).map((x, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="w-14 shrink-0 text-xs font-bold text-[#1D4ED8]">{fmtShort(x.date)}</span>
-                    <a href={x.href} className="truncate no-underline text-[#0F172A]">
+                    <span className="w-14 shrink-0 text-xs font-bold text-[var(--tx-1D4ED8)]">{fmtShort(x.date)}</span>
+                    <a href={x.href} className="truncate no-underline text-[var(--tx-0F172A)]">
                       {x.text}
                     </a>
                   </li>
                 ))}
               </ul>
-              <button onClick={() => setAdding("study")} className="self-start text-[13px] font-bold text-[#1D4ED8] min-h-9">
+              <button onClick={() => setAdding("study")} className="self-start text-[13px] font-bold text-[var(--tx-1D4ED8)] min-h-9">
                 + Add an exam, deadline or study time
               </button>
             </Section>
@@ -181,12 +182,12 @@ export function SbBalance() {
             <Section
               title="Fixed commitments"
               right={
-                <button onClick={() => setAdding("commitment")} className="text-[13px] font-bold text-[#1D4ED8]">
+                <button onClick={() => setAdding("commitment")} className="text-[13px] font-bold text-[var(--tx-1D4ED8)]">
                   + Add
                 </button>
               }
             >
-              {sb.commitments.length === 0 && <p className="m-0 text-sm text-[#475569]">Add lessons, lectures, training or anything else you do every week.</p>}
+              {sb.commitments.length === 0 && <p className="m-0 text-sm text-[var(--tx-475569)]">Add lessons, lectures, training or anything else you do every week.</p>}
               {[...sb.commitments]
                 .sort((a, b) => a.weekday - b.weekday || a.start.localeCompare(b.start))
                 .map((c) => (
@@ -200,7 +201,7 @@ export function SbBalance() {
                       onClick={async () => {
                         if (await askConfirm(`Remove ${c.name} on ${WEEKDAY_NAMES[c.weekday]}?`, "Remove")) updateSb((d) => void (d.commitments = d.commitments.filter((x) => x.id !== c.id)));
                       }}
-                      className="text-[#94A3B8] hover:text-[#B91C1C]"
+                      className="text-[var(--tx-94A3B8)] hover:text-[var(--tx-B91C1C)]"
                     >
                       {Icon.trash(16)}
                     </button>
@@ -246,7 +247,7 @@ function CommitmentSheet({ open, onClose }: { open: boolean; onClose: () => void
           {WEEKDAY_NAMES.map((n, i) => {
             const on = c.days.includes(i);
             return (
-              <button key={n} type="button" aria-pressed={on} onClick={() => setC({ ...c, days: on ? c.days.filter((x) => x !== i) : [...c.days, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[#1D4ED8] text-white" : "border border-[#CBD5E1]"}`}>
+              <button key={n} type="button" aria-pressed={on} onClick={() => setC({ ...c, days: on ? c.days.filter((x) => x !== i) : [...c.days, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
                 {n.slice(0, 3)}
               </button>
             );
@@ -258,7 +259,7 @@ function CommitmentSheet({ open, onClose }: { open: boolean; onClose: () => void
           <input aria-label="End" type="time" className={inputCls} value={c.end} onChange={(e) => setC({ ...c, end: e.target.value })} />
         </div>
         {err && (
-          <p role="alert" className="m-0 text-sm text-[#B91C1C] font-semibold">
+          <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] font-semibold">
             {err}
           </p>
         )}
@@ -313,7 +314,7 @@ function StudySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           )}
         </div>
         {err && (
-          <p role="alert" className="m-0 text-sm text-[#B91C1C] font-semibold">
+          <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] font-semibold">
             {err}
           </p>
         )}
@@ -321,15 +322,15 @@ function StudySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           Add
         </button>
         {mine.length > 0 && (
-          <ul className="list-none m-0 p-0 flex flex-col gap-1 text-sm border-t border-[#E2E8F0] pt-3">
+          <ul className="list-none m-0 p-0 flex flex-col gap-1 text-sm border-t border-[var(--bd-E2E8F0)] pt-3">
             {mine.map((m) => (
               <li key={m.id} className="flex items-center gap-2">
-                <span className="w-14 text-xs font-bold text-[#475569]">{fmtShort(m.date)}</span>
+                <span className="w-14 text-xs font-bold text-[var(--tx-475569)]">{fmtShort(m.date)}</span>
                 <span className="flex-1 truncate">
                   {m.title}
                   {m.hours ? ` · ${fmtHours(m.hours)}` : ""}
                 </span>
-                <button type="button" aria-label={`Remove ${m.title}`} onClick={() => updateSb((d) => void (d.manualStudy = d.manualStudy.filter((x) => x.id !== m.id)))} className="text-[#94A3B8] hover:text-[#B91C1C]">
+                <button type="button" aria-label={`Remove ${m.title}`} onClick={() => updateSb((d) => void (d.manualStudy = d.manualStudy.filter((x) => x.id !== m.id)))} className="text-[var(--tx-94A3B8)] hover:text-[var(--tx-B91C1C)]">
                   {Icon.trash(16)}
                 </button>
               </li>

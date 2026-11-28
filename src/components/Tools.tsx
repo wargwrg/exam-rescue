@@ -21,18 +21,18 @@ export function ToolSwitcher({ current }: { current: ToolKey }) {
   };
   return (
     <nav aria-label="Clutch Up tools" className="flex flex-col gap-1">
-      <span className="text-[11px] font-extrabold text-[#94A3B8] tracking-wider px-3 mb-0.5">CLUTCH UP! TOOLS</span>
+      <span className="text-[11px] font-extrabold text-[var(--tx-94A3B8)] tracking-wider px-3 mb-0.5">CLUTCH UP! TOOLS</span>
       {TOOLS.map((t) => (
         <a
           key={t.key}
           href={t.href}
           aria-current={current === t.key ? "true" : undefined}
-          className={`flex items-center justify-between h-10 px-3 rounded-[10px] text-sm no-underline ${current === t.key ? "bg-[#1E2B4A] text-white font-bold" : "text-[#CBD5E1] font-semibold hover:bg-[#1E2B4A]"}`}
+          className={`flex items-center justify-between h-10 px-3 rounded-[10px] text-sm no-underline ${current === t.key ? "bg-white/[0.08] text-white font-bold" : "text-[#B6C2D6] font-semibold hover:bg-white/[0.08]"}`}
         >
           {t.name} {dot(t.key)}
         </a>
       ))}
-      <a href="#/hub" className={`flex items-center gap-2 h-10 px-3 rounded-[10px] text-sm no-underline ${current === "hub" ? "bg-[#1E2B4A] text-white font-bold" : "text-[#CBD5E1] font-semibold hover:bg-[#1E2B4A]"}`}>
+      <a href="#/hub" className={`flex items-center gap-2 h-10 px-3 rounded-[10px] text-sm no-underline ${current === "hub" ? "bg-white/[0.08] text-white font-bold" : "text-[#B6C2D6] font-semibold hover:bg-white/[0.08]"}`}>
         {Icon.apps(16)} Account & billing
       </a>
     </nav>
@@ -40,10 +40,7 @@ export function ToolSwitcher({ current }: { current: ToolKey }) {
 }
 
 /** Small "all tools" button for phone headers. */
-export function AppsLink({ dark = false }: { dark?: boolean }) {
-  return (
-    <a href="#/hub" aria-label="All Clutch Up! tools and account" className={`lg:hidden w-11 h-11 flex items-center justify-center ${dark ? "text-white" : "text-[#334155]"}`}>
-      {Icon.apps()}
-    </a>
-  );
+export function AppsLink(_props: { dark?: boolean }) {
+  // the frosted top bar now carries the "all tools" button on phones
+  return null;
 }

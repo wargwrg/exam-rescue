@@ -65,7 +65,7 @@ export function CwLogSheet({ preset, onClose }: { preset: CwLogPreset | null; on
   return (
     <Sheet open={!!preset} onClose={onClose} title="Log your work">
       {alreadyLogged ? (
-        <p className="text-sm text-[#475569]">You've already logged this session. Your plan has been updated.</p>
+        <p className="text-sm text-[var(--tx-475569)]">You've already logged this session. Your plan has been updated.</p>
       ) : (
         <form
           onSubmit={(e) => {
@@ -111,7 +111,7 @@ export function CwLogSheet({ preset, onClose }: { preset: CwLogPreset | null; on
             <Label>How long?</Label>
             <div className="flex flex-wrap gap-1.5 items-center">
               {TIMES.map((h) => (
-                <button key={h} type="button" aria-pressed={hours === h} onClick={() => setHours(h)} className={`h-10 px-3.5 rounded-[10px] text-sm ${hours === h ? "border-2 border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8] font-bold" : "border border-[#CBD5E1] font-semibold"}`}>
+                <button key={h} type="button" aria-pressed={hours === h} onClick={() => setHours(h)} className={`h-10 px-3.5 rounded-[10px] text-sm ${hours === h ? "border-2 border-[#1D4ED8] bg-[var(--bg-EFF6FF)] text-[var(--tx-1D4ED8)] font-bold" : "border border-[var(--bd-CBD5E1)] font-semibold"}`}>
                   {h < 1 ? "30 min" : `${h}h`}
                 </button>
               ))}
@@ -133,7 +133,7 @@ export function CwLogSheet({ preset, onClose }: { preset: CwLogPreset | null; on
             </div>
           )}
           {err && (
-            <p role="alert" className="m-0 text-sm text-[#B91C1C] font-semibold">
+            <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] font-semibold">
               {err}
             </p>
           )}

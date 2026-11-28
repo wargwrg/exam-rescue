@@ -26,9 +26,9 @@ export function ConfirmHost() {
   };
   return (
     <Sheet open={!!req} onClose={() => close(false)} title="Are you sure?">
-      <p className="mt-0 mb-5 text-[15px] leading-relaxed text-[#334155]">{req?.message}</p>
+      <p className="mt-0 mb-5 text-[15px] leading-relaxed text-[var(--tx-334155)]">{req?.message}</p>
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={() => close(false)} className="h-12 rounded-xl border border-[#CBD5E1] font-bold">
+        <button onClick={() => close(false)} className="h-12 rounded-xl border border-[var(--bd-CBD5E1)] font-bold">
           Cancel
         </button>
         <button onClick={() => close(true)} className={`h-12 rounded-xl text-white font-bold ${req?.danger ? "bg-[#DC2626]" : "bg-[#2563EB]"}`}>

@@ -15,12 +15,12 @@ const Mail = () => (
 );
 
 function H({ children }: { children: ReactNode }) {
-  return <h2 className="text-lg font-bold text-[#14213D] mt-7 mb-2">{children}</h2>;
+  return <h2 className="text-lg font-bold text-[var(--tx-14213D)] mt-7 mb-2">{children}</h2>;
 }
 
 /** Small row of links to the legal pages, for footers and checkout areas. */
 export function LegalLinks({ className = "", dark = false }: { className?: string; dark?: boolean }) {
-  const c = dark ? "text-white/70 hover:text-white" : "text-[#475569] hover:text-[#14213D]";
+  const c = dark ? "text-white/70 hover:text-white" : "text-[var(--tx-475569)] hover:text-[var(--tx-14213D)]";
   return (
     <nav aria-label="Legal" className={`flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs ${className}`}>
       <a className={`underline ${c}`} href="#/legal/terms">Terms</a>
@@ -34,7 +34,7 @@ export function LegalLinks({ className = "", dark = false }: { className?: strin
 /** One line under every Buy button: what the student agrees to and the refund promise. */
 export function BuyNote({ className = "" }: { className?: string }) {
   return (
-    <p className={`m-0 text-xs text-[#64748B] ${className}`}>
+    <p className={`m-0 text-xs text-[var(--tx-64748B)] ${className}`}>
       One-time payment, no subscription. {LEGAL.refundDays}-day money-back guarantee. By buying you agree to the{" "}
       <a className="underline" href="#/legal/terms">Terms</a> and <a className="underline" href="#/legal/refunds">Refund policy</a>.
     </p>
@@ -163,8 +163,8 @@ export function Legal({ page }: { page: string | undefined }) {
   const p: LegalPage = page === "privacy" || page === "refunds" ? page : "terms";
   const back = () => (history.length > 1 ? history.back() : (location.hash = "#/"));
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      <header className="bg-[#14213D] text-white">
+    <div className="min-h-screen bg-[var(--bg-F8FAFC)]">
+      <header className="bg-[var(--bg-14213D)] text-white">
         <div className="max-w-[720px] mx-auto px-5 py-4 flex items-center justify-between gap-3">
           <a href="#/" aria-label="Clutch Up! home">
             <Logo subtitle={false} />
@@ -174,9 +174,9 @@ export function Legal({ page }: { page: string | undefined }) {
           </button>
         </div>
       </header>
-      <main className="max-w-[720px] mx-auto px-5 py-8 text-[15px] leading-relaxed text-[#1E293B]">
-        <h1 className="text-2xl font-extrabold text-[#14213D]">{TITLES[p]}</h1>
-        <p className="text-sm text-[#64748B] mt-1 mb-5">Last updated {LEGAL.updated}</p>
+      <main className="max-w-[720px] mx-auto px-5 py-8 text-[15px] leading-relaxed text-[var(--tx-1E293B)]">
+        <h1 className="text-2xl font-extrabold text-[var(--tx-14213D)]">{TITLES[p]}</h1>
+        <p className="text-sm text-[var(--tx-64748B)] mt-1 mb-5">Last updated {LEGAL.updated}</p>
         {p === "terms" ? <Terms /> : p === "privacy" ? <Privacy /> : <Refunds />}
         <LegalLinks className="mt-10" />
       </main>

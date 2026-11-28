@@ -13,7 +13,7 @@ import { JOB_TYPES } from "./Setup";
 
 function Err({ msg }: { msg: string | null }) {
   return msg ? (
-    <p role="alert" className="m-0 text-sm text-[#B91C1C] font-semibold">
+    <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] font-semibold">
       {msg}
     </p>
   ) : null;
@@ -22,7 +22,7 @@ function SaveRow({ onDelete, label = "Save" }: { onDelete?: () => void; label?: 
   return (
     <div className="flex gap-2">
       {onDelete && (
-        <button type="button" onClick={onDelete} className="h-12 px-4 rounded-xl border border-[#FECACA] text-[#B91C1C] font-bold">
+        <button type="button" onClick={onDelete} className="h-12 px-4 rounded-xl border border-[var(--bd-FECACA)] text-[var(--tx-B91C1C)] font-bold">
           Delete
         </button>
       )}
@@ -95,7 +95,7 @@ export function ShiftSheet({ open, onClose, editId, defaultDate }: { open: boole
                 </option>
               ))}
             </select>
-            <button type="button" onClick={() => setAddingJob(true)} className="h-11 px-3 rounded-xl border border-[#CBD5E1] text-sm font-bold shrink-0">
+            <button type="button" onClick={() => setAddingJob(true)} className="h-11 px-3 rounded-xl border border-[var(--bd-CBD5E1)] text-sm font-bold shrink-0">
               + Job
             </button>
           </div>
@@ -118,7 +118,7 @@ export function ShiftSheet({ open, onClose, editId, defaultDate }: { open: boole
             <input id="sh-break" type="number" inputMode="numeric" min={0} max={600} step={5} className={inputCls} value={s.breakMin} onChange={(e) => setS({ ...s, breakMin: Number(e.target.value) || 0 })} />
           </div>
         </div>
-        <div className="bg-[#EFF6FF] rounded-xl px-3 py-2.5 text-sm text-[#1E3A8A]">
+        <div className="bg-[var(--bg-EFF6FF)] rounded-xl px-3 py-2.5 text-sm text-[var(--tx-1E3A8A)]">
           <b>{fmtHours(c.paidH)}</b> paid · <b>{fmt(c.gross)}</b> estimated gross pay{c.overnight ? " · ends the next day" : ""}
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -139,7 +139,7 @@ export function ShiftSheet({ open, onClose, editId, defaultDate }: { open: boole
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm">
               <b>Repeat every week</b>
-              <span className="block text-xs text-[#475569]">Adds the same shift for the next weeks</span>
+              <span className="block text-xs text-[var(--tx-475569)]">Adds the same shift for the next weeks</span>
             </span>
             <select aria-label="Number of weeks" className={selectCls.replace("w-full", "w-28")} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))}>
               {[1, 2, 4, 8, 12].map((w) => (
@@ -201,7 +201,7 @@ export function JobSheet({ open, onClose, editId, intro }: { open: boolean; onCl
         }}
         className="flex flex-col gap-3.5"
       >
-        {intro && <p className="m-0 text-sm text-[#475569]">{intro}</p>}
+        {intro && <p className="m-0 text-sm text-[var(--tx-475569)]">{intro}</p>}
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="j-name">Job or employer</Label>
           <input id="j-name" className={inputCls} maxLength={60} value={j.name} onChange={(e) => setJ({ ...j, name: e.target.value })} placeholder="e.g. Café, Supermarket, Tutoring" />
@@ -228,7 +228,7 @@ export function JobSheet({ open, onClose, editId, intro }: { open: boolean; onCl
             <Toggle on={j.active} onChange={(v) => setJ({ ...j, active: v })} label="Still working here" />
           </div>
         )}
-        {existing && <p className="m-0 text-xs text-[#475569]">Changing the pay updates every shift that doesn't have its own rate.</p>}
+        {existing && <p className="m-0 text-xs text-[var(--tx-475569)]">Changing the pay updates every shift that doesn't have its own rate.</p>}
         <Err msg={err} />
         <SaveRow
           label={existing ? "Save job" : "Add job"}
@@ -289,7 +289,7 @@ export function ExpenseSheet({ open, onClose, editId }: { open: boolean; onClose
         </div>
         <div role="group" aria-label="Category" className="grid grid-cols-5 gap-1.5">
           {CATEGORIES.map((c) => (
-            <button key={c} type="button" aria-pressed={x.category === c} onClick={() => setX({ ...x, category: c })} className={`min-h-10 px-1 rounded-lg text-[11px] font-bold ${x.category === c ? "bg-[#1D4ED8] text-white" : "border border-[#CBD5E1]"}`}>
+            <button key={c} type="button" aria-pressed={x.category === c} onClick={() => setX({ ...x, category: c })} className={`min-h-10 px-1 rounded-lg text-[11px] font-bold ${x.category === c ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
               {c}
             </button>
           ))}
@@ -372,7 +372,7 @@ export function PaymentSheet({ open, onClose, editId }: { open: boolean; onClose
         }}
         className="flex flex-col gap-3.5"
       >
-        <p className="m-0 text-xs text-[#475569]">Enter what actually reached your account, from your payslip or banking app.</p>
+        <p className="m-0 text-xs text-[var(--tx-475569)]">Enter what actually reached your account, from your payslip or banking app.</p>
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="p-amt">Amount received</Label>
@@ -476,7 +476,7 @@ export function RecurringSheet({ open, onClose, editId }: { open: boolean; onClo
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm">
               <b>Active</b>
-              <span className="block text-xs text-[#475569]">Pausing it here only stops it in your plan. It doesn't cancel the real subscription.</span>
+              <span className="block text-xs text-[var(--tx-475569)]">Pausing it here only stops it in your plan. It doesn't cancel the real subscription.</span>
             </span>
             <Toggle on={r.active} onChange={(v) => setR({ ...r, active: v })} label="Active" />
           </div>
@@ -606,7 +606,7 @@ export function ContributionSheet({ goalId, onClose }: { goalId: string | null; 
             <input id="c-date" type="date" max={today} className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
         </div>
-        <p className="m-0 text-xs text-[#475569]">Savings aren't counted as spending.</p>
+        <p className="m-0 text-xs text-[var(--tx-475569)]">Savings aren't counted as spending.</p>
         <Err msg={err} />
         <SaveRow label="Add to savings" />
       </form>

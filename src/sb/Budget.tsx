@@ -5,6 +5,8 @@ import { CATEGORIES, type Category } from "../lib/sb/types";
 import { Bar, Card, PageHeader, inputCls } from "../components/ui";
 import { AppsLink } from "../components/Tools";
 import { Section, Stat, TONE_BG, parseAmount, useMoney } from "./ui";
+import { EmptyState } from "../components/fx";
+import { SbIcon } from "./SbShell";
 
 export function SbBudget() {
   const { sb, updateSb, today, nowMinutes } = useStore();
@@ -51,22 +53,22 @@ export function SbBudget() {
 
         {editing ? (
           <Section title="Set monthly budgets">
-            <p className="m-0 text-xs text-[#475569]">Leave a category empty to not budget it. Savings goals aren't spending, so they don't need a budget.</p>
+            <p className="m-0 text-xs text-[var(--tx-475569)]">Leave a category empty to not budget it. Savings goals aren't spending, so they don't need a budget.</p>
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
               {CATEGORIES.map((c) => (
-                <label key={c} className="flex flex-col gap-1 text-xs font-bold text-[#475569]">
+                <label key={c} className="flex flex-col gap-1 text-xs font-bold text-[var(--tx-475569)]">
                   {c}
                   <input type="number" inputMode="decimal" min={0} className={inputCls} value={draft[c] ?? ""} onChange={(e) => setDraft({ ...draft, [c]: e.target.value })} placeholder="—" />
                 </label>
               ))}
             </div>
             {err && (
-              <p role="alert" className="m-0 text-sm text-[#B91C1C] font-semibold">
+              <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] font-semibold">
                 {err}
               </p>
             )}
             <div className="flex gap-2">
-              <button onClick={() => setEditing(false)} className="h-11 px-4 rounded-xl border border-[#CBD5E1] font-bold text-sm">
+              <button onClick={() => setEditing(false)} className="h-11 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm">
                 Cancel
               </button>
               <button onClick={save} className="h-11 px-5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm">
@@ -78,22 +80,26 @@ export function SbBudget() {
           <Section
             title="Budget vs actual"
             right={
-              <button onClick={start} className="text-[13px] font-bold text-[#1D4ED8]">
+              <button onClick={start} className="text-[13px] font-bold text-[var(--tx-1D4ED8)]">
                 {lines.length ? "Edit budgets" : "Set budgets"}
               </button>
             }
           >
             {lines.length === 0 && (
-              <Card className="p-4 text-sm text-[#475569]">
-                No budgets yet. A simple start: Food, Transport, Entertainment and Subscriptions.
-                <button onClick={start} className="block mt-2 h-10 px-4 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm">
-                  Set budgets
-                </button>
-              </Card>
+              <EmptyState
+                icon={SbIcon.budget(24)}
+                title="No budgets yet"
+                body="A simple start: Food, Transport, Entertainment and Subscriptions. You can change them any time."
+                action={
+                  <button onClick={start} className="h-10 px-4 rounded-xl bg-[#2563EB] text-white font-bold text-sm">
+                    Set budgets
+                  </button>
+                }
+              />
             )}
             <ul className="list-none m-0 p-0 grid gap-3 lg:grid-cols-2">
               {lines.map((l) => (
-                <li key={l.category} className="border border-[#E2E8F0] rounded-xl p-3 flex flex-col gap-1.5">
+                <li key={l.category} className="border border-[var(--bd-E2E8F0)] rounded-xl p-3 flex flex-col gap-1.5">
                   <div className="flex justify-between items-center">
                     <b>{l.category}</b>
                     <span className="text-xs font-extrabold px-2 py-0.5 rounded-full text-white" style={{ background: TONE_BG[l.tone] }}>
@@ -101,11 +107,11 @@ export function SbBudget() {
                     </span>
                   </div>
                   <Bar pct={Math.min(100, l.pct)} color={TONE_BG[l.tone]} h={8} />
-                  <div className="flex justify-between text-xs text-[#334155]">
+                  <div className="flex justify-between text-xs text-[var(--tx-334155)]">
                     <span>
                       {fmt(l.spent)} of {fmt(l.budget)} ({l.pct}%)
                     </span>
-                    <b className={l.remaining < 0 ? "text-[#B91C1C]" : "text-[#15803D]"}>{l.remaining < 0 ? `${fmt(-l.remaining)} over` : `${fmt(l.remaining)} left`}</b>
+                    <b className={l.remaining < 0 ? "text-[var(--tx-B91C1C)]" : "text-[var(--tx-15803D)]"}>{l.remaining < 0 ? `${fmt(-l.remaining)} over` : `${fmt(l.remaining)} left`}</b>
                   </div>
                 </li>
               ))}

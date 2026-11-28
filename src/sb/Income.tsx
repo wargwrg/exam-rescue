@@ -45,7 +45,7 @@ export function SbIncome() {
           <Stat label="Still to come" value={fmt(future)} sub="future shifts (gross)" />
         </div>
         {pending > 0 && (
-          <div className="bg-[#FEF3C7] text-[#78350F] rounded-xl px-3 py-2.5 text-[13px] font-semibold">
+          <div className="bg-[var(--bg-FEF3C7)] text-[var(--tx-78350F)] rounded-xl px-3 py-2.5 text-[13px] font-semibold">
             Worked but not yet recorded as paid: {fmt(pending)}. If you've been paid, record it. If not, it may be on your next payslip.
           </div>
         )}
@@ -54,7 +54,7 @@ export function SbIncome() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-[#475569]">
+                  <tr className="text-left text-xs text-[var(--tx-475569)]">
                     <th className="py-1 font-bold">Month</th>
                     <th className="py-1 font-bold text-right">Worked (gross)</th>
                     <th className="py-1 font-bold text-right">Received</th>
@@ -65,18 +65,18 @@ export function SbIncome() {
                   {history.map((h) => {
                     const diff = r2(h.received - h.workedGross);
                     return (
-                      <tr key={h.month} className="border-t border-[#F1F5F9]">
+                      <tr key={h.month} className="border-t border-[var(--bd-F1F5F9)]">
                         <td className="py-2 font-semibold">{MONTHS[Number(h.month.slice(5)) - 1].slice(0, 3)} {h.month.slice(0, 4)}</td>
                         <td className="py-2 text-right">{fmt(h.workedGross)}</td>
                         <td className="py-2 text-right">{fmt(h.received)}</td>
-                        <td className={`py-2 text-right font-bold ${diff < -0.005 ? "text-[#B91C1C]" : diff > 0.005 ? "text-[#15803D]" : "text-[#475569]"}`}>{diff > 0 ? "+" : ""}{fmt(diff)}</td>
+                        <td className={`py-2 text-right font-bold ${diff < -0.005 ? "text-[var(--tx-B91C1C)]" : diff > 0.005 ? "text-[var(--tx-15803D)]" : "text-[var(--tx-475569)]"}`}>{diff > 0 ? "+" : ""}{fmt(diff)}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
             </div>
-            <p className="m-0 text-xs text-[#475569]">Pay often arrives the month after you work, and tax or deductions make it lower than gross. A difference isn't always a mistake, but it's worth checking your payslip.</p>
+            <p className="m-0 text-xs text-[var(--tx-475569)]">Pay often arrives the month after you work, and tax or deductions make it lower than gross. A difference isn't always a mistake, but it's worth checking your payslip.</p>
           </Section>
           <div className="flex flex-col gap-4">
             <Section title="Estimated take-home">
@@ -85,12 +85,12 @@ export function SbIncome() {
                   <span className="text-sm">
                     This month's scheduled pay after your {sb.prefs.deductionPct}% deduction estimate: <b>{fmt(mm.scheduledGross * keep)}</b>
                   </span>
-                  <p className="m-0 text-xs text-[#475569]">This is a rough estimate using the percentage you set, not a tax calculation. Your payslip shows the real amount.</p>
+                  <p className="m-0 text-xs text-[var(--tx-475569)]">This is a rough estimate using the percentage you set, not a tax calculation. Your payslip shows the real amount.</p>
                 </>
               ) : (
-                <p className="m-0 text-sm text-[#475569]">
+                <p className="m-0 text-sm text-[var(--tx-475569)]">
                   All amounts are gross (before tax and deductions). To see a rough take-home estimate, set your own deduction percentage in{" "}
-                  <a href="#/sb/settings" className="text-[#1D4ED8] font-bold">
+                  <a href="#/sb/settings" className="text-[var(--tx-1D4ED8)] font-bold">
                     Settings
                   </a>
                   .
@@ -98,17 +98,17 @@ export function SbIncome() {
               )}
             </Section>
             <Section title="Payments received">
-              {payments.length === 0 && <p className="m-0 text-sm text-[#475569]">No payments recorded yet.</p>}
+              {payments.length === 0 && <p className="m-0 text-sm text-[var(--tx-475569)]">No payments recorded yet.</p>}
               <ul className="list-none m-0 p-0 flex flex-col">
                 {payments.slice(0, 30).map((p) => (
                   <li key={p.id}>
-                    <button onClick={() => setEdit(p.id)} className="w-full flex items-center gap-3 text-left text-sm py-2 border-b border-[#F1F5F9]">
-                      <span className="w-14 text-xs font-bold text-[#475569]">{fmtShort(p.date)}</span>
+                    <button onClick={() => setEdit(p.id)} className="w-full flex items-center gap-3 text-left text-sm py-2 border-b border-[var(--bd-F1F5F9)]">
+                      <span className="w-14 text-xs font-bold text-[var(--tx-475569)]">{fmtShort(p.date)}</span>
                       <span className="flex-1 min-w-0 truncate">
                         {sb.jobs.find((j) => j.id === p.jobId)?.name ?? "Other income"}
-                        {p.note && <span className="text-[#475569]"> · {p.note}</span>}
+                        {p.note && <span className="text-[var(--tx-475569)]"> · {p.note}</span>}
                       </span>
-                      <b className="text-[#15803D]">{fmt(p.amount)}</b>
+                      <b className="text-[var(--tx-15803D)]">{fmt(p.amount)}</b>
                     </button>
                   </li>
                 ))}

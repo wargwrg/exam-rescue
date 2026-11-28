@@ -9,6 +9,8 @@ import { askConfirm } from "../components/Confirm";
 import { ExpenseSheet, RecurringSheet } from "./Sheets";
 import { HBars, Section, Stat, selectCls, useMoney } from "./ui";
 import { payRecurring } from "./actions";
+import { EmptyState } from "../components/fx";
+import { SbIcon } from "./SbShell";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -78,16 +80,16 @@ export function SbExpenses() {
             }
           >
             {list.length === 0 ? (
-              <p className="m-0 text-sm text-[#475569]">No expenses {cat ? `in ${cat} ` : ""}this month.</p>
+              <EmptyState icon={SbIcon.spend(24)} title={`No expenses ${cat ? `in ${cat} ` : ""}this month`} body="Add what you spend and it shows up here, sorted by category." />
             ) : (
               <ul className="list-none m-0 p-0 flex flex-col">
                 {list.map((e) => (
                   <li key={e.id}>
-                    <button onClick={() => setEdit(e.id)} className="w-full flex items-center gap-3 text-left text-sm py-2.5 border-b border-[#F1F5F9] min-h-11">
-                      <span className="w-14 text-xs font-bold text-[#475569] shrink-0">{fmtShort(e.date)}</span>
+                    <button onClick={() => setEdit(e.id)} className="w-full flex items-center gap-3 text-left text-sm py-2.5 border-b border-[var(--bd-F1F5F9)] min-h-11">
+                      <span className="w-14 text-xs font-bold text-[var(--tx-475569)] shrink-0">{fmtShort(e.date)}</span>
                       <span className="flex-1 min-w-0">
                         <b className="block truncate">{e.description || e.category}</b>
-                        <span className="text-xs text-[#475569]">
+                        <span className="text-xs text-[var(--tx-475569)]">
                           {e.category} · {e.method}
                           {e.recurringId ? " · recurring" : ""}
                         </span>
@@ -102,7 +104,7 @@ export function SbExpenses() {
           <div className="flex flex-col gap-4">
             <Section title="By category">
               {mm.spent === 0 ? (
-                <p className="m-0 text-sm text-[#475569]">Nothing spent this month.</p>
+                <p className="m-0 text-sm text-[var(--tx-475569)]">Nothing spent this month.</p>
               ) : (
                 <HBars
                   fmt={fmt}
@@ -115,19 +117,19 @@ export function SbExpenses() {
             <Section
               title="Recurring costs"
               right={
-                <button onClick={() => setRecEdit(null)} className="text-[13px] font-bold text-[#1D4ED8]">
+                <button onClick={() => setRecEdit(null)} className="text-[13px] font-bold text-[var(--tx-1D4ED8)]">
                   + Add
                 </button>
               }
             >
-              {sb.recurring.length === 0 && <p className="m-0 text-sm text-[#475569]">Add bills like your phone, gym or subscriptions to see what's coming.</p>}
+              {sb.recurring.length === 0 && <p className="m-0 text-sm text-[var(--tx-475569)]">Add bills like your phone, gym or subscriptions to see what's coming.</p>}
               {sb.recurring.map((r) => {
                 const due = r.active ? diffDays(r.nextDate, today) : null;
                 return (
-                  <div key={r.id} className={`flex items-center gap-2 text-sm border border-[#E2E8F0] rounded-xl px-3 py-2 ${r.active ? "" : "opacity-50"}`}>
+                  <div key={r.id} className={`flex items-center gap-2 text-sm border border-[var(--bd-E2E8F0)] rounded-xl px-3 py-2 ${r.active ? "" : "opacity-50"}`}>
                     <button onClick={() => setRecEdit(r.id)} className="flex-1 min-w-0 text-left">
                       <b className="block truncate">{r.name}</b>
-                      <span className="text-xs text-[#475569]">
+                      <span className="text-xs text-[var(--tx-475569)]">
                         {fmt(r.amount)} {r.frequency} · {r.active ? (due! < 0 ? `overdue since ${fmtShort(r.nextDate)}` : due === 0 ? "due today" : `next ${fmtShort(r.nextDate)}`) : "paused in your plan"}
                       </span>
                     </button>
@@ -136,7 +138,7 @@ export function SbExpenses() {
                         onClick={async () => {
                           if (await askConfirm(`Record ${r.name} (${fmt(r.amount)}) as paid? It's added to your expenses and the next date moves on.`, "Mark paid", false)) updateSb((d) => payRecurring(d, r.id, today));
                         }}
-                        className="h-9 px-3 rounded-lg border border-[#CBD5E1] text-xs font-bold"
+                        className="h-9 px-3 rounded-lg border border-[var(--bd-CBD5E1)] text-xs font-bold"
                       >
                         Mark paid
                       </button>
@@ -144,7 +146,7 @@ export function SbExpenses() {
                   </div>
                 );
               })}
-              {sb.recurring.length > 0 && <p className="m-0 text-xs text-[#475569]">Recurring costs only count as spending once you mark them paid, so nothing is counted twice.</p>}
+              {sb.recurring.length > 0 && <p className="m-0 text-xs text-[var(--tx-475569)]">Recurring costs only count as spending once you mark them paid, so nothing is counted twice.</p>}
             </Section>
           </div>
         </div>

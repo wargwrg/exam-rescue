@@ -10,6 +10,12 @@ import { askConfirm } from "../components/Confirm";
 import { OfferList, RedeemBox } from "../components/Offers";
 import { PaidReturn } from "../sb/Unlock";
 import { LegalLinks } from "./Legal";
+import { AppearanceRow } from "../components/fx";
+import { Icon } from "../components/ui";
+import { SbIcon } from "../sb/SbShell";
+
+const TOOL_CLS: Record<ToolId, string> = { "exam-rescue": "tool-er", coursework: "tool-cw", balance: "tool-sb" };
+const TOOL_ICON: Record<ToolId, React.ReactNode> = { "exam-rescue": Icon.plan(22), coursework: Icon.topics(22), balance: SbIcon.balance(22) };
 
 export function accessText(a: ProductAccess | null): { text: string; tone: "green" | "amber" | "red" | "grey" } {
   if (!a || a.kind === "none") return { text: `Not started · ${TRIAL_DAYS}-day free trial`, tone: "grey" };
@@ -18,7 +24,7 @@ export function accessText(a: ProductAccess | null): { text: string; tone: "gree
   return { text: "Trial ended", tone: "red" };
 }
 
-const TONE = { green: "bg-[#DCFCE7] text-[#14532D]", amber: "bg-[#FEF3C7] text-[#78350F]", red: "bg-[#FEE2E2] text-[#7F1D1D]", grey: "bg-[#E2E8F0] text-[#334155]" };
+const TONE = { green: "bg-[var(--bg-DCFCE7)] text-[var(--tx-14532D)]", amber: "bg-[var(--bg-FEF3C7)] text-[var(--tx-78350F)]", red: "bg-[var(--bg-FEE2E2)] text-[var(--tx-7F1D1D)]", grey: "bg-[var(--bg-E2E8F0)] text-[var(--tx-334155)]" };
 
 /** Back from a bundle checkout: waits until the newly bought tools show as paid. */
 export function HubPaid() {
@@ -70,9 +76,19 @@ export function Hub() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      <div className="bg-[#14213D] text-white">
-        <div className="max-w-[920px] mx-auto px-5 lg:px-8 pt-8 pb-10 flex flex-col gap-6">
+    <div className="tool-hub app-bg min-h-screen">
+      <div className="sidebar relative overflow-hidden text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+            maskImage: "linear-gradient(180deg, black, transparent)",
+            WebkitMaskImage: "linear-gradient(180deg, black, transparent)",
+          }}
+        />
+        <div className="relative max-w-[920px] mx-auto px-5 lg:px-8 pt-8 pb-12 flex flex-col gap-6">
           <Logo size={20} subtitle={false} />
           <div>
             <h1 className="m-0 text-[28px] lg:text-[34px] font-extrabold tracking-tight">{data.name ? `Hi ${data.name}` : "Your Clutch Up! tools"}</h1>
@@ -80,19 +96,23 @@ export function Hub() {
           </div>
         </div>
       </div>
-      <main className="max-w-[920px] mx-auto px-5 lg:px-8 -mt-5 pb-16 flex flex-col gap-6">
-        <section aria-label="Tools" className="grid gap-3 lg:grid-cols-3">
+      <main className="screen-enter max-w-[920px] mx-auto px-5 lg:px-8 -mt-6 pb-16 flex flex-col gap-6">
+        <section aria-label="Tools" className="stagger grid gap-3 lg:grid-cols-3">
           {tools.map((t) => {
             const s = accessText(t.a);
             return (
-              <Card key={t.id} className="p-5 flex flex-col gap-3 shadow-sm">
+              <Card key={t.id} className={`${TOOL_CLS[t.id]} relative overflow-hidden p-5 flex flex-col gap-3`}>
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "var(--accent)" }} />
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: "var(--accent-soft)", color: "var(--accent-text)" }}>
+                  {TOOL_ICON[t.id]}
+                </span>
                 <div className="flex flex-col gap-1">
                   <h2 className="m-0 text-lg font-extrabold">{OFFERS[t.id].name.replace(" pass", "")}</h2>
-                  <p className="m-0 text-sm text-[#475569] leading-snug">{t.blurb}</p>
+                  <p className="m-0 text-sm text-[var(--tx-475569)] leading-snug">{t.blurb}</p>
                 </div>
                 <span className={`self-start text-[11px] font-bold px-2 py-[3px] rounded-full ${TONE[s.tone]}`}>{s.text}</span>
-                <span className="text-xs text-[#475569]">{t.stat}</span>
-                <a href={t.href} className="mt-auto h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold text-sm flex items-center justify-center no-underline">
+                <span className="text-xs text-[var(--tx-475569)]">{t.stat}</span>
+                <a href={t.href} className="mt-auto h-11 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm flex items-center justify-center gap-1.5 no-underline shadow-[0_8px_18px_-10px_rgba(37,99,235,0.8)] transition-colors">
                   {t.cta}
                 </a>
               </Card>
@@ -104,14 +124,14 @@ export function Hub() {
           <h2 id="billing" className="m-0 text-[17px] font-extrabold">
             Passes & billing
           </h2>
-          <Card className="divide-y divide-[#E2E8F0]">
+          <Card className="divide-y divide-[var(--bd-E2E8F0)]">
             {tools.map((t) => {
               const s = accessText(t.a);
               return (
                 <div key={t.id} className="p-4 flex flex-wrap items-center gap-3">
                   <div className="flex-1 min-w-[180px] flex flex-col gap-0.5">
                     <span className="font-bold text-[15px]">{OFFERS[t.id].name}</span>
-                    <span className="text-xs text-[#475569]">
+                    <span className="text-xs text-[var(--tx-475569)]">
                       {OFFERS[t.id].label} · {PASS_MONTHS} months · pay once, no subscription
                     </span>
                   </div>
@@ -123,19 +143,22 @@ export function Hub() {
           <h3 className="m-0 mt-3 text-[15px] font-extrabold">Ways to unlock</h3>
           <OfferList />
           {!DEMO_MODE && <RedeemBox />}
-          <p className="m-0 text-xs text-[#475569]">Each tool has its own pass. Buying one never unlocks or removes another, and bundles simply unlock several at once.</p>
+          <p className="m-0 text-xs text-[var(--tx-475569)]">Each tool has its own pass. Buying one never unlocks or removes another, and bundles simply unlock several at once.</p>
         </section>
 
         <section aria-labelledby="acct" className="flex flex-col gap-2">
           <h2 id="acct" className="m-0 text-[17px] font-extrabold">
             Account
           </h2>
+          <Card className="p-4">
+            <AppearanceRow />
+          </Card>
           <Card className="p-4 flex flex-wrap items-center gap-3">
             <div className="flex-1 min-w-[180px] flex flex-col gap-0.5">
-              <span className="text-xs font-bold text-[#475569] uppercase tracking-wide">Signed in as</span>
+              <span className="text-xs font-bold text-[var(--tx-475569)] uppercase tracking-wide">Signed in as</span>
               <span className="font-semibold">{DEMO_MODE ? "Demo (this browser only)" : account?.email ?? "Your account"}</span>
             </div>
-            <button disabled={busy} onClick={out} className="h-10 px-4 rounded-xl border border-[#CBD5E1] font-bold text-sm">
+            <button disabled={busy} onClick={out} className="h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm">
               {DEMO_MODE ? "Reset demo" : "Sign out"}
             </button>
           </Card>

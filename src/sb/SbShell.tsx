@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { useStore } from "../lib/store";
-import { go } from "../lib/router";
-import { Icon, Logo } from "../components/ui";
-import { ToolSwitcher } from "../components/Tools";
+import { Icon } from "../components/ui";
+import { AppShell } from "../components/AppShell";
 
 const P = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 export const SbIcon = {
@@ -55,57 +54,14 @@ const TABS = [
 export function SbShell({ active, children }: { active: string; children: ReactNode }) {
   const { sbAccess } = useStore();
   const tabActive = TABS.some((t) => t.key === active) ? active : "more";
+  const trial =
+    sbAccess.kind === "trial"
+      ? { text: `Free trial · ${sbAccess.daysLeft > 1 ? `${sbAccess.daysLeft} days left` : `${sbAccess.hoursLeft}h left`}`, href: "#/sb/unlock", cta: "Unlock" }
+      : null;
   return (
-    <div className="min-h-screen bg-[#F8FAFC] lg:flex">
-      <aside className="hidden lg:flex w-[248px] shrink-0 bg-[#14213D] px-4 py-6 flex-col gap-5 sticky top-0 h-screen overflow-y-auto">
-        <Logo size={18} product="Student Balance" />
-        <nav aria-label="Student Balance" className="flex flex-col gap-0.5">
-          {SB_PAGES.map((t) => (
-            <a
-              key={t.key}
-              href={`#/${t.path}`}
-              aria-current={active === t.key ? "page" : undefined}
-              className={`flex items-center gap-2.5 h-10 px-3 rounded-[10px] text-sm no-underline ${active === t.key ? "bg-[#1D4ED8] text-white font-bold" : "text-[#CBD5E1] font-semibold hover:bg-[#1E2B4A]"}`}
-            >
-              {t.icon(19)}
-              {t.label}
-            </a>
-          ))}
-        </nav>
-        <div className="mt-auto">
-          <ToolSwitcher current="balance" />
-        </div>
-      </aside>
-
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
-        {sbAccess.kind === "trial" && (
-          <a href="#/sb/unlock" className="bg-[#14213D] lg:bg-[#FEF3C7] text-white lg:text-[#78350F] no-underline flex justify-between items-center px-5 lg:px-8 min-h-11 text-[13px] gap-2">
-            <span>
-              <b>Free trial</b> · {sbAccess.daysLeft > 1 ? `${sbAccess.daysLeft} days left` : `${sbAccess.hoursLeft}h left`}
-            </span>
-            <span className="text-[#FCD34D] lg:text-[#78350F] font-extrabold">Unlock Student Balance</span>
-          </a>
-        )}
-        <main className="flex-1 w-full max-w-[1100px] mx-auto px-5 lg:px-8 pb-28 lg:pb-12">{children}</main>
-        <nav
-          aria-label="Student Balance"
-          className="lg:hidden fixed bottom-0 inset-x-0 h-[76px] bg-white border-t border-[#E2E8F0] flex justify-around items-start pt-2.5 z-40"
-          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-        >
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              onClick={() => go(t.path)}
-              className={`flex flex-col items-center gap-1 min-w-14 min-h-11 text-[11px] ${tabActive === t.key ? "text-[#1D4ED8] font-bold" : "text-[#64748B] font-medium"}`}
-              aria-current={tabActive === t.key ? "page" : undefined}
-            >
-              {t.icon()}
-              <span>{t.label}</span>
-            </button>
-          ))}
-        </nav>
-      </div>
-    </div>
+    <AppShell tool="balance" name="Student Balance" sidebar={SB_PAGES} tabs={TABS} active={active} tabActive={tabActive} trial={trial}>
+      {children}
+    </AppShell>
   );
 }
 
@@ -116,25 +72,25 @@ export function SbMore() {
       <header className="pt-7 pb-3">
         <h1 className="m-0 text-[26px] font-extrabold tracking-tight">More</h1>
       </header>
-      <ul className="list-none m-0 p-0 flex flex-col gap-2">
+      <ul className="stagger list-none m-0 p-0 flex flex-col gap-2">
         {SB_PAGES.filter((p) => !["overview", "work", "expenses", "balance"].includes(p.key)).map((p) => (
           <li key={p.key}>
-            <a href={`#/${p.path}`} className="bg-white border border-[#E2E8F0] rounded-2xl px-4 py-3.5 flex items-center gap-3 no-underline text-[#0F172A]">
-              <span className="text-[#1D4ED8]">{p.icon()}</span>
+            <a href={`#/${p.path}`} className="bg-[var(--bg-FFFFFF)] border border-[var(--bd-E2E8F0)] rounded-2xl px-4 py-3.5 flex items-center gap-3 no-underline text-[var(--tx-0F172A)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--accent-soft)", color: "var(--accent-text)" }}>{p.icon(20)}</span>
               <span className="flex-1">
                 <b className="block text-[15px]">{p.label}</b>
-                <span className="text-xs text-[#475569]">{p.blurb}</span>
+                <span className="text-xs text-[var(--tx-475569)]">{p.blurb}</span>
               </span>
               {Icon.chevron()}
             </a>
           </li>
         ))}
         <li>
-          <a href="#/hub" className="bg-white border border-[#E2E8F0] rounded-2xl px-4 py-3.5 flex items-center gap-3 no-underline text-[#0F172A]">
-            <span className="text-[#1D4ED8]">{Icon.apps()}</span>
+          <a href="#/hub" className="bg-[var(--bg-FFFFFF)] border border-[var(--bd-E2E8F0)] rounded-2xl px-4 py-3.5 flex items-center gap-3 no-underline text-[var(--tx-0F172A)]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--accent-soft)", color: "var(--accent-text)" }}>{Icon.apps(20)}</span>
             <span className="flex-1">
               <b className="block text-[15px]">All Clutch Up! tools</b>
-              <span className="text-xs text-[#475569]">Exam Rescue, Coursework Command, account and billing</span>
+              <span className="text-xs text-[var(--tx-475569)]">Exam Rescue, Coursework Command, account and billing</span>
             </span>
             {Icon.chevron()}
           </a>

@@ -7,26 +7,27 @@ import { fmtLong } from "../lib/dates";
 import { askConfirm } from "../components/Confirm";
 import { Icon, PageHeader, Stepper, Toggle, fmtH } from "../components/ui";
 import { go } from "../lib/router";
+import { AppearanceRow } from "../components/fx";
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-1.5">
-      <h2 className="m-0 text-xs font-extrabold text-[#475569] tracking-wide">{title}</h2>
-      <div className="bg-white border border-[#E2E8F0] rounded-2xl divide-y divide-[#F1F5F9]">{children}</div>
+      <h2 className="m-0 text-xs font-extrabold text-[var(--tx-475569)] tracking-wide">{title}</h2>
+      <div className="bg-[var(--bg-FFFFFF)] border border-[var(--bd-E2E8F0)] rounded-2xl divide-y divide-[var(--bd-F1F5F9)]">{children}</div>
     </section>
   );
 }
 function Row({ label, children, href, onClick, danger }: { label: string; children?: ReactNode; href?: string; onClick?: () => void; danger?: boolean }) {
   const inner = (
     <>
-      <span className={`text-sm font-semibold ${danger ? "text-[#B91C1C]" : ""}`}>{label}</span>
-      <span className="flex items-center gap-1.5 text-sm text-[#475569]">
+      <span className={`text-sm font-semibold ${danger ? "text-[var(--tx-B91C1C)]" : ""}`}>{label}</span>
+      <span className="flex items-center gap-1.5 text-sm text-[var(--tx-475569)]">
         {children}
         {(href || onClick) && !danger && Icon.chevron(16)}
       </span>
     </>
   );
-  const cls = "flex justify-between items-center min-h-12 px-3.5 gap-3 w-full text-left no-underline text-[#0F172A]";
+  const cls = "flex justify-between items-center min-h-12 px-3.5 gap-3 w-full text-left no-underline text-[var(--tx-0F172A)]";
   if (href)
     return (
       <a href={href} className={cls}>
@@ -71,7 +72,11 @@ export function Settings() {
     <div className="max-w-[640px]">
       <PageHeader title="Settings" />
       <div className="flex flex-col gap-4">
-        <a href="#/unlock" className="bg-[#14213D] text-white rounded-2xl p-4 flex justify-between items-center no-underline">
+        <div className="ui-card rounded-2xl border border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)] p-4 lg:col-span-2">
+          <AppearanceRow />
+        </div>
+        
+        <a href="#/unlock" className="bg-[var(--bg-14213D)] text-white rounded-2xl p-4 flex justify-between items-center no-underline">
           <span className="flex flex-col gap-0.5">
             <span className="font-extrabold text-[15px]">
               {access?.kind === "paid" ? `Season pass · active until ${fmtLong(access.until.slice(0, 10))}` : access?.kind === "trial" ? `Free trial · ${access.daysLeft} day${access.daysLeft === 1 ? "" : "s"} left` : "Trial ended"}
@@ -109,7 +114,7 @@ export function Settings() {
           <Row label="Study on exam days">
             <Toggle label="Study on exam days" on={s.studyOnExamDays} onChange={(v) => update((d) => void (d.settings.studyOnExamDays = v))} />
           </Row>
-          <div className="px-3.5 py-3 text-xs leading-relaxed text-[#475569]">
+          <div className="px-3.5 py-3 text-xs leading-relaxed text-[var(--tx-475569)]">
             Priority score = 40% weakness + 30% importance + 30% exam urgency, plus up to +15 for topics flagged in past papers. High ≥ 70, Medium ≥ 45.
           </div>
         </Group>
@@ -142,11 +147,11 @@ export function Settings() {
             setAccount(null);
             go("");
           }}
-          className="text-sm font-bold text-[#B91C1C] min-h-11"
+          className="text-sm font-bold text-[var(--tx-B91C1C)] min-h-11"
         >
           {DEMO_MODE ? "Reset demo (delete trial and data)" : "Sign out"}
         </button>
-        <p className="text-xs text-center text-[#64748B]">Exam Rescue by Clutch Up · a planning tool, not a guarantee of results.</p>
+        <p className="text-xs text-center text-[var(--tx-64748B)]">Exam Rescue by Clutch Up · a planning tool, not a guarantee of results.</p>
       </div>
     </div>
   );

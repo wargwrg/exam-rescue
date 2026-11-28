@@ -80,7 +80,7 @@ export function Logo({ dark = true, size = 20, subtitle = true, product = "Exam 
     <div className="flex flex-col items-start gap-1.5">
       <img src={src} alt="Clutch Up!" style={{ height: size * 1.4, width: "auto" }} draggable={false} />
       {subtitle && (
-        <span className={`font-semibold tracking-wide ${dark ? "text-[#93C5FD]" : "text-[#0038D1]"}`} style={{ fontSize: size * 0.62 }}>
+        <span className={`font-semibold tracking-wide ${dark ? "text-[#93C5FD]" : "text-[var(--tx-0038D1)]"}`} style={{ fontSize: size * 0.62 }}>
           {product}
         </span>
       )}
@@ -95,24 +95,24 @@ export function Dot({ color }: { color: string }) {
 
 const BADGE: Record<string, string> = {
   High: "bg-[#DC2626] text-white",
-  Medium: "bg-[#FDE68A] text-[#78350F]",
-  Low: "bg-[#DBEAFE] text-[#1E3A8A]",
-  Mastered: "bg-[#DCFCE7] text-[#14532D]",
-  "Past paper": "bg-[#EDE9FE] text-[#4C1D95]",
-  Buffer: "bg-[#E2E8F0] text-[#334155]",
+  Medium: "bg-[var(--bg-FDE68A)] text-[var(--tx-78350F)]",
+  Low: "bg-[var(--bg-DBEAFE)] text-[var(--tx-1E3A8A)]",
+  Mastered: "bg-[var(--bg-DCFCE7)] text-[var(--tx-14532D)]",
+  "Past paper": "bg-[var(--bg-EDE9FE)] text-[var(--tx-4C1D95)]",
+  Buffer: "bg-[var(--bg-E2E8F0)] text-[var(--tx-334155)]",
 };
 export function Badge({ label }: { label: PriorityLabel | "Past paper" | "Buffer" }) {
   return <span className={`text-[11px] font-bold px-2 py-[3px] rounded-full whitespace-nowrap ${BADGE[label]}`}>{label}</span>;
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`bg-white border border-[#E2E8F0] rounded-2xl ${className}`}>{children}</div>;
+  return <div className={`ui-card bg-[var(--bg-FFFFFF)] border border-[var(--bd-E2E8F0)] rounded-2xl ${className}`}>{children}</div>;
 }
 
 export function Bar({ pct, color = "#2563EB", h = 6 }: { pct: number; color?: string; h?: number }) {
   return (
-    <div aria-hidden="true" className="w-full rounded-full bg-[#E2E8F0] overflow-hidden" style={{ height: h }}>
-      <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
+    <div aria-hidden="true" className="w-full rounded-full bg-[var(--bg-E2E8F0)] overflow-hidden" style={{ height: h }}>
+      <div className="bar-fill h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
     </div>
   );
 }
@@ -135,7 +135,7 @@ export function SecondaryButton(p: { children: ReactNode; onClick?: () => void; 
     <button
       type={p.type ?? "button"}
       onClick={p.onClick}
-      className={`min-h-11 px-4 rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] font-semibold text-sm flex items-center justify-center gap-1.5 hover:bg-[#F8FAFC] ${p.className ?? ""}`}
+      className={`min-h-11 px-4 rounded-xl border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] font-semibold text-sm flex items-center justify-center gap-1.5 hover:bg-[var(--hv-F8FAFC)] ${p.className ?? ""}`}
     >
       {p.children}
     </button>
@@ -153,7 +153,7 @@ export function Segmented<T extends string | number>(p: { options: { value: T; l
             type="button"
             aria-pressed={on}
             onClick={() => p.onChange(o.value)}
-            className={`h-11 rounded-[10px] text-[15px] ${on ? "border-2 border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8] font-bold" : "border border-[#CBD5E1] bg-white text-[#0F172A] font-semibold"}`}
+            className={`h-11 rounded-[10px] text-[15px] ${on ? "border-2 border-[#2563EB] bg-[var(--bg-EFF6FF)] text-[var(--tx-1D4ED8)] font-bold" : "border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] font-semibold"}`}
           >
             {o.label}
           </button>
@@ -168,12 +168,12 @@ export function Stepper(p: { value: number; onChange: (v: number) => void; step?
   const set = (v: number) => p.onChange(Math.max(p.min ?? 0, Math.min(p.max ?? 24, Math.round(v * 100) / 100)));
   return (
     <div className="flex items-center gap-2">
-      <button type="button" aria-label={`Less ${p.label}`} onClick={() => set(p.value - step)} className="w-9 h-9 rounded-[10px] border border-[#CBD5E1] bg-white text-lg">−</button>
+      <button type="button" aria-label={`Less ${p.label}`} onClick={() => set(p.value - step)} className="w-9 h-9 rounded-[10px] border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-lg">−</button>
       <span className="w-12 text-center font-bold text-[15px]">
         {p.value}
         {p.suffix ?? "h"}
       </span>
-      <button type="button" aria-label={`More ${p.label}`} onClick={() => set(p.value + step)} className="w-9 h-9 rounded-[10px] border border-[#CBD5E1] bg-white text-lg">+</button>
+      <button type="button" aria-label={`More ${p.label}`} onClick={() => set(p.value + step)} className="w-9 h-9 rounded-[10px] border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-lg">+</button>
     </div>
   );
 }
@@ -186,23 +186,23 @@ export function Toggle(p: { on: boolean; onChange: (v: boolean) => void; label: 
       aria-checked={p.on}
       aria-label={p.label}
       onClick={() => p.onChange(!p.on)}
-      className={`relative w-12 h-7 rounded-full shrink-0 ${p.on ? "bg-[#2563EB]" : "bg-[#CBD5E1]"}`}
+      className={`relative w-12 h-7 rounded-full shrink-0 ${p.on ? "bg-[#2563EB]" : "bg-[var(--bg-CBD5E1)]"}`}
     >
-      <span className={`absolute top-[3px] w-[22px] h-[22px] rounded-full bg-white transition-all ${p.on ? "right-[3px]" : "left-[3px]"}`} />
+      <span className={`absolute top-[3px] w-[22px] h-[22px] rounded-full bg-[var(--bg-FFFFFF)] shadow-sm transition-all ${p.on ? "right-[3px]" : "left-[3px]"}`} />
     </button>
   );
 }
 
 export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="text-xs font-bold text-[#475569] tracking-wide uppercase">
+    <label htmlFor={htmlFor} className="text-xs font-bold text-[var(--tx-475569)] tracking-wide uppercase">
       {children}
     </label>
   );
 }
 
 export const inputCls =
-  "h-11 w-full border border-[#CBD5E1] rounded-[10px] px-3 text-[15px] bg-white text-[#0F172A] focus:outline-2 focus:outline-[#2563EB]";
+  "h-11 w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[#2563EB]";
 
 /** Bottom sheet on phones, centred dialog on laptops. */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
@@ -215,17 +215,17 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end lg:items-center justify-center">
-      <button aria-label="Close" className="absolute inset-0 bg-[#0F172A]/55" onClick={onClose} />
+      <button aria-label="Close" className="sheet-overlay absolute inset-0 bg-[#020617]/55 backdrop-blur-[2px]" onClick={onClose} />
       <section
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative w-full lg:max-w-lg bg-white text-[#0F172A] rounded-t-3xl lg:rounded-3xl px-6 pt-3 pb-7 max-h-[92vh] overflow-y-auto"
+        className="sheet-panel relative w-full lg:max-w-lg bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] rounded-t-3xl lg:rounded-3xl px-6 pt-3 pb-7 max-h-[92vh] overflow-y-auto shadow-[0_-10px_40px_-12px_rgba(2,6,23,0.35)] border-t border-[var(--card-border)]"
       >
-        <div aria-hidden="true" className="w-10 h-[5px] rounded-full bg-[#CBD5E1] mx-auto mb-3 lg:hidden" />
+        <div aria-hidden="true" className="w-10 h-[5px] rounded-full bg-[var(--bg-CBD5E1)] mx-auto mb-3 lg:hidden" />
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-xl font-extrabold">{title}</h2>
-          <button aria-label="Close" onClick={onClose} className="w-11 h-11 -mr-3 flex items-center justify-center text-[#475569]">
+          <button aria-label="Close" onClick={onClose} className="w-11 h-11 -mr-3 flex items-center justify-center text-[var(--tx-475569)]">
             {Icon.x()}
           </button>
         </div>
@@ -239,7 +239,7 @@ export function PageHeader({ eyebrow, title, right }: { eyebrow?: ReactNode; tit
   return (
     <header className="pt-7 pb-3 flex justify-between items-end gap-3">
       <div className="flex flex-col gap-1">
-        {eyebrow && <span className="text-[13px] font-semibold text-[#475569]">{eyebrow}</span>}
+        {eyebrow && <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{eyebrow}</span>}
         <h1 className="m-0 text-[26px] lg:text-[32px] font-extrabold tracking-tight">{title}</h1>
       </div>
       {right}
@@ -250,7 +250,7 @@ export function PageHeader({ eyebrow, title, right }: { eyebrow?: ReactNode; tit
 export function BackHeader({ onBack, children }: { onBack: () => void; children?: ReactNode }) {
   return (
     <header className="pt-4 pb-2 flex items-center gap-1.5">
-      <button aria-label="Back" onClick={onBack} className="w-11 h-11 -ml-3 flex items-center justify-center text-[#0F172A]">
+      <button aria-label="Back" onClick={onBack} className="w-11 h-11 -ml-3 flex items-center justify-center text-[var(--tx-0F172A)]">
         {Icon.back()}
       </button>
       {children}

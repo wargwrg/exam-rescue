@@ -218,6 +218,19 @@ export async function startProductTrial(a: Account, product: NewProduct): Promis
 export function setNextRoute(route: string | null) {
   lsSet(LS_NEXT, route);
 }
+/** True if this browser looks signed in, so loading can show the app's outline instead of the sign-up page's. */
+export function hasStoredSession(): boolean {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) ?? "";
+      if ((k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "clutchup.account.v1") return true;
+    }
+  } catch {
+    /* storage blocked */
+  }
+  return false;
+}
+
 /** A pass picked before signing in: checkout opens as soon as the student is signed in. */
 export function setPendingOffer(offer: OfferId | null) {
   lsSet(LS_BUY, offer);

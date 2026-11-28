@@ -85,8 +85,8 @@ export function SbSetup() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      <div className="bg-[#14213D] text-white">
+    <div className="min-h-screen bg-[var(--bg-F8FAFC)]">
+      <div className="bg-[var(--bg-14213D)] text-white">
         <div className="max-w-[640px] mx-auto px-5 pt-6 pb-6 flex flex-col gap-4">
           <div className="flex justify-between items-center">
             <Logo size={16} product="Student Balance" />
@@ -154,7 +154,7 @@ export function SbSetup() {
               <Card className="p-4 flex flex-col gap-1.5">
                 <Label htmlFor="s-exp">Roughly how much do you spend a month?</Label>
                 <input id="s-exp" type="number" inputMode="decimal" min={0} step={1} className={inputCls} value={f.expenses} onChange={(e) => p({ expenses: e.target.value })} />
-                <span className="text-xs text-[#475569]">Everything: food, transport, phone, going out, rent if you pay it.</span>
+                <span className="text-xs text-[var(--tx-475569)]">Everything: food, transport, phone, going out, rent if you pay it.</span>
               </Card>
               <Card className="p-4 flex flex-col gap-3">
                 <span className="text-sm font-bold">A savings goal (optional)</span>
@@ -196,7 +196,7 @@ export function SbSetup() {
                   {WEEKDAY_SHORT.map((w, i) => {
                     const on = f.classDays.includes(i);
                     return (
-                      <button key={w} type="button" aria-pressed={on} onClick={() => p({ classDays: on ? f.classDays.filter((x) => x !== i) : [...f.classDays, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[#1D4ED8] text-white" : "border border-[#CBD5E1]"}`}>
+                      <button key={w} type="button" aria-pressed={on} onClick={() => p({ classDays: on ? f.classDays.filter((x) => x !== i) : [...f.classDays, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
                         {w}
                       </button>
                     );
@@ -209,7 +209,7 @@ export function SbSetup() {
                 </div>
               </Card>
               {hasER ? (
-                <Card className="p-4 text-sm text-[#334155]">Your exams come from Exam Rescue automatically.</Card>
+                <Card className="p-4 text-sm text-[var(--tx-334155)]">Your exams come from Exam Rescue automatically.</Card>
               ) : (
                 <Card className="p-4 flex flex-col gap-2">
                   <span className="text-sm font-bold">Next exam (optional)</span>
@@ -222,7 +222,7 @@ export function SbSetup() {
             </>
           )}
           {err && (
-            <p role="alert" className="m-0 text-sm text-[#B91C1C] font-semibold">
+            <p role="alert" className="m-0 text-sm text-[var(--tx-B91C1C)] font-semibold">
               {err}
             </p>
           )}
@@ -230,7 +230,7 @@ export function SbSetup() {
             {step < 3 ? "Next" : "See my dashboard"}
           </button>
           {step > 1 && (
-            <button type="button" onClick={() => setStep(step - 1)} className="text-sm font-semibold text-[#475569] min-h-11">
+            <button type="button" onClick={() => setStep(step - 1)} className="text-sm font-semibold text-[var(--tx-475569)] min-h-11">
               Back
             </button>
           )}

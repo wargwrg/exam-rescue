@@ -3,23 +3,24 @@ import { useMemo } from "react";
 import { useStore } from "../lib/store";
 import { formatMoney } from "../lib/sb/engine";
 import { Card } from "../components/ui";
+import { tx, bgc } from "../lib/theme";
 
 export function useMoney() {
   const { sb } = useStore();
   return useMemo(() => formatMoney(sb.prefs.currency), [sb.prefs.currency]);
 }
 
-export const selectCls = "h-11 w-full border border-[#CBD5E1] rounded-[10px] px-3 text-[15px] bg-white text-[#0F172A] focus:outline-2 focus:outline-[#2563EB]";
-export const textareaCls = "w-full border border-[#CBD5E1] rounded-[10px] px-3 py-2 text-[15px] bg-white text-[#0F172A] focus:outline-2 focus:outline-[#2563EB]";
+export const selectCls = "h-11 w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[#2563EB]";
+export const textareaCls = "w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 py-2 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[#2563EB]";
 
 export function Stat({ label, value, sub, tone = "#1E3A8A" }: { label: string; value: ReactNode; sub?: ReactNode; tone?: string }) {
   return (
     <Card className="p-3.5 lg:p-4 flex flex-col gap-0.5 min-w-0">
-      <span className="text-[11px] font-extrabold text-[#475569] tracking-wide uppercase">{label}</span>
-      <span className="text-[22px] lg:text-[26px] font-extrabold truncate" style={{ color: tone }}>
+      <span className="text-[11px] font-extrabold text-[var(--tx-475569)] tracking-wide uppercase">{label}</span>
+      <span className="text-[22px] lg:text-[26px] font-extrabold truncate" style={{ color: tx(tone) }}>
         {value}
       </span>
-      {sub && <span className="text-xs text-[#475569]">{sub}</span>}
+      {sub && <span className="text-xs text-[var(--tx-475569)]">{sub}</span>}
     </Card>
   );
 }
@@ -27,7 +28,7 @@ export function Stat({ label, value, sub, tone = "#1E3A8A" }: { label: string; v
 export const TONE_BG = { green: "#16A34A", amber: "#D97706", red: "#DC2626" } as const;
 
 export function Alert({ level, children, href }: { level: "red" | "amber" | "blue"; children: ReactNode; href?: string }) {
-  const cls = level === "red" ? "border-[#FECACA] text-[#7F1D1D]" : level === "amber" ? "border-[#FDE68A] text-[#78350F]" : "border-[#BFDBFE] text-[#1E3A8A]";
+  const cls = level === "red" ? "border-[var(--bd-FECACA)] text-[var(--tx-7F1D1D)]" : level === "amber" ? "border-[var(--bd-FDE68A)] text-[var(--tx-78350F)]" : "border-[var(--bd-BFDBFE)] text-[var(--tx-1E3A8A)]";
   const dot = level === "red" ? "bg-[#DC2626]" : level === "amber" ? "bg-[#D97706]" : "bg-[#2563EB]";
   const inner = (
     <>
@@ -36,11 +37,11 @@ export function Alert({ level, children, href }: { level: "red" | "amber" | "blu
     </>
   );
   return href ? (
-    <a href={href} className={`bg-white border rounded-xl px-3 py-2.5 text-[13px] no-underline flex gap-2 items-start ${cls}`}>
+    <a href={href} className={`bg-[var(--bg-FFFFFF)] border rounded-xl px-3 py-2.5 text-[13px] no-underline flex gap-2 items-start ${cls}`}>
       {inner}
     </a>
   ) : (
-    <div className={`bg-white border rounded-xl px-3 py-2.5 text-[13px] flex gap-2 items-start ${cls}`}>{inner}</div>
+    <div className={`bg-[var(--bg-FFFFFF)] border rounded-xl px-3 py-2.5 text-[13px] flex gap-2 items-start ${cls}`}>{inner}</div>
   );
 }
 
@@ -53,9 +54,9 @@ export function HBars({ rows, fmt }: { rows: { label: string; value: number; col
         <div key={r.label} className="flex flex-col gap-1">
           <span className="flex justify-between text-xs">
             <b>{r.label}</b>
-            <span className="text-[#475569]">{fmt(r.value)}</span>
+            <span className="text-[var(--tx-475569)]">{fmt(r.value)}</span>
           </span>
-          <div className="h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
+          <div className="h-2 rounded-full bg-[var(--bg-E2E8F0)] overflow-hidden">
             <div className="h-full rounded-full" style={{ width: `${(r.value / top) * 100}%`, background: r.color ?? "#1D4ED8" }} />
           </div>
         </div>
@@ -89,7 +90,7 @@ export function SmallButton({ children, onClick, primary = false, danger = false
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`min-h-10 px-3.5 rounded-xl text-sm font-bold flex items-center gap-1.5 ${primary ? "bg-[#1D4ED8] text-white" : danger ? "border border-[#FECACA] text-[#B91C1C] bg-white" : "border border-[#CBD5E1] bg-white text-[#0F172A]"}`}
+      className={`min-h-10 px-3.5 rounded-xl text-sm font-bold flex items-center gap-1.5 ${primary ? "bg-[#1D4ED8] text-white" : danger ? "border border-[var(--bd-FECACA)] text-[var(--tx-B91C1C)] bg-[var(--bg-FFFFFF)]" : "border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)]"}`}
     >
       {children}
     </button>

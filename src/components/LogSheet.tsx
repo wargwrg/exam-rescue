@@ -71,7 +71,7 @@ export function LogSheet({ preset, onClose }: { preset: LogPreset | null | "free
         {p && subject && (
           <div className="flex items-center gap-1.5 -mt-1">
             <Dot color={subject.color} />
-            <span className="text-[13px] font-semibold text-[#475569]">{subject.name}</span>
+            <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{subject.name}</span>
           </div>
         )}
         {free && (
@@ -152,13 +152,13 @@ export function LogSheet({ preset, onClose }: { preset: LogPreset | null | "free
             <div className="flex flex-col gap-2">
               <Label>How confident do you feel now?</Label>
               <Segmented label="Confidence" value={conf} onChange={setConf} options={[1, 2, 3, 4, 5].map((v) => ({ value: v, label: String(v) }))} />
-              <span className="text-xs text-[#475569]">Was {topic.confidence}. Updating this re-prioritises the topic straight away.</span>
+              <span className="text-xs text-[var(--tx-475569)]">Was {topic.confidence}. Updating this re-prioritises the topic straight away.</span>
             </div>
-            <label className="flex items-center gap-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3.5 py-3 min-h-11">
+            <label className="flex items-center gap-3 bg-[var(--bg-F8FAFC)] border border-[var(--bd-E2E8F0)] rounded-xl px-3.5 py-3 min-h-11">
               <input type="checkbox" checked={mastered} onChange={(e) => setMastered(e.target.checked)} className="w-[22px] h-[22px] accent-[#16A34A]" />
               <span className="flex flex-col gap-0.5">
                 <span className="font-bold text-[15px]">I've mastered this topic</span>
-                <span className="text-xs text-[#475569]">Only tick when you're confident. Time spent ≠ mastered.</span>
+                <span className="text-xs text-[var(--tx-475569)]">Only tick when you're confident. Time spent ≠ mastered.</span>
               </span>
             </label>
           </>

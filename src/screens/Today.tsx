@@ -6,6 +6,8 @@ import { Badge, Bar, Card, Dot, Icon, fmtH } from "../components/ui";
 import { LogSheet, type LogPreset } from "../components/LogSheet";
 import { AppsLink } from "../components/Tools";
 import { ShiftNotice } from "../components/ShiftNotice";
+import { tx, bgc } from "../lib/theme";
+import { SubjectBadge } from "../components/fx";
 
 export function Today() {
   const { data, plan, today } = useStore();
@@ -53,16 +55,16 @@ export function Today() {
     const label = s.kind === "pastpaper" ? "Past paper" : s.kind === "buffer" ? "Buffer" : m?.label ?? "Low";
     const name = s.kind === "pastpaper" ? "Past-paper practice (timed)" : s.kind === "buffer" ? "Review weakest topics or an extra past paper" : t?.name;
     return (
-      <li key={s.index} className={`bg-white rounded-2xl px-3.5 py-3 flex items-center gap-3 ${i === 0 ? "border-2 border-[#2563EB]" : "border border-[#E2E8F0]"}`}>
+      <li key={s.index} className={`bg-[var(--bg-FFFFFF)] rounded-2xl px-3.5 py-3 flex items-center gap-3 ${i === 0 ? "border-2 border-[#2563EB]" : "border border-[var(--bd-E2E8F0)]"}`}>
+        {sub && <SubjectBadge name={sub.name} color={sub.color} size={40} />}
         <div className="flex-1 min-w-0 flex flex-col gap-1">
           <div className="flex items-center gap-1.5">
-            {sub && <Dot color={sub.color} />}
-            <span className="text-xs font-semibold text-[#475569]">
+            <span className="text-xs font-semibold text-[var(--tx-475569)]">
               {sub?.name} · {fmtH(plan.sessionLen)}
             </span>
           </div>
           {t ? (
-            <a href={`#/topic/${t.id}`} className="text-base font-bold text-[#0F172A] no-underline truncate">
+            <a href={`#/topic/${t.id}`} className="text-base font-bold text-[var(--tx-0F172A)] no-underline truncate">
               {name}
             </a>
           ) : (
@@ -74,7 +76,7 @@ export function Today() {
         </div>
         <button
           onClick={() => setLogging({ subjectId: s.subjectId, topicId: s.topicId, kind: s.kind })}
-          className={`h-10 px-4 rounded-[10px] font-bold text-sm ${i === 0 ? "bg-[#2563EB] text-white" : "border border-[#CBD5E1] text-[#0F172A]"}`}
+          className={`h-10 px-4 rounded-[10px] font-bold text-sm ${i === 0 ? "bg-[#2563EB] text-white" : "border border-[var(--bd-CBD5E1)] text-[var(--tx-0F172A)]"}`}
         >
           Done
         </button>
@@ -86,7 +88,7 @@ export function Today() {
     <>
       <header className="pt-6 pb-3 flex justify-between items-start">
         <div className="flex flex-col gap-1">
-          <span className="text-[13px] font-semibold text-[#475569]">{fmtLong(today)}</span>
+          <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
           <h1 className="m-0 text-[26px] lg:text-[32px] font-extrabold tracking-tight">
             {greet}
             {data.name ? `, ${data.name}` : ""}
@@ -94,7 +96,7 @@ export function Today() {
         </div>
         <div className="lg:hidden flex -mr-2.5">
           <AppsLink />
-          <a href="#/settings" aria-label="Settings" className="w-11 h-11 flex items-center justify-center text-[#334155]">
+          <a href="#/settings" aria-label="Settings" className="w-11 h-11 flex items-center justify-center text-[var(--tx-334155)]">
             {Icon.gear()}
           </a>
         </div>
@@ -110,11 +112,11 @@ export function Today() {
             { l: "STUDY STREAK", v: `${streak} day${streak === 1 ? "" : "s"}`, s: `${fmtH(week)} of ${fmtH(weekTarget)} this week`, c: "#1E3A8A" },
           ].map((k) => (
             <Card key={k.l} className="p-4 flex flex-col gap-1">
-              <span className="text-[11px] font-extrabold text-[#475569] tracking-wide">{k.l}</span>
-              <span className="text-[28px] font-extrabold" style={{ color: k.c }}>
+              <span className="text-[11px] font-extrabold text-[var(--tx-475569)] tracking-wide">{k.l}</span>
+              <span className="text-[28px] font-extrabold" style={{ color: tx(k.c) }}>
                 {k.v}
               </span>
-              <span className="text-xs text-[#475569]">{k.s}</span>
+              <span className="text-xs text-[var(--tx-475569)]">{k.s}</span>
             </Card>
           ))}
         </div>
@@ -122,12 +124,12 @@ export function Today() {
         {/* phone countdown chips */}
         <section aria-label="Exam countdown" className="flex gap-2 lg:hidden overflow-x-auto">
           {exams.map((s) => (
-            <div key={s.subject.id} className={`flex-1 min-w-[96px] rounded-xl px-3 py-2.5 flex flex-col gap-0.5 ${s.daysLeft! <= 21 ? "bg-[#FEF3C7]" : "bg-[#DBEAFE]"}`}>
-              <span className={`text-[22px] font-extrabold ${s.daysLeft! <= 7 ? "text-[#B91C1C]" : s.daysLeft! <= 21 ? "text-[#B45309]" : "text-[#1E3A8A]"}`}>
+            <div key={s.subject.id} className={`flex-1 min-w-[96px] rounded-xl px-3 py-2.5 flex flex-col gap-0.5 ${s.daysLeft! <= 21 ? "bg-[var(--bg-FEF3C7)]" : "bg-[var(--bg-DBEAFE)]"}`}>
+              <span className={`text-[22px] font-extrabold ${s.daysLeft! <= 7 ? "text-[var(--tx-B91C1C)]" : s.daysLeft! <= 21 ? "text-[var(--tx-B45309)]" : "text-[var(--tx-1E3A8A)]"}`}>
                 {s.daysLeft}
                 <span className="text-xs font-bold"> days</span>
               </span>
-              <span className="text-xs font-semibold text-[#334155] truncate">{s.subject.name}</span>
+              <span className="text-xs font-semibold text-[var(--tx-334155)] truncate">{s.subject.name}</span>
             </div>
           ))}
         </section>
@@ -135,14 +137,14 @@ export function Today() {
         <ShiftNotice />
         {plan.totals.workload > 0 &&
           (shortfall > 0 ? (
-            <div role="status" className="bg-[#FEE2E2] text-[#7F1D1D] rounded-xl px-3 py-2.5 text-[13px] font-semibold flex gap-2 items-start">
-              <span className="text-[#DC2626] mt-0.5">{Icon.alert()}</span>
+            <div role="status" className="bg-[var(--bg-FEE2E2)] text-[var(--tx-7F1D1D)] rounded-xl px-3 py-2.5 text-[13px] font-semibold flex gap-2 items-start">
+              <span className="text-[var(--tx-DC2626)] mt-0.5">{Icon.alert()}</span>
               <span>
                 Not enough time: {fmtH(shortfall)} of revision won't fit before your exams. Your plan covers the highest-priority topics first.
               </span>
             </div>
           ) : (
-            <div role="status" className="bg-[#DCFCE7] text-[#14532D] rounded-xl px-3 py-2.5 text-[13px] font-semibold flex gap-2 items-center">
+            <div role="status" className="bg-[var(--bg-DCFCE7)] text-[var(--tx-14532D)] rounded-xl px-3 py-2.5 text-[13px] font-semibold flex gap-2 items-center">
               {Icon.check()} On track: everything fits{buffer > 0 ? `, with ${fmtH(buffer)} to spare` : ""}.
             </div>
           ))}
@@ -151,46 +153,49 @@ export function Today() {
           <section className="flex flex-col gap-2">
             <div className="flex justify-between items-baseline">
               <h2 className="m-0 text-[17px] font-extrabold">Today's plan</h2>
-              <span className="text-[13px] text-[#475569] font-semibold">
+              <span className="text-[13px] text-[var(--tx-475569)] font-semibold">
                 {doneToday.length} of {totalToday} done{todays.length ? ` · ${fmtH(todays.length * plan.sessionLen)} left` : ""}
               </span>
             </div>
-            <ul className="list-none m-0 p-0 flex flex-col gap-2">
+            <ul className="stagger list-none m-0 p-0 flex flex-col gap-2">
               {doneToday.map((l) => {
                 const sub = subj(l.subjectId);
                 const t = topic(l.topicId);
                 return (
-                  <li key={l.id} className="opacity-60 bg-white border border-[#E2E8F0] rounded-2xl px-3.5 py-3 flex items-center gap-3">
+                  <li key={l.id} className="done-fade opacity-65 bg-[var(--bg-FFFFFF)] border border-[var(--bd-E2E8F0)] rounded-2xl px-3.5 py-3 flex items-center gap-3">
+                    {sub && <SubjectBadge name={sub.name} color={sub.color} size={40} />}
                     <div className="flex-1 min-w-0 flex flex-col gap-1">
                       <div className="flex items-center gap-1.5">
-                        {sub && <Dot color={sub.color} />}
-                        <span className="text-xs font-semibold text-[#475569]">
+                        <span className="text-xs font-semibold text-[var(--tx-475569)]">
                           {sub?.name} · {fmtH(l.hours)}
                         </span>
                       </div>
                       <span className="text-base font-bold truncate">{t?.name ?? (l.type === "pastpaper" ? "Past paper" : "Study session")}</span>
                     </div>
-                    <span className="flex items-center gap-1 text-[#15803D] font-bold text-[13px]">{Icon.check()} Done</span>
+                    <span className="flex items-center gap-1.5 text-[var(--tx-15803D)] font-bold text-[13px]">
+                      <span className="tick-in flex h-6 w-6 items-center justify-center rounded-full bg-[#16A34A] text-white">{Icon.check(13)}</span>
+                      Done
+                    </span>
                   </li>
                 );
               })}
               {todays.map(sessionRow)}
             </ul>
             {totalToday === 0 && (
-              <Card className="p-4 text-sm text-[#475569]">
+              <Card className="p-4 text-sm text-[var(--tx-475569)]">
                 {plan.totals.workload === 0 && plan.totals.topics > 0
                   ? "Everything is planned and covered. Nice work!"
                   : "No sessions today: it's a day off, an exam day, or there's no time set for today. Enjoy the break!"}
               </Card>
             )}
-            <button onClick={() => setLogging("free")} className="self-start text-sm font-semibold text-[#1D4ED8] min-h-11">
+            <button onClick={() => setLogging("free")} className="self-start text-sm font-semibold text-[var(--tx-1D4ED8)] min-h-11">
               + Log something else you studied
             </button>
             {(plan.days[0]?.date === today ? plan.days[0]?.coursework ?? 0 : 0) > 0 && (
-              <a href="#/cc" className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl px-3.5 py-3 flex items-center gap-3 no-underline text-[#1E3A8A]">
+              <a href="#/cc" className="bg-[var(--bg-EFF6FF)] border border-[var(--bd-BFDBFE)] rounded-2xl px-3.5 py-3 flex items-center gap-3 no-underline text-[var(--tx-1E3A8A)]">
                 <span className="flex-1 text-sm">
                   <b>Also today: {fmtH(plan.days[0].coursework!)} of coursework</b>
-                  <span className="block text-xs text-[#475569]">Planned in Coursework Command, using today's study hours. Your revision is planned around it.</span>
+                  <span className="block text-xs text-[var(--tx-475569)]">Planned in Coursework Command, using today's study hours. Your revision is planned around it.</span>
                 </span>
                 {Icon.chevron()}
               </a>
@@ -206,28 +211,28 @@ export function Today() {
                     <span className="flex items-center gap-2 font-bold text-sm">
                       <Dot color={s.subject.color} />
                       {s.subject.name}
-                      <span className="font-medium text-[#475569] text-xs">{fmtShort(s.subject.examDate)}</span>
+                      <span className="font-medium text-[var(--tx-475569)] text-xs">{fmtShort(s.subject.examDate)}</span>
                     </span>
-                    <span className={`font-extrabold ${s.daysLeft! <= 21 ? "text-[#B45309]" : "text-[#1E3A8A]"}`}>{s.daysLeft} days</span>
+                    <span className={`font-extrabold ${s.daysLeft! <= 21 ? "text-[var(--tx-B45309)]" : "text-[var(--tx-1E3A8A)]"}`}>{s.daysLeft} days</span>
                   </div>
                   <Bar pct={s.topicsTotal ? (s.topicsMastered / s.topicsTotal) * 100 : 0} color="#16A34A" />
                 </div>
               ))}
             </Card>
             {alerts.map((a, i) => {
-              const cls = a.tone === "red" ? "border-[#FECACA] text-[#7F1D1D]" : a.tone === "amber" ? "border-[#FDE68A] text-[#78350F]" : "border-[#BFDBFE] text-[#1E3A8A]";
+              const cls = a.tone === "red" ? "border-[var(--bd-FECACA)] text-[var(--tx-7F1D1D)]" : a.tone === "amber" ? "border-[var(--bd-FDE68A)] text-[var(--tx-78350F)]" : "border-[var(--bd-BFDBFE)] text-[var(--tx-1E3A8A)]";
               const inner = (
                 <>
-                  <span className={a.tone === "red" ? "text-[#DC2626]" : a.tone === "amber" ? "text-[#D97706]" : "text-[#2563EB]"}>{Icon.alert()}</span>
+                  <span className={a.tone === "red" ? "text-[var(--tx-DC2626)]" : a.tone === "amber" ? "text-[var(--tx-D97706)]" : "text-[var(--tx-2563EB)]"}>{Icon.alert()}</span>
                   <span>{a.text}</span>
                 </>
               );
               return a.href ? (
-                <a key={i} href={a.href} className={`bg-white border rounded-xl px-3 py-2.5 text-[13px] no-underline flex gap-2 items-start ${cls}`}>
+                <a key={i} href={a.href} className={`bg-[var(--bg-FFFFFF)] border rounded-xl px-3 py-2.5 text-[13px] no-underline flex gap-2 items-start ${cls}`}>
                   {inner}
                 </a>
               ) : (
-                <div key={i} className={`bg-white border rounded-xl px-3 py-2.5 text-[13px] flex gap-2 items-start ${cls}`}>
+                <div key={i} className={`bg-[var(--bg-FFFFFF)] border rounded-xl px-3 py-2.5 text-[13px] flex gap-2 items-start ${cls}`}>
                   {inner}
                 </div>
               );
@@ -251,7 +256,7 @@ export function Today() {
           <div key={s.index} className="flex items-center gap-2 text-sm">
             <Dot color={subj(s.subjectId)?.color ?? "#999"} />
             <span className="truncate">{s.kind === "revision" ? topic(s.topicId)?.name : s.kind === "pastpaper" ? "Past paper" : "Buffer / review"}</span>
-            <span className="ml-auto text-xs text-[#475569]">{subj(s.subjectId)?.name}</span>
+            <span className="ml-auto text-xs text-[var(--tx-475569)]">{subj(s.subjectId)?.name}</span>
           </div>
         ))}
       </Card>

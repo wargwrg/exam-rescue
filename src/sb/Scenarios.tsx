@@ -5,6 +5,7 @@ import { weekStart } from "../lib/dates";
 import { Card, Label, PageHeader, inputCls } from "../components/ui";
 import { AppsLink } from "../components/Tools";
 import { Section, fmtHours, parseAmount, useMoney } from "./ui";
+import { tx, bgc } from "../lib/theme";
 
 export function SbScenarios() {
   const { sb, today, nowMinutes, studySource } = useStore();
@@ -60,13 +61,13 @@ export function SbScenarios() {
           <label className="flex flex-col gap-1.5">
             <span className="flex justify-between text-sm">
               <b>What if you worked</b>
-              <span className="font-extrabold text-[#1D4ED8]">{fmtHours(next)} / week</span>
+              <span className="font-extrabold text-[var(--tx-1D4ED8)]">{fmtHours(next)} / week</span>
             </span>
             <input type="range" min={0} max={50} step={0.5} value={next} onChange={(e) => setNext(Number(e.target.value))} className="accent-[#1D4ED8] h-8" aria-label="Hours per week in this scenario" />
           </label>
           <div className="flex gap-1.5 flex-wrap">
             {[-10, -5, 5, 10].map((d) => (
-              <button key={d} onClick={() => setNext(Math.max(0, Math.min(50, current + d)))} className="h-9 px-3 rounded-lg border border-[#CBD5E1] text-xs font-bold">
+              <button key={d} onClick={() => setNext(Math.max(0, Math.min(50, current + d)))} className="h-9 px-3 rounded-lg border border-[var(--bd-CBD5E1)] text-xs font-bold">
                 {d > 0 ? `+${d}h` : `${d}h`}
               </button>
             ))}
@@ -78,11 +79,11 @@ export function SbScenarios() {
             </span>
             <input type="range" min={0} max={100} step={10} value={share} onChange={(e) => setShare(Number(e.target.value))} className="accent-[#16A34A]" aria-label="Share of leftover money saved" />
           </label>
-          <p className="m-0 text-xs text-[#475569]">Starting values come from your upcoming shifts and recent spending. Change anything to explore.</p>
+          <p className="m-0 text-xs text-[var(--tx-475569)]">Starting values come from your upcoming shifts and recent spending. Change anything to explore.</p>
         </Section>
 
         <div className="flex flex-col gap-4">
-          <Card className="p-4 flex flex-col gap-3 border-2 border-[#BFDBFE]">
+          <Card className="p-4 flex flex-col gap-3 border-2 border-[var(--bd-BFDBFE)]">
             <h2 className="m-0 text-[15px] font-extrabold">
               {res.deltaHours === 0 ? "No change" : `${res.deltaHours < 0 ? "Working" : "Working"} ${fmtHours(abs(res.deltaHours))} ${res.deltaHours < 0 ? "less" : "more"} each week`}
             </h2>
@@ -93,22 +94,22 @@ export function SbScenarios() {
                 ["Time for other things", `${sign(res.studyHoursChange)}${fmtHours(abs(res.studyHoursChange))}`, `per week`, res.studyHoursChange >= 0 ? "#15803D" : "#B91C1C"],
                 ["Free for study", fmtHours(studyRoomNew), `this week, after work and classes (target ${fmtHours(sb.prefs.weeklyStudyTarget)})`, studyRoomNew >= sb.prefs.weeklyStudyTarget ? "#15803D" : "#B45309"],
               ].map(([l, v, s, c]) => (
-                <div key={l} className="bg-[#F8FAFC] rounded-xl p-3">
-                  <div className="text-[11px] font-extrabold text-[#475569] uppercase tracking-wide">{l}</div>
-                  <div className="text-xl font-extrabold" style={{ color: c }}>
+                <div key={l} className="bg-[var(--bg-F8FAFC)] rounded-xl p-3">
+                  <div className="text-[11px] font-extrabold text-[var(--tx-475569)] uppercase tracking-wide">{l}</div>
+                  <div className="text-xl font-extrabold" style={{ color: tx(c) }}>
                     {v}
                   </div>
-                  <div className="text-[11px] text-[#475569]">{s}</div>
+                  <div className="text-[11px] text-[var(--tx-475569)]">{s}</div>
                 </div>
               ))}
             </div>
             <div className="text-sm flex flex-col gap-1">
               <span>
-                Left each month after costs{sb.prefs.deductionPct ? ` and your ${sb.prefs.deductionPct}% deduction estimate` : ""}: <b>{fmt(res.surplusNow)}</b> now → <b className={res.surplusNew < 0 ? "text-[#B91C1C]" : ""}>{fmt(res.surplusNew)}</b>
+                Left each month after costs{sb.prefs.deductionPct ? ` and your ${sb.prefs.deductionPct}% deduction estimate` : ""}: <b>{fmt(res.surplusNow)}</b> now → <b className={res.surplusNew < 0 ? "text-[var(--tx-B91C1C)]" : ""}>{fmt(res.surplusNew)}</b>
               </span>
-              {res.surplusNew < 0 && <span className="text-[#B91C1C] text-xs font-semibold">At these hours you'd spend more than you earn each month.</span>}
+              {res.surplusNew < 0 && <span className="text-[var(--tx-B91C1C)] text-xs font-semibold">At these hours you'd spend more than you earn each month.</span>}
             </div>
-            <p className="m-0 text-[11px] text-[#475569]">Forecasts only, based on gross pay at this rate. Real pay depends on your actual shifts, tax and deductions.</p>
+            <p className="m-0 text-[11px] text-[var(--tx-475569)]">Forecasts only, based on gross pay at this rate. Real pay depends on your actual shifts, tax and deductions.</p>
           </Card>
 
           {goals.length > 0 && (
@@ -118,11 +119,11 @@ export function SbScenarios() {
                   <b className="truncate">{g.title}</b>
                   <span className="shrink-0">
                     {g.monthsNow === null ? "not reachable" : `${g.monthsNow} mo`} →{" "}
-                    <b className={g.monthsNew === null || (g.monthsNow !== null && g.monthsNew > g.monthsNow) ? "text-[#B91C1C]" : "text-[#15803D]"}>{g.monthsNew === null ? "not reachable" : `${g.monthsNew} months`}</b>
+                    <b className={g.monthsNew === null || (g.monthsNow !== null && g.monthsNew > g.monthsNow) ? "text-[var(--tx-B91C1C)]" : "text-[var(--tx-15803D)]"}>{g.monthsNew === null ? "not reachable" : `${g.monthsNew} months`}</b>
                   </span>
                 </div>
               ))}
-              <p className="m-0 text-xs text-[#475569]">Months to reach each goal if you save {share}% of what's left every month.</p>
+              <p className="m-0 text-xs text-[var(--tx-475569)]">Months to reach each goal if you save {share}% of what's left every month.</p>
             </Section>
           )}
 
@@ -142,7 +143,7 @@ export function SbScenarios() {
                 )}
               </span>
             ) : (
-              <span className="text-xs text-[#475569]">Type a price to see how many hours of work it costs.</span>
+              <span className="text-xs text-[var(--tx-475569)]">Type a price to see how many hours of work it costs.</span>
             )}
           </Section>
         </div>

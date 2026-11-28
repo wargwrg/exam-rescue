@@ -7,6 +7,7 @@ import { askConfirm } from "../components/Confirm";
 import { toCsv } from "./actions";
 import { emptyCw } from "../lib/cw/types";
 import { go } from "../lib/router";
+import { AppearanceRow } from "../components/fx";
 
 export function CwSettings() {
   const { cw, updateCw, data, today, sharing } = useStore();
@@ -28,13 +29,17 @@ export function CwSettings() {
     <>
       <PageHeader title="Settings" right={<AppsLink />} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 items-start">
+        <div className="ui-card rounded-2xl border border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)] p-4 lg:col-span-2">
+          <AppearanceRow />
+        </div>
+        
         <Card className="p-4 flex flex-col gap-3.5">
           <h2 className="m-0 text-[17px] font-extrabold">Study time</h2>
           {erReady && (
             <div className="flex items-start justify-between gap-3">
               <span className="text-sm">
                 <b>Share time with Exam Rescue</b>
-                <span className="block text-xs text-[#475569]">Use one set of study hours. Required revision keeps its time; coursework fits around it, so nothing is double-booked.</span>
+                <span className="block text-xs text-[var(--tx-475569)]">Use one set of study hours. Required revision keeps its time; coursework fits around it, so nothing is double-booked.</span>
               </span>
               <Toggle on={cw.prefs.shareWithExamRescue} onChange={(v) => updateCw((d) => void (d.prefs.shareWithExamRescue = v))} label="Share time with Exam Rescue" />
             </div>
@@ -43,34 +48,34 @@ export function CwSettings() {
             <div className="flex flex-col gap-2">
               <div className="grid grid-cols-7 gap-1 text-center">
                 {data.weekly.map((h, i) => (
-                  <div key={i} className="rounded-lg bg-[#F1F5F9] py-2">
-                    <div className="text-[11px] text-[#475569] font-semibold">{WEEKDAY_NAMES[i].slice(0, 3)}</div>
+                  <div key={i} className="rounded-lg bg-[var(--bg-F1F5F9)] py-2">
+                    <div className="text-[11px] text-[var(--tx-475569)] font-semibold">{WEEKDAY_NAMES[i].slice(0, 3)}</div>
                     <div className="font-extrabold">{h}h</div>
                   </div>
                 ))}
               </div>
-              <p className="m-0 text-xs text-[#475569]">These are your Exam Rescue study hours. Change them in Exam Rescue and both plans update.</p>
-              <button onClick={() => go("setup/time")} className="self-start h-10 px-4 rounded-xl border border-[#CBD5E1] font-bold text-sm">
+              <p className="m-0 text-xs text-[var(--tx-475569)]">These are your Exam Rescue study hours. Change them in Exam Rescue and both plans update.</p>
+              <button onClick={() => go("setup/time")} className="self-start h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm">
                 Change study hours in Exam Rescue
               </button>
             </div>
           ) : (
             <>
-              <p className="m-0 text-xs text-[#475569]">Hours you can spend on coursework each day.</p>
+              <p className="m-0 text-xs text-[var(--tx-475569)]">Hours you can spend on coursework each day.</p>
               {WEEKDAY_NAMES.map((name, i) => (
                 <div key={name} className="flex items-center justify-between">
                   <span className="text-sm font-semibold">{name}</span>
                   <Stepper label={`hours on ${name}`} value={cw.weekly[i]} max={16} onChange={(v) => updateCw((d) => void (d.weekly[i] = v))} />
                 </div>
               ))}
-              <div className="border-t border-[#E2E8F0] pt-3 flex flex-col gap-2">
+              <div className="border-t border-[var(--bd-E2E8F0)] pt-3 flex flex-col gap-2">
                 <Label>Days off or different hours</Label>
                 {exceptions.map(([d, h]) => (
                   <div key={d} className="flex justify-between items-center text-sm">
                     <span>
                       {fmtShort(d)}: <b>{h ? `${h}h` : "day off"}</b>
                     </span>
-                    <button onClick={() => updateCw((x) => void delete x.exceptions[d])} className="text-[#B91C1C] text-sm font-semibold min-h-9">
+                    <button onClick={() => updateCw((x) => void delete x.exceptions[d])} className="text-[var(--tx-B91C1C)] text-sm font-semibold min-h-9">
                       Remove
                     </button>
                   </div>
@@ -84,7 +89,7 @@ export function CwSettings() {
                       updateCw((d) => void (d.exceptions[exDate] = exHours));
                       setExDate("");
                     }}
-                    className="h-10 px-4 rounded-xl bg-[#14213D] text-white font-bold text-sm disabled:opacity-40"
+                    className="h-10 px-4 rounded-xl bg-[var(--bg-14213D)] text-white font-bold text-sm disabled:opacity-40"
                   >
                     Add
                   </button>
@@ -93,10 +98,10 @@ export function CwSettings() {
             </>
           )}
           {sharing && (
-            <div className="border-t border-[#E2E8F0] pt-3 flex flex-col gap-2">
+            <div className="border-t border-[var(--bd-E2E8F0)] pt-3 flex flex-col gap-2">
               <span className="text-sm">
                 <b>When exams and coursework clash</b>
-                <span className="block text-xs text-[#475569]">If a deadline won't fit in your spare time, coursework can use up to this much of a day. Exam Rescue re-plans around it and warns you if revision gets tight.</span>
+                <span className="block text-xs text-[var(--tx-475569)]">If a deadline won't fit in your spare time, coursework can use up to this much of a day. Exam Rescue re-plans around it and warns you if revision gets tight.</span>
               </span>
               <div className="flex items-center gap-3">
                 <input
@@ -113,18 +118,18 @@ export function CwSettings() {
               </div>
             </div>
           )}
-          <div className="border-t border-[#E2E8F0] pt-3 flex items-center justify-between gap-3">
+          <div className="border-t border-[var(--bd-E2E8F0)] pt-3 flex items-center justify-between gap-3">
             <span className="text-sm">
               <b>Most hours on one assignment per day</b>
-              <span className="block text-xs text-[#475569]">Keeps days varied. Ignored when a deadline is at risk.</span>
+              <span className="block text-xs text-[var(--tx-475569)]">Keeps days varied. Ignored when a deadline is at risk.</span>
             </span>
             <Stepper label="max hours per assignment per day" value={cw.prefs.maxPerDay} min={1} max={10} onChange={(v) => updateCw((d) => void (d.prefs.maxPerDay = v))} />
           </div>
         </Card>
 
         <div className="flex flex-col gap-4">
-          <Card className="p-4 flex flex-col gap-2 text-sm text-[#334155] leading-relaxed">
-            <h2 className="m-0 text-[17px] font-extrabold text-[#0F172A]">How your plan works</h2>
+          <Card className="p-4 flex flex-col gap-2 text-sm text-[var(--tx-334155)] leading-relaxed">
+            <h2 className="m-0 text-[17px] font-extrabold text-[var(--tx-0F172A)]">How your plan works</h2>
             <p className="m-0">Each assignment is split into tasks. The plan aims to finish everything the day before it's due, works through tasks in order, and only starts a task once the steps it depends on are done.</p>
             <p className="m-0">Every day's time is shared out by urgency. If an assignment won't make its deadline otherwise, it gets the time first. The rest get a steady daily share, so big projects move forward from the start.</p>
             <p className="m-0">Priority combines how close the deadline is (35%), how much of your free time the work needs (35%), how important you said it is (15%) and how far behind you are (15%).</p>
@@ -133,10 +138,10 @@ export function CwSettings() {
           </Card>
           <Card className="p-4 flex flex-col gap-2.5">
             <h2 className="m-0 text-[17px] font-extrabold">Account & data</h2>
-            <a href="#/hub" className="h-10 px-4 rounded-xl border border-[#CBD5E1] font-bold text-sm flex items-center no-underline text-[#0F172A] self-start">
+            <a href="#/hub" className="h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm flex items-center no-underline text-[var(--tx-0F172A)] self-start">
               Account, billing and other tools
             </a>
-            <button onClick={exportCsv} className="h-10 px-4 rounded-xl border border-[#CBD5E1] font-bold text-sm self-start">
+            <button onClick={exportCsv} className="h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm self-start">
               Export to CSV
             </button>
             <button
@@ -145,7 +150,7 @@ export function CwSettings() {
                 updateCw(() => emptyCw());
                 go("cc");
               }}
-              className="h-10 px-4 rounded-xl border border-[#FECACA] text-[#B91C1C] font-bold text-sm self-start"
+              className="h-10 px-4 rounded-xl border border-[var(--bd-FECACA)] text-[var(--tx-B91C1C)] font-bold text-sm self-start"
             >
               Clear all coursework data
             </button>
