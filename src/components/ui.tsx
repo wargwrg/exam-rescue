@@ -80,7 +80,7 @@ export function Logo({ dark = true, size = 20, subtitle = true, product = "Exam 
     <div className="flex flex-col items-start gap-1.5">
       <img src={src} alt="Clutch Up!" style={{ height: size * 1.4, width: "auto" }} draggable={false} />
       {subtitle && (
-        <span className={`font-semibold tracking-wide ${dark ? "text-[#93C5FD]" : "text-[var(--tx-0038D1)]"}`} style={{ fontSize: size * 0.62 }}>
+        <span className={`font-semibold tracking-wide ${dark ? "text-white/75" : "text-[var(--tx-0038D1)]"}`} style={{ fontSize: size * 0.62 }}>
           {product}
         </span>
       )}
@@ -240,7 +240,7 @@ export function PageHeader({ eyebrow, title, right }: { eyebrow?: ReactNode; tit
     <header className="pt-7 pb-5 flex justify-between items-end gap-3">
       <div className="flex flex-col gap-1">
         {eyebrow && <span className="text-[13px] font-semibold text-[var(--accent-text,var(--tx-475569))]">{eyebrow}</span>}
-        <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">{title}</h1>
+        <h1 className="m-0 text-[36px] lg:text-[44px] leading-[1.05] font-medium tracking-[-0.025em]">{title}</h1>
       </div>
       {right}
     </header>

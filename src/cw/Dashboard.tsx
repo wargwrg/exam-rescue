@@ -324,7 +324,7 @@ export function CwDashboard() {
       <header className="pt-6 pb-3 flex justify-between items-start gap-3">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">{hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening"}: here's your coursework</h1>
+          <h1 className="m-0 text-[36px] lg:text-[44px] leading-[1.05] font-medium tracking-[-0.025em]">{hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening"}: here's your coursework</h1>
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <button onClick={() => setAdding(true)} className="hidden lg:flex h-11 px-4 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm items-center gap-1.5">

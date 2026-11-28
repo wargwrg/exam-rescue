@@ -80,7 +80,7 @@ export function AppShell({
               {trial && (
                 <a
                   href={trial.href}
-                  className="flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[var(--bd-FDE68A)] bg-[var(--bg-FFFBEB)] px-3 text-[12px] font-semibold text-[var(--tx-78350F)] no-underline"
+                  className="glass-circle flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-white no-underline"
                 >
                   <span className="hidden sm:inline">{trial.text} ·</span>
                   <span className="sm:hidden whitespace-nowrap">{trial.text.replace("Free trial · ", "").replace(" days left", "d left")} ·</span>

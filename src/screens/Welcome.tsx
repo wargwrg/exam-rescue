@@ -131,7 +131,7 @@ export function Welcome({ product = "exam-rescue" }: { product?: Product }) {
   };
 
   return (
-    <div data-theme="light" className="relative min-h-screen overflow-hidden bg-[#0B1630] text-white">
+    <div data-theme="classic" className="relative min-h-screen overflow-hidden bg-[#0B1630] text-white">
       {/* background: soft glows in the tool's colour and a faint grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[1100px]">
         <div className="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full blur-3xl opacity-60" style={{ background: c.soft }} />

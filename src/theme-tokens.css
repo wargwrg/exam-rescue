@@ -1,6 +1,7 @@
 /* Generated colour tokens: light values are the original design, dark values the dark theme. */
 :root,
-[data-theme="light"] {
+[data-theme="light"],
+[data-theme="classic"] {
   --bd-1D4ED8: #1D4ED8;
   --bd-2563EB: #2563EB;
   --bd-86EFAC: #86EFAC;

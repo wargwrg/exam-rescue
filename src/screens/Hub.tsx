@@ -86,7 +86,7 @@ export function Hub() {
           <Logo size={19} subtitle={false} />
         </span>
         <div>
-          <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">{data.name ? `Hi ${data.name}` : "Your tools"}</h1>
+          <h1 className="m-0 text-[36px] lg:text-[44px] leading-[1.05] font-medium tracking-[-0.025em]">{data.name ? `Hi ${data.name}` : "Your tools"}</h1>
           <p className="m-0 mt-2 text-[var(--tx-475569)] text-[15px]">One account for revision, coursework, work and money.</p>
         </div>
       </header>
@@ -96,11 +96,7 @@ export function Hub() {
             const s = accessText(t.a);
             return (
               <Card key={t.id} className={`${TOOL_CLS[t.id]} relative overflow-hidden p-5 flex flex-col gap-3`}>
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 items-center justify-center rounded-[13px] text-white"
-                  style={{ background: "linear-gradient(160deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent))", boxShadow: "inset 0 0.5px 0 rgba(255,255,255,0.5), 0 4px 10px -4px color-mix(in srgb, var(--accent) 60%, transparent)" }}
-                >
+                <span aria-hidden="true" className="glass-circle flex h-12 w-12 items-center justify-center rounded-full text-white">
                   {TOOL_ICON[t.id]}
                 </span>
                 <div className="flex flex-col gap-1">
@@ -109,7 +105,7 @@ export function Hub() {
                 </div>
                 <span className={`self-start text-[11px] font-bold px-2 py-[3px] rounded-full ${TONE[s.tone]}`}>{s.text}</span>
                 <span className="text-xs text-[var(--tx-475569)]">{t.stat}</span>
-                <a href={t.href} className="mt-auto h-11 rounded-full bg-[var(--tab-pill)] text-[var(--tx-1D4ED8)] font-semibold text-[15px] flex items-center justify-center gap-1.5 no-underline transition-colors hover:bg-[var(--hv-F1F5F9)]">
+                <a href={t.href} className="mt-auto h-11 rounded-full bg-white/20 border border-white/35 text-white font-medium text-[15px] flex items-center justify-center gap-1.5 no-underline transition-colors hover:bg-white/30">
                   {t.cta}
                 </a>
               </Card>

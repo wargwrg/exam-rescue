@@ -89,7 +89,7 @@ export function Today() {
       <header className="pt-6 pb-3 flex justify-between items-start">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">
+          <h1 className="m-0 text-[36px] lg:text-[44px] leading-[1.05] font-medium tracking-[-0.025em]">
             {greet}
             {data.name ? `, ${data.name}` : ""}
           </h1>

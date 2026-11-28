@@ -139,10 +139,11 @@ export function SubjectBadge({ name, color, size = 34 }: { name: string; color: 
   return (
     <span
       aria-hidden="true"
-      className="inline-flex shrink-0 items-center justify-center rounded-[10px]"
-      style={{ width: size, height: size, color, background: `color-mix(in srgb, ${color} 14%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${color} 22%, transparent)` }}
+      className="glass-circle relative inline-flex shrink-0 items-center justify-center rounded-full text-white"
+      style={{ width: size, height: size }}
     >
-      <SubjectIcon name={name} size={Math.round(size * 0.5)} />
+      <SubjectIcon name={name} size={Math.round(size * 0.46)} />
+      <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white/40" style={{ background: color }} />
     </span>
   );
 }
@@ -164,8 +165,8 @@ export function SubjectTag({ name, color }: { name: string; color: string }) {
 
 export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: string; body?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="ui-card flex flex-col items-center gap-2 rounded-2xl border border-dashed border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] px-6 py-8 text-center">
-      {icon && <span className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-soft,rgba(37,99,235,0.1))] text-[var(--accent-text,#1D4ED8)]">{icon}</span>}
+    <div className="ui-card flex flex-col items-center gap-2 rounded-2xl border border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)] px-6 py-8 text-center">
+      {icon && <span className="glass-circle mb-1 flex h-12 w-12 items-center justify-center rounded-full text-white">{icon}</span>}
       <p className="m-0 text-[15px] font-extrabold">{title}</p>
       {body && <p className="m-0 max-w-[340px] text-[13px] leading-relaxed text-[var(--tx-475569)]">{body}</p>}
       {action && <div className="mt-2">{action}</div>}
@@ -273,22 +274,23 @@ export function Hero({
   action?: ReactNode;
   children?: ReactNode;
 }) {
-  const track = "color-mix(in srgb, var(--accent) 18%, transparent)";
+  const track = "rgba(255,255,255,0.2)";
   return (
-    <section className="hero relative overflow-hidden rounded-[24px] px-5 py-5 lg:px-6 lg:py-6">
+    <section className="hero relative overflow-hidden rounded-[26px] px-5 py-5 lg:px-6 lg:py-6">
       <div className="relative flex items-center gap-5">
         <div className="min-w-0 flex-1">
-          <p className="m-0 text-[13px] font-semibold" style={{ color: "var(--accent-text)" }}>
+          <p className="m-0 flex items-center gap-2 text-[14px] font-medium text-white/80">
+            {icon && <span className="inline-flex text-white/90">{icon}</span>}
             {kicker}
           </p>
-          <div className="num mt-1 text-[34px] leading-[1.05] font-bold tracking-[-0.025em] text-[var(--tx-0F172A)] lg:text-[40px]">{value}</div>
-          {sub && <div className="mt-1.5 text-[15px] leading-snug text-[var(--tx-475569)]">{sub}</div>}
+          <div className="num mt-2 text-[34px] leading-[1.05] font-light tracking-[-0.03em] text-white lg:text-[48px]">{value}</div>
+          {sub && <div className="mt-1 text-[15px] leading-snug text-white/75">{sub}</div>}
           {stats && stats.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
               {stats.slice(0, 2).map((s) => (
-                <span key={s.label} className="inline-flex items-baseline gap-1.5 text-[var(--tx-475569)]">
+                <span key={s.label} className="inline-flex items-baseline gap-1.5 text-white/70">
                   {s.label}
-                  <b className="num font-semibold text-[var(--tx-0F172A)]">{s.value}</b>
+                  <b className="num font-medium text-white">{s.value}</b>
                 </span>
               ))}
             </div>
@@ -298,15 +300,15 @@ export function Hero({
         {ring ? (
           <div className="flex shrink-0 flex-col items-center gap-1">
             <span className="lg:hidden">
-              <PercentRing pct={ring.pct} size={96} stroke={11} color="var(--accent)" track={track} textClass="num text-[19px] font-bold" label={ring.label} />
+              <PercentRing pct={ring.pct} size={94} stroke={7} color="#fff" track={track} textClass="num text-[20px] font-light text-white" label={ring.label} />
             </span>
             <span className="hidden lg:block">
-              <PercentRing pct={ring.pct} size={116} stroke={13} color="var(--accent)" track={track} textClass="num text-[23px] font-bold" label={ring.label} />
+              <PercentRing pct={ring.pct} size={116} stroke={8} color="#fff" track={track} textClass="num text-[24px] font-light text-white" label={ring.label} />
             </span>
-            {ring.caption && <span className="text-[11px] font-medium text-[var(--tx-64748B)]">{ring.caption}</span>}
+            {ring.caption && <span className="text-[11px] font-medium text-white/65">{ring.caption}</span>}
           </div>
         ) : icon ? (
-          <span aria-hidden="true" className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:flex" style={{ background: "var(--accent-soft)", color: "var(--accent-text)" }}>
+          <span aria-hidden="true" className="glass-circle hidden h-14 w-14 shrink-0 items-center justify-center rounded-full text-white sm:flex">
             {icon}
           </span>
         ) : null}
