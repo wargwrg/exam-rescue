@@ -11,6 +11,7 @@ import { OfferList, RedeemBox } from "../components/Offers";
 import { PaidReturn } from "../sb/Unlock";
 import { LegalLinks } from "./Legal";
 import { AppearanceRow } from "../components/fx";
+import { InstallApp } from "../components/InstallApp";
 import { Icon } from "../components/ui";
 import { SbIcon } from "../sb/SbShell";
 
@@ -147,6 +148,7 @@ export function Hub() {
           <Card className="p-4">
             <AppearanceRow />
           </Card>
+          <InstallApp />
           <Card className="p-4 flex flex-wrap items-center gap-3">
             <div className="flex-1 min-w-[180px] flex flex-col gap-0.5">
               <span className="text-xs font-bold text-[var(--tx-475569)] uppercase tracking-wide">Signed in as</span>

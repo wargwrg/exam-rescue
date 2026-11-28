@@ -8,6 +8,7 @@ import { askConfirm } from "../components/Confirm";
 import { Icon, PageHeader, Stepper, Toggle, fmtH } from "../components/ui";
 import { go } from "../lib/router";
 import { AppearanceRow } from "../components/fx";
+import { InstallApp } from "../components/InstallApp";
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -75,6 +76,7 @@ export function Settings() {
         <div className="ui-card rounded-2xl border border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)] p-4 lg:col-span-2">
           <AppearanceRow />
         </div>
+        <InstallApp className="lg:col-span-2" />
         
         <a href="#/unlock" className="bg-[var(--bg-14213D)] text-white rounded-2xl p-4 flex justify-between items-center no-underline">
           <span className="flex flex-col gap-0.5">

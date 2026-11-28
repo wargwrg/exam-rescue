@@ -8,6 +8,7 @@ import { toCsv } from "./actions";
 import { emptyCw } from "../lib/cw/types";
 import { go } from "../lib/router";
 import { AppearanceRow } from "../components/fx";
+import { InstallApp } from "../components/InstallApp";
 
 export function CwSettings() {
   const { cw, updateCw, data, today, sharing } = useStore();
@@ -32,6 +33,7 @@ export function CwSettings() {
         <div className="ui-card rounded-2xl border border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)] p-4 lg:col-span-2">
           <AppearanceRow />
         </div>
+        <InstallApp className="lg:col-span-2" />
         
         <Card className="p-4 flex flex-col gap-3.5">
           <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Study time</h2>
