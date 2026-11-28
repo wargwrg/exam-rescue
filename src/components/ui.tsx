@@ -220,7 +220,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative w-full lg:max-w-lg bg-white rounded-t-3xl lg:rounded-3xl px-6 pt-3 pb-7 max-h-[92vh] overflow-y-auto"
+        className="relative w-full lg:max-w-lg bg-white text-[#0F172A] rounded-t-3xl lg:rounded-3xl px-6 pt-3 pb-7 max-h-[92vh] overflow-y-auto"
       >
         <div aria-hidden="true" className="w-10 h-[5px] rounded-full bg-[#CBD5E1] mx-auto mb-3 lg:hidden" />
         <div className="flex items-center justify-between mb-2">

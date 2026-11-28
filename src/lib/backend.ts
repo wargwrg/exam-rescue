@@ -43,6 +43,7 @@ const LS_CW = "clutchup.coursework.v1";
 const LS_SB = "clutchup.balance.v1";
 const LS_PRODUCTS = "clutchup.products.v1";
 const LS_NEXT = "clutchup.next";
+const LS_BUY = "clutchup.buy";
 
 function lsGet<T>(k: string): T | null {
   try {
@@ -217,6 +218,16 @@ export async function startProductTrial(a: Account, product: NewProduct): Promis
 export function setNextRoute(route: string | null) {
   lsSet(LS_NEXT, route);
 }
+/** A pass picked before signing in: checkout opens as soon as the student is signed in. */
+export function setPendingOffer(offer: OfferId | null) {
+  lsSet(LS_BUY, offer);
+}
+export function takePendingOffer(): OfferId | null {
+  const o = lsGet<OfferId>(LS_BUY);
+  lsSet(LS_BUY, null);
+  return o && o in OFFERS ? o : null;
+}
+
 export function takeNextRoute(): string | null {
   const r = lsGet<string>(LS_NEXT);
   lsSet(LS_NEXT, null);

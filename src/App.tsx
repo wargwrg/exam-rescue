@@ -16,17 +16,33 @@ import { Hub, HubPaid } from "./screens/Hub";
 import { CwApp } from "./cw/CwApp";
 import { SbApp } from "./sb/SbApp";
 import { Legal } from "./screens/Legal";
-import { takeNextRoute } from "./lib/backend";
+import { DEMO_MODE, demoGrant, offerLink, takeNextRoute, takePendingOffer } from "./lib/backend";
+import { OFFERS } from "./lib/pricing";
 import { go } from "./lib/router";
 
 export default function App() {
-  const { loading, error, account, data, access, cw, sb } = useStore();
+  const { loading, error, account, setAccount, data, access, cw, sb } = useStore();
   const parts = useRoute();
   const [page = "", arg] = parts;
 
   // after signing in, continue to the tool the student chose (e.g. Coursework Command)
   useEffect(() => {
     if (!account) return;
+    // picked a pass on the sign-up page: go straight to checkout
+    const offer = takePendingOffer();
+    if (offer) {
+      takeNextRoute();
+      const link = offerLink(account, offer);
+      if (link) {
+        window.location.href = link;
+        return;
+      }
+      if (DEMO_MODE) {
+        setAccount(demoGrant(account, OFFERS[offer].tools));
+        go("hub");
+        return;
+      }
+    }
     const next = takeNextRoute();
     if (next && next !== parts.join("/")) go(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps

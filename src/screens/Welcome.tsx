@@ -1,19 +1,32 @@
-// Sign-up / sign-in screen for every Clutch Up! tool.
-// Mobile first: pitch, sign-up form, then a live-looking preview of the tool.
-// On wide screens the pitch and form sit on the left and the preview on the right.
+// Sign-up page for every Clutch Up! tool: pitch and sign-up, an interactive preview, how it works,
+// pricing (pick a pass before signing up; checkout opens right after sign-in), FAQ.
 import { useState, type ReactNode } from "react";
-import { DEMO_MODE, TRIAL_DAYS, sendMagicLink, setNextRoute, signInWithGoogle, startLocalTrial } from "../lib/backend";
-import { PRICES, money } from "../lib/pricing";
+import { DEMO_MODE, TRIAL_DAYS, demoGrant, sendMagicLink, setNextRoute, setPendingOffer, signInWithGoogle, startLocalTrial } from "../lib/backend";
+import { OFFERS, PASS_MONTHS, PRICES, TOOL_NAMES, money, type OfferId, type ToolId } from "../lib/pricing";
+import { LEGAL } from "../lib/legal";
 import { useStore } from "../lib/store";
 import { go } from "../lib/router";
-import { Icon, Logo } from "../components/ui";
+import { Icon, Logo, Sheet } from "../components/ui";
 import { LegalLinks } from "./Legal";
+import { Preview } from "./welcome/Previews";
 
-type Product = "exam-rescue" | "coursework" | "balance";
+type Product = ToolId;
 
 const COPY: Record<
   Product,
-  { name: string; short: string; tag: string; href: string; accent: string; soft: string; title: ReactNode; body: string; points: { t: string; d: string }[]; next: string }
+  {
+    name: string;
+    short: string;
+    tag: string;
+    href: string;
+    accent: string;
+    soft: string;
+    title: ReactNode;
+    body: string;
+    points: { t: string; d: string }[];
+    steps: { t: string; d: string }[];
+    next: string;
+  }
 > = {
   "exam-rescue": {
     name: "Exam Rescue",
@@ -32,6 +45,11 @@ const COPY: Record<
       { t: "Plan in 5 minutes", d: "Day by day, up to your last exam" },
       { t: "Weakest topics first", d: "Every exam gets the time it needs" },
       { t: "Re-plans itself", d: "Missed a day? Your plan adjusts" },
+    ],
+    steps: [
+      { t: "Add your exams", d: "Subjects, exam dates and the topics in each one. Rate how confident you feel." },
+      { t: "Tell us your free time", d: "Which days and how long you can study. Busy weeks are fine." },
+      { t: "Follow today's plan", d: "Tick sessions off. Miss one and the plan rebuilds around it." },
     ],
     next: "setup/exams",
   },
@@ -53,6 +71,11 @@ const COPY: Record<
       { t: "Clear milestones", d: "Big projects split into steps" },
       { t: "Early warnings", d: "Know before a deadline gets tight" },
     ],
+    steps: [
+      { t: "Add your assignments", d: "Pick a type (essay, lab report, project) and the deadline." },
+      { t: "Get clear steps", d: "Each one is split into milestones with time to spend on each." },
+      { t: "Do what's next", d: "Your week shows exactly what to work on, most urgent first." },
+    ],
     next: "cc",
   },
   balance: {
@@ -73,20 +96,46 @@ const COPY: Record<
       { t: "Budgets that update", d: "Savings goals you can see move" },
       { t: "Study time protected", d: "Warnings when work takes over" },
     ],
+    steps: [
+      { t: "Add your shifts", d: "Hours, breaks and pay rate. Night shifts across midnight are handled." },
+      { t: "Track your money", d: "Spending, bills and savings goals, all in one budget." },
+      { t: "Check your balance", d: "See if work still leaves enough time for classes and study." },
+    ],
     next: "sb",
   },
 };
 
 const ORDER: Product[] = ["exam-rescue", "coursework", "balance"];
+const TOOL_ACCENT: Record<ToolId, string> = { "exam-rescue": "#3B82F6", coursework: "#F59E0B", balance: "#22C55E" };
+
+const listTools = (ts: ToolId[]) => {
+  const n = ts.map((t) => TOOL_NAMES[t]);
+  return n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}` : n[0];
+};
+
+const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 export function Welcome({ product = "exam-rescue" }: { product?: Product }) {
   const c = COPY[product];
+  const { setAccount } = useStore();
+  const [buying, setBuying] = useState<OfferId | null>(null);
+
+  // signed out: ask for an account first, then checkout opens on its own (see App)
+  const pick = (offer: OfferId) => {
+    if (DEMO_MODE) {
+      setAccount(demoGrant(startLocalTrial(), OFFERS[offer].tools));
+      go("hub");
+      return;
+    }
+    setBuying(offer);
+  };
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#0B1630] text-white">
       {/* background: soft glows in the tool's colour and a faint grid */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[1100px]">
         <div className="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full blur-3xl opacity-60" style={{ background: c.soft }} />
-        <div className="absolute -bottom-48 -right-32 h-[560px] w-[560px] rounded-full blur-3xl opacity-50" style={{ background: "rgba(37,99,235,0.22)" }} />
+        <div className="absolute top-[300px] -right-32 h-[560px] w-[560px] rounded-full blur-3xl opacity-50" style={{ background: "rgba(37,99,235,0.22)" }} />
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{
@@ -98,7 +147,7 @@ export function Welcome({ product = "exam-rescue" }: { product?: Product }) {
         />
       </div>
 
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[1120px] flex-col px-5 sm:px-8">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[1180px] flex-col px-5 sm:px-8">
         <header className="flex flex-col gap-4 pt-6 pb-2 sm:flex-row sm:items-center sm:justify-between">
           <a href="#/" aria-label="Clutch Up! home">
             <Logo size={18} subtitle={false} />
@@ -106,37 +155,96 @@ export function Welcome({ product = "exam-rescue" }: { product?: Product }) {
           <ToolTabs active={product} />
         </header>
 
-        <main className="flex-1 grid gap-10 pt-8 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16 lg:pt-12">
-          <section className="flex flex-col">
-            <span
-              className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold"
-              style={{ borderColor: c.accent + "55", background: c.soft, color: "#E2E8F0" }}
-            >
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: c.accent }} />
-              {c.name} · {c.tag}
-            </span>
-            <h1 className="mt-5 text-[38px] leading-[1.05] font-extrabold tracking-[-0.02em] sm:text-[48px] lg:text-[54px]">{c.title}</h1>
-            <p className="mt-4 max-w-[520px] text-[16px] leading-relaxed text-[#B8C4D9] sm:text-[17px]">{c.body}</p>
+        <main className="flex-1">
+          {/* ------------------------------------------------ hero */}
+          <div id="start" className="grid scroll-mt-6 gap-10 pt-8 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-14 lg:pt-12">
+            <section className="flex flex-col">
+              <span
+                className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold"
+                style={{ borderColor: c.accent + "55", background: c.soft, color: "#E2E8F0" }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: c.accent }} />
+                {c.name} · {c.tag}
+              </span>
+              <h1 className="mt-5 text-[38px] leading-[1.05] font-extrabold tracking-[-0.02em] sm:text-[48px] lg:text-[54px]">{c.title}</h1>
+              <p className="mt-4 max-w-[520px] text-[16px] leading-relaxed text-[#B8C4D9] sm:text-[17px]">{c.body}</p>
 
-            <div className="mt-7 max-w-[460px]">{DEMO_MODE ? <DemoStart next={c.next} /> : <SignUpCard product={product} />}</div>
+              <div className="mt-7 max-w-[460px]">{DEMO_MODE ? <DemoStart next={c.next} /> : <SignUpCard product={product} onPickBundle={() => scrollToId("pricing")} />}</div>
 
-            <ul className="mt-8 grid max-w-[520px] gap-3 sm:grid-cols-3">
-              {c.points.map((p) => (
-                <li key={p.t} className="flex gap-2.5 sm:flex-col sm:gap-1.5">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: c.soft, color: c.accent }}>
-                    {Icon.check(13)}
+              <ul className="mt-8 grid max-w-[520px] gap-3 sm:grid-cols-3">
+                {c.points.map((p) => (
+                  <li key={p.t} className="flex gap-2.5 sm:flex-col sm:gap-1.5">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: c.soft, color: c.accent }}>
+                      {Icon.check(13)}
+                    </span>
+                    <span className="text-sm leading-snug">
+                      <b className="block font-semibold text-white">{p.t}</b>
+                      <span className="text-[#94A3B8]">{p.d}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section aria-label={`Try ${c.name}`} className="relative lg:sticky lg:top-8">
+              <Preview product={product} />
+            </section>
+          </div>
+
+          {/* ------------------------------------------------ how it works */}
+          <section aria-labelledby="how" className="border-t border-white/10 py-14">
+            <SectionHead id="how" eyebrow="How it works" title={`${c.name} in three steps`} />
+            <ol className="mt-8 grid list-none gap-4 p-0 md:grid-cols-3">
+              {c.steps.map((s, i) => (
+                <li key={s.t} className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-extrabold text-[#0B1630]" style={{ background: c.accent }}>
+                    {i + 1}
                   </span>
-                  <span className="text-sm leading-snug">
-                    <b className="block font-semibold text-white">{p.t}</b>
-                    <span className="text-[#94A3B8]">{p.d}</span>
-                  </span>
+                  <p className="m-0 mt-4 text-[17px] font-bold">{s.t}</p>
+                  <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[#94A3B8]">{s.d}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </section>
 
-          <section aria-label={`What ${c.name} looks like`} className="relative">
-            <Preview product={product} />
+          {/* ------------------------------------------------ pricing */}
+          <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-6 border-t border-white/10 py-14">
+            <SectionHead
+              id="pricing-title"
+              eyebrow="Pricing"
+              title="Pay once. Use it all year."
+              sub={`Start with a free ${TRIAL_DAYS}-day trial. When you're ready, pick a ${PASS_MONTHS}-month pass. No subscription, nothing renews.`}
+            />
+            <Pricing product={product} onPick={pick} />
+          </section>
+
+          {/* ------------------------------------------------ FAQ */}
+          <section aria-labelledby="faq" className="border-t border-white/10 py-14">
+            <SectionHead id="faq" eyebrow="Questions" title="Good to know" />
+            <Faq />
+          </section>
+
+          {/* ------------------------------------------------ last call */}
+          <section className="mb-10 rounded-[32px] border border-white/10 p-7 text-center sm:p-10" style={{ background: `linear-gradient(135deg, ${c.soft}, rgba(37,99,235,0.12))` }}>
+            <p className="m-0 text-[26px] font-extrabold leading-tight sm:text-[32px]">Ready to get on top of it?</p>
+            <p className="m-0 mt-2 text-[15px] text-[#B8C4D9]">
+              {TRIAL_DAYS} days free. No card needed. Set up in minutes.
+            </p>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => {
+                  scrollToId("start");
+                  setTimeout(() => document.getElementById("email")?.focus({ preventScroll: true }), 500);
+                }}
+                className="h-12 rounded-xl bg-[#2563EB] px-6 text-[16px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(37,99,235,0.9)] hover:bg-[#1D4ED8]"
+              >
+                Start free trial
+              </button>
+              <button type="button" onClick={() => scrollToId("pricing")} className="h-12 rounded-xl border border-white/25 px-6 text-[16px] font-semibold text-white hover:bg-white/10">
+                Pick a bundle
+              </button>
+            </div>
           </section>
         </main>
 
@@ -147,6 +255,30 @@ export function Welcome({ product = "exam-rescue" }: { product?: Product }) {
           <LegalLinks dark />
         </footer>
       </div>
+
+      <Sheet open={!!buying} onClose={() => setBuying(null)} title={buying ? `Get ${OFFERS[buying].name}` : ""}>
+        {buying && (
+          <>
+            <p className="m-0 mb-4 text-[14px] leading-relaxed text-[#475569]">
+              <b className="text-[#0F172A]">{OFFERS[buying].label}</b> for {PASS_MONTHS} months of {listTools(OFFERS[buying].tools)}. Create your free account
+              first, then you'll go straight to secure checkout.
+            </p>
+            <SignUpCard product={product} offer={buying} bare />
+          </>
+        )}
+      </Sheet>
+    </div>
+  );
+}
+
+function SectionHead({ id, eyebrow, title, sub }: { id: string; eyebrow: string; title: string; sub?: string }) {
+  return (
+    <div className="max-w-[640px]">
+      <p className="m-0 text-[12px] font-bold tracking-[0.14em] text-[#93C5FD] uppercase">{eyebrow}</p>
+      <h2 id={id} className="m-0 mt-2 text-[28px] leading-tight font-extrabold tracking-tight sm:text-[34px]">
+        {title}
+      </h2>
+      {sub && <p className="m-0 mt-3 text-[15px] leading-relaxed text-[#B8C4D9]">{sub}</p>}
     </div>
   );
 }
@@ -154,7 +286,7 @@ export function Welcome({ product = "exam-rescue" }: { product?: Product }) {
 /** Switch between the three tools' sign-up pages. */
 function ToolTabs({ active }: { active: Product }) {
   return (
-    <nav aria-label="Clutch Up! tools" className="flex w-full justify-between rounded-full sm:w-auto sm:justify-start border border-white/10 bg-white/5 p-1 backdrop-blur">
+    <nav aria-label="Clutch Up! tools" className="flex w-full justify-between rounded-full border border-white/10 bg-white/5 p-1 backdrop-blur sm:w-auto sm:justify-start">
       {ORDER.map((id) => {
         const t = COPY[id];
         const on = id === active;
@@ -163,7 +295,7 @@ function ToolTabs({ active }: { active: Product }) {
             key={id}
             href={t.href}
             aria-current={on ? "page" : undefined}
-            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 sm:flex-none text-xs font-semibold no-underline transition sm:px-3.5 sm:text-[13px] ${
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold no-underline transition sm:flex-none sm:px-3.5 sm:text-[13px] ${
               on ? "bg-white text-[#0B1630]" : "text-[#CBD5E1] hover:text-white"
             }`}
           >
@@ -190,6 +322,9 @@ function DemoStart({ next }: { next: string }) {
       >
         Start the demo
       </button>
+      <button type="button" onClick={() => scrollToId("pricing")} className="h-12 rounded-2xl border border-white/25 text-[15px] font-semibold text-white hover:bg-white/10">
+        Pick a bundle
+      </button>
       <p className="m-0 text-[13px] text-[#94A3B8]">Free for {TRIAL_DAYS} days · no card needed</p>
     </div>
   );
@@ -204,17 +339,24 @@ const GoogleG = () => (
   </svg>
 );
 
-/** Email or Google sign-up, right on the page. The same form signs existing students in. */
-function SignUpCard({ product }: { product: Product }) {
+/**
+ * Email or Google sign-up, right on the page. The same form signs existing students in.
+ * With `offer`, the chosen pass opens in checkout straight after sign-in.
+ */
+function SignUpCard({ product, offer, bare = false, onPickBundle }: { product: Product; offer?: OfferId; bare?: boolean; onPickBundle?: () => void }) {
   const [mode, setMode] = useState<"new" | "existing">("new");
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const c = COPY[product];
+  const fieldId = offer ? "email-buy" : "email";
 
-  // after the sign-in link or Google, continue to this tool (Exam Rescue routes itself)
-  const remember = () => setNextRoute(product === "exam-rescue" ? null : c.next);
+  // after the sign-in link or Google: open checkout, or continue to this tool (Exam Rescue routes itself)
+  const remember = () => {
+    setPendingOffer(offer ?? null);
+    setNextRoute(product === "exam-rescue" ? null : c.next);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -238,7 +380,7 @@ function SignUpCard({ product }: { product: Product }) {
     signInWithGoogle().catch((x) => setErr(String(x?.message ?? x)));
   };
 
-  const card = "rounded-3xl border border-white/10 bg-white p-5 text-[#0F172A] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] sm:p-6";
+  const card = bare ? "text-[#0F172A]" : "rounded-3xl border border-white/10 bg-white p-5 text-[#0F172A] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] sm:p-6";
 
   if (sent)
     return (
@@ -253,7 +395,8 @@ function SignUpCard({ product }: { product: Product }) {
           <div>
             <p className="m-0 text-[17px] font-bold">Check your inbox</p>
             <p className="m-0 mt-1 text-[14px] leading-relaxed text-[#475569]">
-              We sent a sign-in link to <b className="text-[#0F172A]">{email}</b>. Open it on this device and you'll go straight to {c.name}.
+              We sent a sign-in link to <b className="text-[#0F172A]">{email}</b>. Open it on this device and you'll go straight to{" "}
+              {offer ? "checkout" : c.name}.
             </p>
           </div>
         </div>
@@ -269,17 +412,21 @@ function SignUpCard({ product }: { product: Product }) {
 
   return (
     <div className={card}>
-      <p className="m-0 text-[17px] font-bold">{mode === "new" ? `Start your free ${TRIAL_DAYS}-day trial` : "Welcome back"}</p>
-      <p className="m-0 mt-1 text-[13px] text-[#64748B]">
-        {mode === "new" ? "No card, no password. Just your email." : "We'll email you a link to sign in. No password needed."}
-      </p>
+      {!offer && (
+        <>
+          <p className="m-0 text-[17px] font-bold">{mode === "new" ? `Start your free ${TRIAL_DAYS}-day trial` : "Welcome back"}</p>
+          <p className="m-0 mt-1 text-[13px] text-[#64748B]">
+            {mode === "new" ? "No card, no password. Just your email." : "We'll email you a link to sign in. No password needed."}
+          </p>
+        </>
+      )}
 
-      <form onSubmit={submit} className="mt-4 flex flex-col gap-2.5">
-        <label htmlFor="email" className="sr-only">
+      <form onSubmit={submit} className={`${offer ? "" : "mt-4"} flex flex-col gap-2.5`}>
+        <label htmlFor={fieldId} className="sr-only">
           Email
         </label>
         <input
-          id="email"
+          id={fieldId}
           type="email"
           required
           autoComplete="email"
@@ -294,9 +441,14 @@ function SignUpCard({ product }: { product: Product }) {
           type="submit"
           className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#2563EB] text-[16px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(37,99,235,0.9)] hover:bg-[#1D4ED8] disabled:opacity-60"
         >
-          {busy ? "Sending…" : mode === "new" ? "Start free trial" : "Email me a sign-in link"}
+          {busy ? "Sending…" : offer ? "Continue to checkout" : mode === "new" ? "Start free trial" : "Email me a sign-in link"}
           {!busy && <span aria-hidden="true">→</span>}
         </button>
+        {!offer && mode === "new" && onPickBundle && (
+          <button type="button" onClick={onPickBundle} className="h-12 rounded-xl border border-[#CBD5E1] bg-white text-[15px] font-semibold text-[#0F172A] hover:bg-[#F8FAFC]">
+            Pick a bundle
+          </button>
+        )}
       </form>
 
       <div className="my-3 flex items-center gap-3 text-xs text-[#94A3B8]">
@@ -316,173 +468,233 @@ function SignUpCard({ product }: { product: Product }) {
         </p>
       )}
 
-      <p className="m-0 mt-4 text-center text-[13px] text-[#475569]">
-        {mode === "new" ? "Already have an account? " : "New to Clutch Up!? "}
-        <button type="button" className="font-semibold text-[#1D4ED8] underline-offset-2 hover:underline" onClick={() => { setMode(mode === "new" ? "existing" : "new"); setErr(null); }}>
-          {mode === "new" ? "Sign in" : "Start a free trial"}
-        </button>
-      </p>
+      {!offer && (
+        <p className="m-0 mt-4 text-center text-[13px] text-[#475569]">
+          {mode === "new" ? "Already have an account? " : "New to Clutch Up!? "}
+          <button
+            type="button"
+            className="font-semibold text-[#1D4ED8] underline-offset-2 hover:underline"
+            onClick={() => {
+              setMode(mode === "new" ? "existing" : "new");
+              setErr(null);
+            }}
+          >
+            {mode === "new" ? "Sign in" : "Start a free trial"}
+          </button>
+        </p>
+      )}
 
       <p className="m-0 mt-4 border-t border-[#F1F5F9] pt-3 text-center text-[12px] leading-relaxed text-[#64748B]">
-        {TRIAL_DAYS} days free, then from <b className="text-[#334155]">{money(PRICES.single)} a year</b>.
-        <br />
-        Pay once. No subscription.
+        {offer ? (
+          <>One-time payment. {LEGAL.refundDays}-day money-back guarantee.</>
+        ) : (
+          <>
+            {TRIAL_DAYS} days free, then from <b className="text-[#334155]">{money(PRICES.single)} a year</b>.
+            <br />
+            Pay once. No subscription.
+          </>
+        )}
       </p>
       <p className="m-0 mt-2 text-center text-[11px] leading-snug text-[#94A3B8]">
         By continuing you agree to the{" "}
         <a className="text-[#64748B] underline" href="#/legal/terms">
           Terms
-        </a>{" "}
-        and{" "}
+        </a>
+        {offer ? ", " : " and "}
         <a className="text-[#64748B] underline" href="#/legal/privacy">
           Privacy policy
         </a>
+        {offer && (
+          <>
+            {" "}
+            and{" "}
+            <a className="text-[#64748B] underline" href="#/legal/refunds">
+              Refund policy
+            </a>
+          </>
+        )}
         .
       </p>
     </div>
   );
 }
 
-// ---------------------------------------------------------------- tool previews (illustrations, not real data)
+// ---------------------------------------------------------------- pricing
 
-function Frame({ title, sub, children, accent }: { title: string; sub: string; children: ReactNode; accent: string }) {
+function pairOffer(a: ToolId, b: ToolId): OfferId {
+  const s = new Set([a, b]);
+  if (s.has("exam-rescue") && s.has("coursework")) return "bundle-er-cw";
+  if (s.has("exam-rescue") && s.has("balance")) return "bundle-er-sb";
+  return "bundle-cw-sb";
+}
+
+function ToolPicker({ chosen, onToggle, label }: { chosen: ToolId[]; onToggle: (t: ToolId) => void; label: string }) {
   return (
-    <div className="relative mx-auto w-full max-w-[460px]">
-      <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] blur-2xl opacity-40" style={{ background: accent }} />
-      <div aria-hidden="true" className="relative rounded-[28px] border border-white/10 bg-[#0F1D3D]/80 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur">
-        <div className="rounded-[22px] bg-[#F8FAFC] p-4 text-[#0F172A] sm:p-5">
-          <div className="flex items-baseline justify-between">
-            <p className="m-0 text-[15px] font-extrabold">{title}</p>
-            <p className="m-0 text-[11px] font-semibold text-[#64748B]">{sub}</p>
-          </div>
-          <div className="mt-3 flex flex-col gap-2">{children}</div>
+    <div role="group" aria-label={label} className="flex flex-col gap-1.5">
+      {ORDER.map((t) => {
+        const on = chosen.includes(t);
+        return (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onToggle(t)}
+            className={`flex h-10 items-center gap-2.5 rounded-xl border px-3 text-left text-[13px] font-semibold transition ${
+              on ? "border-white/40 bg-white/10 text-white" : "border-white/10 text-[#94A3B8] hover:border-white/25 hover:text-white"
+            }`}
+          >
+            <span className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-transparent" : "border-white/30"}`} style={on ? { background: TOOL_ACCENT[t] } : undefined}>
+              {on && <span className="text-[#0B1630]">{Icon.check(10)}</span>}
+            </span>
+            {TOOL_NAMES[t]}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Pricing({ product, onPick }: { product: Product; onPick: (o: OfferId) => void }) {
+  const [single, setSingle] = useState<ToolId>(product);
+  const other: ToolId = product === "exam-rescue" ? "coursework" : "exam-rescue";
+  const [pair, setPair] = useState<ToolId[]>([product, other]);
+  const togglePair = (t: ToolId) => {
+    if (pair.includes(t)) {
+      if (pair.length > 1) setPair(pair.filter((x) => x !== t));
+      return;
+    }
+    setPair(pair.length < 2 ? [...pair, t] : [pair[1], t]);
+  };
+  const pairId = pair.length === 2 ? pairOffer(pair[0], pair[1]) : null;
+  const saveTwo = PRICES.single * 2 - PRICES.two;
+  const saveAll = PRICES.single * 3 - PRICES.all;
+  const sale = (id: OfferId | null) => !!id && (DEMO_MODE || !!OFFERS[id].url);
+
+  const cardCls = "flex flex-col rounded-3xl border p-6";
+  const btn = (primary: boolean) =>
+    `mt-6 h-12 rounded-xl text-[15px] font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+      primary ? "bg-white text-[#0B1630] hover:bg-[#E2E8F0]" : "border border-white/25 text-white hover:bg-white/10"
+    }`;
+  const fine = `${PASS_MONTHS} months · pay once · ${LEGAL.refundDays}-day money-back`;
+
+  return (
+    <div className="mt-8 grid gap-4 lg:grid-cols-3 lg:items-stretch">
+      {/* one tool */}
+      <div className={`${cardCls} border-white/10 bg-white/[0.04]`}>
+        <p className="m-0 text-[15px] font-bold text-[#CBD5E1]">One tool</p>
+        <p className="m-0 mt-2 text-[40px] leading-none font-extrabold tracking-tight">{money(PRICES.single)}</p>
+        <p className="m-0 mt-2 text-[13px] text-[#94A3B8]">{fine}</p>
+        <div className="mt-5 flex-1">
+          <ToolPicker label="Choose one tool" chosen={[single]} onToggle={setSingle} />
         </div>
+        <button type="button" disabled={!sale(single)} onClick={() => onPick(single)} className={btn(false)}>
+          {sale(single) ? `Get ${TOOL_NAMES[single]}` : "Not on sale yet"}
+        </button>
+      </div>
+
+      {/* any two */}
+      <div className={`${cardCls} border-white/10 bg-white/[0.04]`}>
+        <div className="flex items-center justify-between gap-2">
+          <p className="m-0 text-[15px] font-bold text-[#CBD5E1]">Any two tools</p>
+          {saveTwo > 0 && <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-extrabold text-[#14532D]">Save {money(saveTwo)}</span>}
+        </div>
+        <p className="m-0 mt-2 text-[40px] leading-none font-extrabold tracking-tight">{money(PRICES.two)}</p>
+        <p className="m-0 mt-2 text-[13px] text-[#94A3B8]">{fine}</p>
+        <div className="mt-5 flex-1">
+          <ToolPicker label="Choose two tools" chosen={pair} onToggle={togglePair} />
+          <p className="m-0 mt-2 text-[12px] text-[#94A3B8]">{pair.length === 2 ? "Tap another tool to swap." : "Pick one more."}</p>
+        </div>
+        <button type="button" disabled={!sale(pairId)} onClick={() => pairId && onPick(pairId)} className={btn(false)}>
+          {pairId ? (sale(pairId) ? "Get these two" : "Not on sale yet") : "Pick two tools"}
+        </button>
+      </div>
+
+      {/* all access */}
+      <div className={`${cardCls} relative border-[#60A5FA] bg-gradient-to-b from-[#1E3A8A]/70 to-[#0F1D3D] shadow-[0_30px_60px_-30px_rgba(59,130,246,0.7)]`}>
+        <span className="absolute -top-3 left-6 rounded-full bg-[#2563EB] px-3 py-1 text-[11px] font-extrabold tracking-wide text-white uppercase">Best value</span>
+        <div className="flex items-center justify-between gap-2">
+          <p className="m-0 text-[15px] font-bold text-white">All Access</p>
+          {saveAll > 0 && <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-extrabold text-[#14532D]">Save {money(saveAll)}</span>}
+        </div>
+        <p className="m-0 mt-2 text-[40px] leading-none font-extrabold tracking-tight">{money(PRICES.all)}</p>
+        <p className="m-0 mt-2 text-[13px] text-[#BFDBFE]">{fine}</p>
+        <ul className="m-0 mt-5 flex flex-1 list-none flex-col gap-2.5 p-0">
+          {ORDER.map((t) => (
+            <li key={t} className="flex items-center gap-2.5 text-[14px] font-semibold">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full text-[#0B1630]" style={{ background: TOOL_ACCENT[t] }}>
+                {Icon.check(11)}
+              </span>
+              {TOOL_NAMES[t]}
+            </li>
+          ))}
+          <li className="mt-1 text-[13px] text-[#BFDBFE]">They share your time: coursework plans around revision and shifts.</li>
+        </ul>
+        <button type="button" disabled={!sale("bundle-all")} onClick={() => onPick("bundle-all")} className={btn(true)}>
+          {sale("bundle-all") ? "Get All Access" : "Not on sale yet"}
+        </button>
       </div>
     </div>
   );
 }
 
-const Chip = ({ children, tone }: { children: ReactNode; tone: "red" | "amber" | "green" | "blue" | "grey" }) => {
-  const t = {
-    red: "bg-[#FEE2E2] text-[#991B1B]",
-    amber: "bg-[#FEF3C7] text-[#92400E]",
-    green: "bg-[#DCFCE7] text-[#166534]",
-    blue: "bg-[#DBEAFE] text-[#1E40AF]",
-    grey: "bg-[#E2E8F0] text-[#334155]",
-  }[tone];
-  return <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${t}`}>{children}</span>;
-};
+// ---------------------------------------------------------------- FAQ
 
-const Bar = ({ pct, color }: { pct: number; color: string }) => (
-  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
-    <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
-  </div>
-);
-
-function Row({ children }: { children: ReactNode }) {
-  return <div className="rounded-2xl border border-[#E2E8F0] bg-white px-3.5 py-3">{children}</div>;
-}
-
-function Preview({ product }: { product: Product }) {
-  if (product === "coursework")
-    return (
-      <Frame title="Coursework" sub="3 active · 1 due this week" accent="rgba(245,158,11,0.35)">
-        {[
-          { n: "History essay", due: "Due in 6 days", steps: "3 of 5 steps", pct: 60, chip: <Chip tone="green">On track</Chip> },
-          { n: "Physics lab report", due: "Due Friday", steps: "1 of 4 steps", pct: 25, chip: <Chip tone="amber">Getting tight</Chip> },
-          { n: "Art portfolio", due: "Due in 3 weeks", steps: "2 of 8 steps", pct: 25, chip: <Chip tone="grey">Medium</Chip> },
-        ].map((a) => (
-          <Row key={a.n}>
-            <div className="flex items-center justify-between gap-2">
-              <p className="m-0 text-[13px] font-bold">{a.n}</p>
-              {a.chip}
-            </div>
-            <p className="m-0 mt-0.5 text-[11px] text-[#64748B]">
-              {a.due} · {a.steps}
-            </p>
-            <div className="mt-2">
-              <Bar pct={a.pct} color="#F59E0B" />
-            </div>
-          </Row>
-        ))}
-        <div className="rounded-2xl bg-[#FFFBEB] px-3.5 py-2.5 text-[11px] font-semibold text-[#92400E]">Next up: 45 min · Lab report: write up results</div>
-      </Frame>
-    );
-
-  if (product === "balance")
-    return (
-      <Frame title="This week" sub="Mon – Sun" accent="rgba(34,197,94,0.35)">
-        <Row>
-          <div className="flex items-center justify-between">
-            <p className="m-0 text-[11px] font-semibold text-[#64748B]">Pay this week</p>
-            <Chip tone="green">Balanced</Chip>
-          </div>
-          <p className="m-0 mt-1 text-[26px] font-extrabold tracking-tight">€162.40</p>
-          <p className="m-0 text-[11px] text-[#64748B]">3 shifts · 18h worked · night rate included</p>
-        </Row>
-        <Row>
-          <p className="m-0 text-[11px] font-semibold text-[#64748B]">Your waking hours</p>
-          <div className="mt-2 flex h-3 w-full overflow-hidden rounded-full">
-            <span style={{ width: "22%", background: "#22C55E" }} />
-            <span style={{ width: "30%", background: "#3B82F6" }} />
-            <span style={{ width: "18%", background: "#A855F7" }} />
-            <span style={{ width: "30%", background: "#E2E8F0" }} />
-          </div>
-          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-semibold text-[#475569]">
-            <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-[#22C55E]" />Work 18h</span>
-            <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-[#3B82F6]" />Classes 24h</span>
-            <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-[#A855F7]" />Study 14h</span>
-            <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-[#CBD5E1]" />Free</span>
-          </div>
-        </Row>
-        <Row>
-          <div className="flex items-center justify-between">
-            <p className="m-0 text-[13px] font-bold">Driving lessons fund</p>
-            <p className="m-0 text-[11px] font-semibold text-[#64748B]">€340 / €500</p>
-          </div>
-          <div className="mt-2">
-            <Bar pct={68} color="#22C55E" />
-          </div>
-        </Row>
-      </Frame>
-    );
-
+function Faq() {
+  const items: { q: string; a: ReactNode }[] = [
+    {
+      q: "Is it a subscription?",
+      a: `No. You pay once and get ${PASS_MONTHS} months of access. Nothing renews and you're never charged again unless you choose to buy another pass.`,
+    },
+    {
+      q: `What happens after the ${TRIAL_DAYS}-day free trial?`,
+      a: "Your plans stay saved. To keep using a tool, pick a pass. You don't give a card to start the trial, so nothing is ever charged automatically.",
+    },
+    {
+      q: "Can I get a refund?",
+      a: (
+        <>
+          Yes. If it's not for you, ask within {LEGAL.refundDays} days of buying and you get your money back in full, no reason needed. See the{" "}
+          <a className="text-[#93C5FD] underline" href="#/legal/refunds">
+            refund policy
+          </a>
+          .
+        </>
+      ),
+    },
+    {
+      q: "Does it work on my phone?",
+      a: "Yes. It runs in your browser on any phone, tablet or laptop, with nothing to install. Add it to your home screen and it opens like an app. Your plans sync across devices.",
+    },
+    {
+      q: "Do the tools work together?",
+      a: "Yes, with one account. Coursework Command plans around your revision, and Student Balance can cap your study hours on days you work, so nothing gets double-booked.",
+    },
+    {
+      q: "Is my data private?",
+      a: (
+        <>
+          Your data is stored in the EU and never sold. We don't use ad trackers. Read the{" "}
+          <a className="text-[#93C5FD] underline" href="#/legal/privacy">
+            privacy policy
+          </a>
+          .
+        </>
+      ),
+    },
+  ];
   return (
-    <Frame title="Today" sub="3 sessions · 1h 50m" accent="rgba(59,130,246,0.35)">
-      {[
-        { s: "Chemistry", t: "Organic reactions", m: "45 min", chip: <Chip tone="red">Exam in 9 days</Chip>, c: "#EF4444", done: true },
-        { s: "Maths", t: "Integration by parts", m: "40 min", chip: <Chip tone="amber">Weak topic</Chip>, c: "#F59E0B", done: false },
-        { s: "English", t: "Past paper: section B", m: "25 min", chip: <Chip tone="blue">Practice</Chip>, c: "#3B82F6", done: false },
-      ].map((x) => (
-        <Row key={x.s}>
-          <div className="flex items-center gap-3">
-            <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${x.done ? "border-transparent text-white" : "border-[#CBD5E1]"}`}
-              style={x.done ? { background: "#22C55E" } : undefined}
-            >
-              {x.done && Icon.check(12)}
+    <div className="mt-8 grid gap-3 md:grid-cols-2 md:items-start">
+      {items.map((it) => (
+        <details key={it.q} className="group rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 open:bg-white/[0.07]">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+            {it.q}
+            <span aria-hidden="true" className="text-[20px] leading-none text-[#93C5FD] transition group-open:rotate-45">
+              +
             </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <p className={`m-0 text-[13px] font-bold ${x.done ? "text-[#94A3B8] line-through" : ""}`}>{x.s}</p>
-                {x.chip}
-              </div>
-              <p className="m-0 mt-0.5 text-[11px] text-[#64748B]">
-                {x.t} · {x.m}
-              </p>
-            </div>
-          </div>
-        </Row>
+          </summary>
+          <p className="m-0 mt-3 text-[14px] leading-relaxed text-[#B8C4D9]">{it.a}</p>
+        </details>
       ))}
-      <Row>
-        <div className="flex items-center justify-between">
-          <p className="m-0 text-[11px] font-semibold text-[#64748B]">Ready for exams</p>
-          <p className="m-0 text-[11px] font-bold text-[#1D4ED8]">64%</p>
-        </div>
-        <div className="mt-2">
-          <Bar pct={64} color="#3B82F6" />
-        </div>
-      </Row>
-    </Frame>
+    </div>
   );
 }
