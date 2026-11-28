@@ -118,10 +118,11 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   return <div className={`ui-card bg-[var(--bg-FFFFFF)] border border-[var(--bd-E2E8F0)] rounded-2xl ${className}`}>{children}</div>;
 }
 
-export function Bar({ pct, color = "#2563EB", h = 6 }: { pct: number; color?: string; h?: number }) {
+export function Bar({ pct, color = "#3B82F6", h = 8 }: { pct: number; color?: string; h?: number }) {
+  const p = Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0));
   return (
-    <div aria-hidden="true" className="w-full rounded-full bg-[var(--bg-E2E8F0)] overflow-hidden" style={{ height: h }}>
-      <div className="bar-fill h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
+    <div aria-hidden="true" className="glow-track w-full" style={{ height: Math.max(8, h + 4) }}>
+      {p > 0 && <div className="glow-fill bar-fill" style={{ width: `max(${p}%, ${Math.max(8, h + 4) - 4}px)`, ["--c" as string]: color }} />}
     </div>
   );
 }
@@ -204,7 +205,7 @@ export function Toggle(p: { on: boolean; onChange: (v: boolean) => void; label: 
       aria-checked={p.on}
       aria-label={p.label}
       onClick={() => p.onChange(!p.on)}
-      className={`relative w-12 h-7 rounded-full shrink-0 ${p.on ? "bg-[var(--bg-2563EB)]" : "bg-[var(--bg-CBD5E1)]"}`}
+      className={`toggle relative w-12 h-7 rounded-full shrink-0 ${p.on ? "toggle-on bg-[var(--bg-2563EB)]" : "bg-[var(--bg-CBD5E1)]"}`}
     >
       <span className={`absolute top-[3px] w-[22px] h-[22px] rounded-full bg-[var(--bg-FFFFFF)] shadow-sm transition-all ${p.on ? "right-[3px]" : "left-[3px]"}`} />
     </button>

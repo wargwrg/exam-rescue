@@ -153,10 +153,10 @@
 /* the blurred scene behind everything, tinted per tool */
 :root,
 [data-theme="light"] {
-  --scene: url("/scenes/er-light.webp") center / cover no-repeat, #7d90a2;
+  --scene: url("/scenes/er-light.png") center / cover no-repeat, #7d90a2;
 }
 [data-theme="dark"] {
-  --scene: url("/scenes/er-dark.webp") center / cover no-repeat, #121a23;
+  --scene: url("/scenes/er-dark.png") center / cover no-repeat, #121a23;
 }
 .tool-er,
 .tool-hub {
@@ -168,19 +168,19 @@
   --accent: #ffcf7a;
   --accent-text: #ffe2a8;
   --accent-soft: rgba(255, 255, 255, 0.16);
-  --scene: url("/scenes/cw-light.webp") center / cover no-repeat, #9a8470;
+  --scene: url("/scenes/cw-light.png") center / cover no-repeat, #9a8470;
 }
 .tool-sb {
   --accent: #96ecb4;
   --accent-text: #c4f7d6;
   --accent-soft: rgba(255, 255, 255, 0.16);
-  --scene: url("/scenes/sb-light.webp") center / cover no-repeat, #7b9584;
+  --scene: url("/scenes/sb-light.png") center / cover no-repeat, #7b9584;
 }
 [data-theme="dark"] .tool-cw {
-  --scene: url("/scenes/cw-dark.webp") center / cover no-repeat, #1c1610;
+  --scene: url("/scenes/cw-dark.png") center / cover no-repeat, #1c1610;
 }
 [data-theme="dark"] .tool-sb {
-  --scene: url("/scenes/sb-dark.webp") center / cover no-repeat, #111a14;
+  --scene: url("/scenes/sb-dark.png") center / cover no-repeat, #111a14;
 }
 
 @layer base {
@@ -236,10 +236,14 @@
 /* the tool's own scene, fixed behind the screen */
 .app-glow {
   position: fixed;
-  inset: 0;
+  inset: -80px; /* bleed past the edges so the blur has no dark rim */
   z-index: 0;
   pointer-events: none;
   background: var(--scene);
+  /* the scene image is small and lossless; the GPU blurs it at screen resolution,
+     so there are no compression blocks, speckle or visible pixels at any size */
+  filter: blur(28px);
+  transform: translateZ(0);
 }
 
 /* fine film grain over the scene, so it reads like a blurred photo */
@@ -793,4 +797,90 @@ input[type="range"]::-moz-range-thumb {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+
+/* ------------------------------------------------------------------ glow (lit-from-within progress) */
+/* recessed track with a fine mesh, like an etched glass channel */
+.glow-track {
+  position: relative;
+  border-radius: 999px;
+  padding: 2px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.13) 0.8px, transparent 1.1px) 0 0 / 4px 4px,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.16));
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+/* the fill: a hot, bright core fading to the colour at its edges, with a soft halo */
+.glow-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 25%, #fff8d6) 0%,
+    color-mix(in srgb, var(--c) 55%, #fff3b0) 45%,
+    var(--c) 100%
+  );
+  box-shadow:
+    0 0 4px color-mix(in srgb, var(--c) 95%, transparent),
+    0 0 12px color-mix(in srgb, var(--c) 60%, transparent),
+    0 0 26px color-mix(in srgb, var(--c) 32%, transparent),
+    inset 0 -1px 1px color-mix(in srgb, var(--c) 70%, #000);
+}
+/* glassy highlight along the top of the fill */
+.glow-fill::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 1px;
+  height: 40%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+}
+/* the sign-up page keeps its original flat bars */
+[data-theme="classic"] .glow-track {
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-E2E8F0);
+  box-shadow: none;
+}
+[data-theme="classic"] .glow-fill {
+  background: var(--c);
+  box-shadow: none;
+}
+[data-theme="classic"] .glow-fill::after {
+  display: none;
+}
+
+/* rings and charts carry the same light */
+.ring-fill {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c, #fff) 90%, transparent))
+    drop-shadow(0 0 8px color-mix(in srgb, var(--c, #fff) 45%, transparent));
+}
+.spark-line {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+}
+.glow-num {
+  color: color-mix(in srgb, var(--c) 35%, #fff) !important;
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--c) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--c) 35%, transparent);
+}
+
+/* switches light up when on */
+.toggle-on {
+  box-shadow:
+    0 0 10px rgba(52, 199, 89, 0.55),
+    inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+[data-theme="classic"] .toggle-on,
+[data-theme="classic"] .ring-fill,
+[data-theme="classic"] .spark-line {
+  box-shadow: none;
+  filter: none;
 }

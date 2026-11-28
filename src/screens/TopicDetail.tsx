@@ -2,7 +2,7 @@ import { useStore } from "../lib/store";
 import { go } from "../lib/router";
 import { fmtLong } from "../lib/dates";
 import { askConfirm } from "../components/Confirm";
-import { Badge, BackHeader, Card, Dot, Icon, Label, Segmented, Stepper, Toggle, fmtH, inputCls } from "../components/ui";
+import { Badge, BackHeader, Card, Dot, Icon, Label, Segmented, Stepper, Toggle, fmtH, inputCls, Bar } from "../components/ui";
 
 const RATINGS = [1, 2, 3, 4, 5].map((v) => ({ value: v, label: String(v) }));
 
@@ -57,7 +57,7 @@ export function TopicDetail({ id }: { id: string }) {
           <Card className="p-4 flex flex-col gap-2">
             <div className="flex justify-between items-baseline">
               <h2 className="m-0 text-sm font-extrabold">Why it's a priority</h2>
-              <span className="text-[22px] font-extrabold text-[var(--tx-B91C1C)]">
+              <span className="glow-num text-[22px] font-extrabold text-[var(--tx-B91C1C)]" style={{ ["--c" as string]: "#F97316" }}>
                 {Math.round(tm.score)}
                 <span className="text-xs text-[var(--tx-475569)] font-semibold"> / 100</span>
               </span>
@@ -65,8 +65,8 @@ export function TopicDetail({ id }: { id: string }) {
             {parts.map((p) => (
               <div key={p.l} className="flex items-center gap-2.5">
                 <span className="w-[86px] text-xs text-[var(--tx-334155)] font-semibold">{p.l}</span>
-                <div aria-hidden="true" className="flex-1 h-2 rounded bg-[var(--bg-F1F5F9)] overflow-hidden">
-                  <div className="h-full bg-[#DC2626]" style={{ width: `${p.max ? (p.v / p.max) * 100 : 0}%` }} />
+                <div className="flex-1">
+                  <Bar pct={p.max ? (p.v / p.max) * 100 : 0} color="#F97316" h={9} />
                 </div>
                 <span className="w-8 text-right text-xs font-bold">{p.l === "Past papers" ? `+${p.v}` : Math.round(p.v)}</span>
               </div>

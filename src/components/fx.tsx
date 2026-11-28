@@ -82,7 +82,7 @@ export function ProgressRing({
           strokeLinecap="round"
           strokeDasharray={len}
           strokeDashoffset={len * (1 - p / 100)}
-          style={{ ["--ring-len" as string]: `${len}` }}
+          style={{ ["--ring-len" as string]: `${len}`, ["--c" as string]: color }}
         />
       </svg>
       {children !== undefined && <div className="absolute inset-0 flex items-center justify-center text-center leading-none">{children}</div>}
@@ -289,7 +289,7 @@ export function Sparkline({ values, className = "", label }: { values: number[];
         </linearGradient>
       </defs>
       <path d={`${d} L 100 30 L 0 30 Z`} fill={`url(#${id})`} />
-      <path d={d} fill="none" stroke="#fff" strokeOpacity="0.9" strokeWidth="1.6" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+      <path className="spark-line" d={d} fill="none" stroke="#fff" strokeOpacity="0.95" strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
     </svg>
   );
 }

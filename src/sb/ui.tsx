@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { useStore } from "../lib/store";
 import { formatMoney } from "../lib/sb/engine";
-import { Card } from "../components/ui";
+import { Card, Bar } from "../components/ui";
 import { tx, bgc } from "../lib/theme";
 
 export function useMoney() {
@@ -56,9 +56,7 @@ export function HBars({ rows, fmt }: { rows: { label: string; value: number; col
             <b>{r.label}</b>
             <span className="text-[var(--tx-475569)]">{fmt(r.value)}</span>
           </span>
-          <div className="h-2 rounded-full bg-[var(--bg-E2E8F0)] overflow-hidden">
-            <div className="h-full rounded-full" style={{ width: `${(r.value / top) * 100}%`, background: r.color ?? "#1D4ED8" }} />
-          </div>
+          <Bar pct={(r.value / top) * 100} color={r.color ?? "#3B82F6"} h={6} />
         </div>
       ))}
     </div>
