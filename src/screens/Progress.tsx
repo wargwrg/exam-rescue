@@ -35,6 +35,7 @@ export function Progress() {
         <div className="flex flex-col gap-4">
           <Hero
             kicker="Your progress"
+          icon={Icon.progress(16)}
             value={`${plan.totals.mastered} of ${plan.totals.topics}`}
             sub={`topics mastered · ${fmtH(plan.totals.workload)} of revision left`}
             ring={{ pct: pct * 100, label: `${Math.round(pct * 100)} percent of topics mastered`, caption: "mastered" }}

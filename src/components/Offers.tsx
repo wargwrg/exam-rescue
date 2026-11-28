@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useStore } from "../lib/store";
 import { DEMO_MODE, demoGrant, offerLink, redeemCode } from "../lib/backend";
 import { OFFERS, PASS_MONTHS, TOOL_NAMES, bundleUpsell, money, optionsFor, type OfferId, type ToolId } from "../lib/pricing";
-import { Icon } from "./ui";
+import { GlassTag, Icon } from "./ui";
 
 export function useBuy() {
   const { account, setAccount } = useStore();
@@ -38,8 +38,8 @@ export function OfferList() {
           <div className="flex-1 min-w-[200px] flex flex-col gap-1">
             <span className="flex items-center gap-2 flex-wrap">
               <b className="text-[15px]">{offer.name}</b>
-              {recommended && <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[var(--bg-1D4ED8)] text-white">Best for you</span>}
-              {saving > 0 && <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[var(--bg-DCFCE7)] text-[var(--tx-14532D)]">Save {money(saving)}</span>}
+              {recommended && <GlassTag dot="#8EC5FF">Best for you</GlassTag>}
+              {saving > 0 && <GlassTag dot="#5EE08A">Save {money(saving)}</GlassTag>}
             </span>
             <span className="text-xs text-[var(--tx-475569)]">
               {offer.tools.map((t) => TOOL_NAMES[t]).join(" · ")} · {PASS_MONTHS} months · pay once

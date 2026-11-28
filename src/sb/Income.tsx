@@ -45,7 +45,7 @@ export function SbIncome() {
           value={<Num value={mm.received} format={fmt} />}
           sub={`${fmt(mm.workedGross)} worked so far · ${fmt(future)} still to come`}
           ring={mm.scheduledGross > 0 ? { pct: Math.min(100, (mm.workedGross / mm.scheduledGross) * 100), label: "Share of this month's shifts already worked", caption: "month worked" } : undefined}
-          icon={SbIcon.income(30)}
+          icon={SbIcon.income(16)}
           stats={[
             { label: "Scheduled", value: fmt(mm.scheduledGross) },
           ]}

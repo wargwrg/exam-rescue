@@ -10,6 +10,7 @@ import { useAcademic } from "./Academic";
 import { Alert, Section, Stat, fmtHours, selectCls } from "./ui";
 import { tx, bgc } from "../lib/theme";
 import { Hero } from "../components/fx";
+import { SbIcon } from "./SbShell";
 
 const C = { work: "#1D4ED8", classes: "#0891B2", other: "#64748B", study: "#7C3AED", free: bgc("#E2E8F0") };
 
@@ -42,6 +43,7 @@ export function SbBalance() {
 
         <Hero
           kicker="This week"
+          icon={SbIcon.balance(16)}
           value={t.status === "overloaded" ? "Overloaded" : t.status === "tight" ? "Tight" : "Balanced"}
           sub={`${fmtHours(t.committed)} of ${fmtHours(t.usable)} usable hours committed`}
           ring={{ pct: Math.min(100, t.pct), label: `${t.pct} percent of your usable time is committed`, caption: "time committed" }}

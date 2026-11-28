@@ -368,10 +368,6 @@ export function Hero({
             </span>
             {ring.caption && <span className="text-[11px] font-medium text-white/65">{ring.caption}</span>}
           </div>
-        ) : icon ? (
-          <span aria-hidden="true" className="glass-circle hidden h-14 w-14 shrink-0 items-center justify-center rounded-full text-white sm:flex">
-            {icon}
-          </span>
         ) : null}
       </div>
       {(chart || href) && (

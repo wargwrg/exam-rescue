@@ -46,6 +46,7 @@ export function SbOverview() {
       <div className="flex flex-col gap-4">
         <Hero
           kicker="Left this month"
+          icon={Icon.dashboard(16)}
           value={<Num value={o.moneyLeft} format={fmt} />}
           sub={`Forecast ${fmt(o.forecastLeft)} by month end`}
           chart={{ values: perDay(sb.expenses, today, 14, (x) => x.amount), label: "Spending each day for the last two weeks", caption: "Spending, last 2 weeks" }}

@@ -65,7 +65,7 @@ export function SbExpenses() {
           kicker={isCurrent ? "Spent this month" : "Spent that month"}
           value={<Num value={mm.spent} format={fmt} />}
           sub={change === null ? "No data for the month before" : `${change > 0 ? "+" : ""}${change}% vs the month before`}
-          icon={SbIcon.spend(30)}
+          icon={SbIcon.spend(16)}
           stats={[
             { label: "Per day", value: fmt(mm.spent / Math.max(1, daysSoFar)) },
             { label: "Biggest", value: top && top[1] > 0 ? top[0] : "—" },

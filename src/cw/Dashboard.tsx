@@ -68,6 +68,7 @@ export function CwDashboard() {
       <div className="flex flex-col gap-4">
         <Hero
           kicker={next ? "Next deadline" : "Coursework"}
+          icon={Icon.flag(16)}
           value={next ? countdown(next).replace(/^./, (c) => c.toUpperCase()) : t.active ? "On track" : "All clear"}
           sub={
             next ? (

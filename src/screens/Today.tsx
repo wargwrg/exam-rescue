@@ -105,6 +105,7 @@ export function Today() {
       <div className="flex flex-col gap-3.5">
         <Hero
           kicker="Today's plan"
+          icon={Icon.today(16)}
           value={totalToday === 0 ? "A day off" : doneToday.length === totalToday ? "All done" : `${todays.length} session${todays.length === 1 ? "" : "s"} to go`}
           sub={
             totalToday === 0

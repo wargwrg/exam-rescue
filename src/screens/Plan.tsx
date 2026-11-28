@@ -27,6 +27,7 @@ export function PlanScreen() {
       <div className="flex flex-col gap-4">
         <Hero
           kicker="Until your last exam"
+          icon={Icon.plan(16)}
           value={`${plan.sessions.filter((s) => s.kind !== "buffer").length} sessions`}
           sub={
             plan.totals.shortfall > 0

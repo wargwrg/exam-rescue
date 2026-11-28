@@ -45,7 +45,7 @@ export function SbWork() {
           value={fmtHours(week.paidHours)}
           sub={`${fmt(week.gross)} gross · ${week.shifts} shift${week.shifts === 1 ? "" : "s"}`}
           ring={month.gross > 0 ? { pct: (monthWorked.gross / month.gross) * 100, label: "Share of this month's pay already worked", caption: "month worked" } : undefined}
-          icon={SbIcon.work(30)}
+          icon={SbIcon.work(16)}
           stats={[
             { label: "This month", value: fmtHours(month.paidHours) },
             { label: "Worked so far", value: <Num value={monthWorked.gross} format={fmt} /> },

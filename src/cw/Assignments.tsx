@@ -55,6 +55,7 @@ export function CwAssignments() {
         <div className="mb-1">
           <Hero
             kicker="Your assignments"
+          icon={Icon.topics(16)}
             value={`${cwPlan.totals.active} active`}
             sub={`${cwPlan.totals.dueThisWeek} due this week${cwPlan.totals.overdue ? ` · ${cwPlan.totals.overdue} overdue` : ""}`}
             ring={{ pct: cwPlan.totals.completionPct, label: `${cwPlan.totals.completionPct} percent of coursework done`, caption: "done" }}

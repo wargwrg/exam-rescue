@@ -50,7 +50,7 @@ export function SbBudget() {
           value={<Num value={total - spentInBudget} format={fmt} />}
           sub={total ? `${fmt(spentInBudget)} of ${fmt(total)} spent · ${monthShare}% of the month gone` : "Set budgets to see how much is left"}
           ring={total ? { pct: Math.min(100, (spentInBudget / total) * 100), label: "Share of your budget spent", caption: "used" } : undefined}
-          icon={SbIcon.budget(30)}
+          icon={SbIcon.budget(16)}
           stats={[
             { label: "Budgeted", value: fmt(total) },
             { label: "Outside budgets", value: fmt(unbudgeted) },

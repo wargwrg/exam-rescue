@@ -49,6 +49,7 @@ export function SbSavings() {
         {goals.length > 0 && (
           <Hero
             kicker="Saved towards your goals"
+          icon={SbIcon.savings(16)}
             value={<Num value={goals.reduce((a, x) => a + x.c.saved, 0)} format={fmt} />}
             sub={`of ${fmt(goals.reduce((a, x) => a + x.g.target, 0))} across ${goals.length} goal${goals.length === 1 ? "" : "s"}`}
             ring={{

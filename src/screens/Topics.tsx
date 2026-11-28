@@ -60,6 +60,7 @@ export function Topics({ setup = false }: { setup?: boolean }) {
           <div className="mb-2">
             <Hero
               kicker="Topics mastered"
+          icon={Icon.topics(16)}
               value={`${plan.totals.mastered} of ${plan.totals.topics}`}
               sub={`${fmtH(plan.totals.workload)} of revision left across ${data.subjects.length} subject${data.subjects.length === 1 ? "" : "s"}`}
               ring={{ pct: plan.totals.topics ? (plan.totals.mastered / plan.totals.topics) * 100 : 0, label: "Share of topics mastered", caption: "mastered" }}
