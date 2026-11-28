@@ -55,7 +55,7 @@ export function Today() {
     const label = s.kind === "pastpaper" ? "Past paper" : s.kind === "buffer" ? "Buffer" : m?.label ?? "Low";
     const name = s.kind === "pastpaper" ? "Past-paper practice (timed)" : s.kind === "buffer" ? "Review weakest topics or an extra past paper" : t?.name;
     return (
-      <li key={s.index} className={`bg-[var(--bg-FFFFFF)] rounded-2xl px-3.5 py-3 flex items-center gap-3 ${i === 0 ? "border-2 border-[#2563EB]" : "border border-[var(--bd-E2E8F0)]"}`}>
+      <li key={s.index} className={`bg-[var(--bg-FFFFFF)] rounded-2xl px-3.5 py-3 flex items-center gap-3 ${i === 0 ? "border-2 border-[var(--bd-2563EB)]" : "border border-[var(--bd-E2E8F0)]"}`}>
         {sub && <SubjectBadge name={sub.name} color={sub.color} size={40} />}
         <div className="flex-1 min-w-0 flex flex-col gap-1">
           <div className="flex items-center gap-1.5">
@@ -76,7 +76,7 @@ export function Today() {
         </div>
         <button
           onClick={() => setLogging({ subjectId: s.subjectId, topicId: s.topicId, kind: s.kind })}
-          className={`h-10 px-4 rounded-[10px] font-bold text-sm ${i === 0 ? "bg-[#2563EB] text-white" : "border border-[var(--bd-CBD5E1)] text-[var(--tx-0F172A)]"}`}
+          className={`h-10 px-4 rounded-[10px] font-bold text-sm ${i === 0 ? "bg-[var(--bg-2563EB)] text-white" : "border border-[var(--bd-CBD5E1)] text-[var(--tx-0F172A)]"}`}
         >
           Done
         </button>
@@ -89,7 +89,7 @@ export function Today() {
       <header className="pt-6 pb-3 flex justify-between items-start">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">
+          <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">
             {greet}
             {data.name ? `, ${data.name}` : ""}
           </h1>

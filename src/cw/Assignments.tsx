@@ -44,7 +44,7 @@ export function CwAssignments() {
         title="Assignments"
         right={
           <div className="flex items-center gap-1">
-            <button onClick={() => setAdding(true)} aria-label="Add assignment" className="h-11 px-3.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
+            <button onClick={() => setAdding(true)} aria-label="Add assignment" className="h-11 px-3.5 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm flex items-center gap-1.5">
               {Icon.plus(18)} <span className="hidden sm:inline">Add</span>
             </button>
             <AppsLink />
@@ -99,7 +99,7 @@ export function CwAssignments() {
             title={cwPlan.assignments.length === 0 ? "No assignments yet" : "Nothing matches these filters"}
             body={cwPlan.assignments.length === 0 ? "Add one and we'll split it into steps and plan the work." : "Try a different filter, or add a new assignment."}
             action={
-              <button onClick={() => setAdding(true)} className="h-10 px-4 rounded-xl bg-[#2563EB] text-white font-bold text-sm">
+              <button onClick={() => setAdding(true)} className="h-10 px-4 rounded-xl bg-[var(--bg-2563EB)] text-white font-bold text-sm">
                 Add assignment
               </button>
             }

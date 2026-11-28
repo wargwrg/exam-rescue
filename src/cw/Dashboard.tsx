@@ -54,7 +54,7 @@ export function CwDashboard() {
         <Card className="p-6 flex flex-col gap-3 items-start">
           <h2 className="m-0 text-lg font-extrabold">No assignments yet</h2>
           <p className="m-0 text-sm text-[var(--tx-475569)]">Add one and you'll get a step-by-step plan in seconds.</p>
-          <button onClick={() => setAdding(true)} className="h-11 px-4 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
+          <button onClick={() => setAdding(true)} className="h-11 px-4 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm flex items-center gap-1.5">
             {Icon.plus(18)} Add assignment
           </button>
         </Card>
@@ -156,7 +156,7 @@ export function CwDashboard() {
                       </div>
                       <button
                         onClick={() => setLog({ assignmentId: s.assignmentId, taskId: s.taskId.endsWith(":work") ? null : s.taskId, hours: s.hours, sessionKey: s.key })}
-                        className={`h-10 px-4 rounded-[10px] font-bold text-sm ${i === 0 ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)] text-[var(--tx-0F172A)]"}`}
+                        className={`h-10 px-4 rounded-[10px] font-bold text-sm ${i === 0 ? "bg-[var(--bg-1D4ED8)] text-white" : "border border-[var(--bd-CBD5E1)] text-[var(--tx-0F172A)]"}`}
                       >
                         Done
                       </button>
@@ -270,7 +270,7 @@ export function CwDashboard() {
                 {upcoming.slice(0, 6).map((m, i) => (
                   <li key={m.assignment.id} className="flex gap-3">
                     <div className="flex flex-col items-center">
-                      <span className={`w-2.5 h-2.5 rounded-full mt-1.5 ${m.overdue ? "bg-[#DC2626]" : "bg-[#1D4ED8]"}`} />
+                      <span className={`w-2.5 h-2.5 rounded-full mt-1.5 ${m.overdue ? "bg-[#DC2626]" : "bg-[var(--bg-1D4ED8)]"}`} />
                       {i < Math.min(5, upcoming.length - 1) && <span className="w-px flex-1 bg-[var(--bg-CBD5E1)]" />}
                     </div>
                     <a href={`#/cc/a/${m.assignment.id}`} className="flex-1 min-w-0 pb-3 no-underline text-[var(--tx-0F172A)]">
@@ -324,13 +324,13 @@ export function CwDashboard() {
       <header className="pt-6 pb-3 flex justify-between items-start gap-3">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">{hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening"}: here's your coursework</h1>
+          <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">{hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening"}: here's your coursework</h1>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          <button onClick={() => setAdding(true)} className="hidden lg:flex h-11 px-4 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm items-center gap-1.5">
+          <button onClick={() => setAdding(true)} className="hidden lg:flex h-11 px-4 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm items-center gap-1.5">
             {Icon.plus(18)} Add assignment
           </button>
-          <button onClick={() => setAdding(true)} aria-label="Add assignment" className="lg:hidden w-11 h-11 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center">
+          <button onClick={() => setAdding(true)} aria-label="Add assignment" className="lg:hidden w-11 h-11 rounded-xl bg-[var(--bg-1D4ED8)] text-white flex items-center justify-center">
             {Icon.plus()}
           </button>
           <AppsLink />

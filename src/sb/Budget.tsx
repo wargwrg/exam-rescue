@@ -77,7 +77,7 @@ export function SbBudget() {
               <button onClick={() => setEditing(false)} className="h-11 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm">
                 Cancel
               </button>
-              <button onClick={save} className="h-11 px-5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm">
+              <button onClick={save} className="h-11 px-5 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm">
                 Save budgets
               </button>
             </div>
@@ -97,7 +97,7 @@ export function SbBudget() {
                 title="No budgets yet"
                 body="A simple start: Food, Transport, Entertainment and Subscriptions. You can change them any time."
                 action={
-                  <button onClick={start} className="h-10 px-4 rounded-xl bg-[#2563EB] text-white font-bold text-sm">
+                  <button onClick={start} className="h-10 px-4 rounded-xl bg-[var(--bg-2563EB)] text-white font-bold text-sm">
                     Set budgets
                   </button>
                 }

@@ -32,7 +32,7 @@ export function SbWork() {
         title="Work schedule"
         right={
           <div className="flex items-center gap-1">
-            <button onClick={() => setEdit({})} className="h-11 px-3.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
+            <button onClick={() => setEdit({})} className="h-11 px-3.5 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm flex items-center gap-1.5">
               {Icon.plus(18)} Shift
             </button>
             <AppsLink />
@@ -73,7 +73,7 @@ export function SbWork() {
           {days.map((d) => {
             const list = sb.shifts.filter((s) => s.date === d).sort((a, b) => a.start.localeCompare(b.start));
             return (
-              <Card key={d} className={`p-2.5 flex flex-col gap-1.5 lg:min-h-[150px] ${d === today ? "border-2 border-[#1D4ED8]" : ""}`}>
+              <Card key={d} className={`p-2.5 flex flex-col gap-1.5 lg:min-h-[150px] ${d === today ? "border-2 border-[var(--bd-1D4ED8)]" : ""}`}>
                 <div className="flex justify-between items-center">
                   <span className={`text-xs font-extrabold ${d === today ? "text-[var(--tx-1D4ED8)]" : ""}`}>
                     {dayShort(d)} {dayNum(d)}

@@ -164,7 +164,7 @@ export function LogSheet({ preset, onClose }: { preset: LogPreset | null | "free
           </>
         )}
 
-        <button onClick={save} className="h-[54px] rounded-2xl bg-[#2563EB] text-white font-bold text-base">
+        <button onClick={save} className="h-[54px] rounded-2xl bg-[var(--bg-2563EB)] text-white font-bold text-base">
           Save session
         </button>
       </div>

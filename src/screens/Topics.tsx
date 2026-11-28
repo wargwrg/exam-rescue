@@ -48,7 +48,7 @@ export function Topics({ setup = false }: { setup?: boolean }) {
           eyebrow={`${plan.totals.topics} topics · ${plan.totals.mastered} mastered`}
           title="Topics"
           right={
-            <button onClick={() => setAdding(true)} className="h-11 px-3.5 rounded-xl bg-[#2563EB] text-white font-bold text-sm flex items-center gap-1.5">
+            <button onClick={() => setAdding(true)} className="h-11 px-3.5 rounded-xl bg-[var(--bg-2563EB)] text-white font-bold text-sm flex items-center gap-1.5">
               {Icon.plus()} Add
             </button>
           }
@@ -226,7 +226,7 @@ export function AddTopicSheet({ open, onClose, defaultSubject }: { open: boolean
           <button onClick={() => save(true)} className="h-12 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-[15px]">
             Save & add another
           </button>
-          <button onClick={() => save(false)} className="h-12 rounded-xl bg-[#2563EB] text-white font-bold text-[15px]">
+          <button onClick={() => save(false)} className="h-12 rounded-xl bg-[var(--bg-2563EB)] text-white font-bold text-[15px]">
             Save
           </button>
         </div>

@@ -26,7 +26,7 @@ export function SbSavings() {
         title="Savings"
         right={
           <div className="flex items-center gap-1">
-            <button onClick={() => setEdit(null)} className="h-11 px-3.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
+            <button onClick={() => setEdit(null)} className="h-11 px-3.5 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm flex items-center gap-1.5">
               {Icon.plus(18)} Goal
             </button>
             <AppsLink />
@@ -40,7 +40,7 @@ export function SbSavings() {
             title="No savings goals yet"
             body="Set a goal (a laptop, a holiday, driving lessons, an emergency fund) and see what to put aside each month."
             action={
-              <button onClick={() => setEdit(null)} className="h-10 px-4 rounded-xl bg-[#2563EB] text-white font-bold text-sm">
+              <button onClick={() => setEdit(null)} className="h-10 px-4 rounded-xl bg-[var(--bg-2563EB)] text-white font-bold text-sm">
                 Create a goal
               </button>
             }
@@ -91,7 +91,7 @@ export function SbSavings() {
               </div>
               <div className="flex gap-2">
                 {!c.done && (
-                  <button onClick={() => setAdd(g.id)} className="h-10 px-4 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm">
+                  <button onClick={() => setAdd(g.id)} className="h-10 px-4 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm">
                     Add money
                   </button>
                 )}

@@ -26,7 +26,7 @@ function SaveRow({ onDelete, label = "Save" }: { onDelete?: () => void; label?: 
           Delete
         </button>
       )}
-      <button type="submit" className="flex-1 h-12 rounded-xl bg-[#1D4ED8] text-white font-bold">
+      <button type="submit" className="flex-1 h-12 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold">
         {label}
       </button>
     </div>
@@ -289,7 +289,7 @@ export function ExpenseSheet({ open, onClose, editId }: { open: boolean; onClose
         </div>
         <div role="group" aria-label="Category" className="grid grid-cols-5 gap-1.5">
           {CATEGORIES.map((c) => (
-            <button key={c} type="button" aria-pressed={x.category === c} onClick={() => setX({ ...x, category: c })} className={`min-h-10 px-1 rounded-lg text-[11px] font-bold ${x.category === c ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
+            <button key={c} type="button" aria-pressed={x.category === c} onClick={() => setX({ ...x, category: c })} className={`min-h-10 px-1 rounded-lg text-[11px] font-bold ${x.category === c ? "bg-[var(--bg-1D4ED8)] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
               {c}
             </button>
           ))}

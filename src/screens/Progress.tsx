@@ -189,7 +189,7 @@ function PaperSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             {err}
           </p>
         )}
-        <button onClick={save} className="h-[54px] rounded-2xl bg-[#2563EB] text-white font-bold">
+        <button onClick={save} className="h-[54px] rounded-2xl bg-[var(--bg-2563EB)] text-white font-bold">
           Save result
         </button>
       </div>

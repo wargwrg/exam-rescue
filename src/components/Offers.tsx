@@ -34,11 +34,11 @@ export function OfferList() {
   return (
     <div className="flex flex-col gap-2">
       {(all ? opts : opts.slice(0, 3)).map(({ offer, saving, renews, recommended }) => (
-        <div key={offer.id} className={`rounded-2xl p-4 flex flex-wrap items-center gap-3 bg-[var(--bg-FFFFFF)] ${recommended ? "border-2 border-[#1D4ED8]" : "border border-[var(--bd-E2E8F0)]"}`}>
+        <div key={offer.id} className={`rounded-2xl p-4 flex flex-wrap items-center gap-3 bg-[var(--bg-FFFFFF)] ${recommended ? "border-2 border-[var(--bd-1D4ED8)]" : "border border-[var(--bd-E2E8F0)]"}`}>
           <div className="flex-1 min-w-[200px] flex flex-col gap-1">
             <span className="flex items-center gap-2 flex-wrap">
               <b className="text-[15px]">{offer.name}</b>
-              {recommended && <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#1D4ED8] text-white">Best for you</span>}
+              {recommended && <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[var(--bg-1D4ED8)] text-white">Best for you</span>}
               {saving > 0 && <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[var(--bg-DCFCE7)] text-[var(--tx-14532D)]">Save {money(saving)}</span>}
             </span>
             <span className="text-xs text-[var(--tx-475569)]">
@@ -48,7 +48,7 @@ export function OfferList() {
           </div>
           <span className="font-extrabold text-lg">{offer.label}</span>
           {onSale(offer.id) ? (
-            <button onClick={() => buy(offer.id)} className={`h-10 px-4 rounded-xl font-bold text-sm flex items-center gap-1.5 ${recommended ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
+            <button onClick={() => buy(offer.id)} className={`h-10 px-4 rounded-xl font-bold text-sm flex items-center gap-1.5 ${recommended ? "bg-[var(--bg-1D4ED8)] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
               {Icon.lock()} {DEMO_MODE && !offer.url ? "Unlock (demo)" : "Buy"}
             </button>
           ) : (
@@ -87,7 +87,7 @@ export function BundleNudge({ tool }: { tool: ToolId }) {
         </span>
         {msg && <span className="block text-xs text-[var(--tx-B91C1C)]">{msg}</span>}
       </span>
-      <button onClick={() => buy(up.offer.id)} className="h-10 px-3.5 rounded-xl border border-[#1D4ED8] text-[var(--tx-1D4ED8)] font-bold text-sm">
+      <button onClick={() => buy(up.offer.id)} className="h-10 px-3.5 rounded-xl border border-[var(--bd-1D4ED8)] text-[var(--tx-1D4ED8)] font-bold text-sm">
         Get bundle
       </button>
     </div>

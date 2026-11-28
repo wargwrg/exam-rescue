@@ -170,7 +170,7 @@ export function AssignmentSheet({ open, onClose, editId }: { open: boolean; onCl
             {err}
           </p>
         )}
-        <button type="submit" className="h-12 rounded-xl bg-[#1D4ED8] text-white font-bold">
+        <button type="submit" className="h-12 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold">
           {existing ? "Save changes" : "Add and plan it"}
         </button>
       </form>

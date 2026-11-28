@@ -35,8 +35,15 @@ export function AppShell({
     <div className={`${TOOL_CLASS[tool]} app-bg relative min-h-screen lg:flex`}>
       <div aria-hidden="true" className="app-glow" />
       {/* laptop sidebar */}
-      <aside className="sidebar relative z-[1] hidden lg:flex w-[248px] shrink-0 px-4 py-6 flex-col gap-6 sticky top-0 h-screen overflow-y-auto border-r border-white/5">
-        <Logo size={18} product={name} />
+      <aside className="sidebar relative z-[1] hidden lg:flex w-[248px] shrink-0 px-3 py-6 flex-col gap-6 sticky top-0 h-screen overflow-y-auto">
+        <div className="px-2">
+          <span className="logo-light">
+            <Logo dark={false} size={17} product={name} />
+          </span>
+          <span className="logo-dark">
+            <Logo size={17} product={name} />
+          </span>
+        </div>
         <nav aria-label={name} className="flex flex-col gap-0.5">
           {sidebar.map((t) => {
             const on = active === t.key;
@@ -45,12 +52,12 @@ export function AppShell({
                 key={t.key}
                 href={`#/${t.path}`}
                 aria-current={on ? "page" : undefined}
-                className={`relative flex items-center gap-2.5 h-10 px-3 rounded-[10px] text-sm no-underline transition-colors ${
-                  on ? "bg-white/[0.09] text-white font-bold" : "text-[#B6C2D6] font-semibold hover:bg-white/[0.05] hover:text-white"
+                className={`relative flex items-center gap-2.5 h-9 px-2.5 rounded-[9px] text-[14px] no-underline transition-colors ${
+                  on ? "font-semibold" : "font-medium text-[var(--tx-1E293B)] hover:bg-[var(--tab-pill)]"
                 }`}
+                style={on ? { background: "var(--accent-soft)", color: "var(--accent-text)" } : undefined}
               >
-                {on && <span aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full" style={{ background: "var(--accent)" }} />}
-                <span style={on ? { color: "var(--accent)" } : undefined}>{t.icon(19)}</span>
+                <span style={{ color: "var(--accent)" }}>{t.icon(18)}</span>
                 {t.label}
               </a>
             );
@@ -98,7 +105,7 @@ export function AppShell({
         {/* phone tab bar: a floating glass capsule */}
         <nav
           aria-label={name}
-          className="glass-float lg:hidden fixed inset-x-3 z-40 flex h-[66px] items-center justify-around rounded-[26px] px-1.5"
+          className="glass-float lg:hidden fixed inset-x-4 z-40 flex h-[64px] items-center justify-around rounded-[32px] px-1.5"
           style={{ bottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
         >
           {tabs.map((t) => {
@@ -108,8 +115,8 @@ export function AppShell({
                 key={t.key}
                 onClick={() => go(t.path)}
                 aria-current={on ? "page" : undefined}
-                className={`relative flex h-[54px] min-w-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[20px] text-[11px] transition-colors duration-300 ${on ? "font-bold" : "font-medium text-[var(--tx-64748B)]"}`}
-                style={on ? { color: "var(--accent-text)", background: "var(--accent-soft)" } : undefined}
+                className={`relative flex h-[54px] min-w-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10.5px] tracking-[0.01em] transition-colors duration-300 ${on ? "font-semibold" : "font-medium text-[var(--tx-1E293B)]"}`}
+                style={on ? { color: "var(--accent-text)", background: "var(--tab-pill)" } : undefined}
               >
                 {t.icon(21)}
                 <span>{t.label}</span>

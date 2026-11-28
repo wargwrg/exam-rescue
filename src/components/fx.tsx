@@ -94,7 +94,7 @@ export function ProgressRing({
 export function PercentRing({ pct, size = 64, stroke, color, track, label, textClass = "text-[15px]" }: { pct: number; size?: number; stroke?: number; color?: string; track?: string; label?: string; textClass?: string }) {
   return (
     <ProgressRing pct={pct} size={size} stroke={stroke ?? Math.max(4, Math.round(size / 10))} color={color} track={track} label={label ?? `${Math.round(pct)} percent`}>
-      <span className={`font-extrabold tabular-nums ${textClass}`}>
+      <span className={`num font-bold ${textClass}`}>
         <Num value={pct} format={(n) => `${Math.round(n)}%`} />
       </span>
     </ProgressRing>
@@ -253,7 +253,7 @@ export function AppearanceRow() {
 
 export type HeroStat = { label: string; value: ReactNode };
 
-/** The rich card at the top of a main screen, in the tool's colour. */
+/** Summary card at the top of a main screen: a big rounded number and a ring in the tool's colour, like Apple's Fitness app. */
 export function Hero({
   kicker,
   value,
@@ -273,41 +273,44 @@ export function Hero({
   action?: ReactNode;
   children?: ReactNode;
 }) {
+  const track = "color-mix(in srgb, var(--accent) 18%, transparent)";
   return (
-    <section className="hero relative overflow-hidden rounded-[28px] p-5 text-white lg:px-7 lg:py-6">
+    <section className="hero relative overflow-hidden rounded-[24px] px-5 py-5 lg:px-6 lg:py-6">
       <div className="relative flex items-center gap-5">
         <div className="min-w-0 flex-1">
-          <p className="m-0 text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/70">{kicker}</p>
-          <div className="mt-2 text-[32px] leading-[1.02] font-extrabold tracking-[-0.02em] tabular-nums lg:text-[44px]">{value}</div>
-          {sub && <div className="mt-2 text-[14px] leading-snug text-white/75 lg:text-[15px]">{sub}</div>}
+          <p className="m-0 text-[13px] font-semibold" style={{ color: "var(--accent-text)" }}>
+            {kicker}
+          </p>
+          <div className="num mt-1 text-[34px] leading-[1.05] font-bold tracking-[-0.025em] text-[var(--tx-0F172A)] lg:text-[40px]">{value}</div>
+          {sub && <div className="mt-1.5 text-[15px] leading-snug text-[var(--tx-475569)]">{sub}</div>}
+          {stats && stats.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+              {stats.slice(0, 2).map((s) => (
+                <span key={s.label} className="inline-flex items-baseline gap-1.5 text-[var(--tx-475569)]">
+                  {s.label}
+                  <b className="num font-semibold text-[var(--tx-0F172A)]">{s.value}</b>
+                </span>
+              ))}
+            </div>
+          )}
           {action && <div className="mt-4">{action}</div>}
         </div>
         {ring ? (
-          <div className="flex shrink-0 flex-col items-center gap-1.5">
+          <div className="flex shrink-0 flex-col items-center gap-1">
             <span className="lg:hidden">
-              <PercentRing pct={ring.pct} size={92} stroke={9} color="#fff" track="rgba(255,255,255,0.16)" textClass="text-[20px] text-white" label={ring.label} />
+              <PercentRing pct={ring.pct} size={96} stroke={11} color="var(--accent)" track={track} textClass="num text-[19px] font-bold" label={ring.label} />
             </span>
             <span className="hidden lg:block">
-              <PercentRing pct={ring.pct} size={118} stroke={10} color="#fff" track="rgba(255,255,255,0.16)" textClass="text-[26px] text-white" label={ring.label} />
+              <PercentRing pct={ring.pct} size={116} stroke={13} color="var(--accent)" track={track} textClass="num text-[23px] font-bold" label={ring.label} />
             </span>
-            {ring.caption && <span className="text-[11px] font-semibold text-white/70">{ring.caption}</span>}
+            {ring.caption && <span className="text-[11px] font-medium text-[var(--tx-64748B)]">{ring.caption}</span>}
           </div>
         ) : icon ? (
-          <span aria-hidden="true" className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/15 sm:flex">
+          <span aria-hidden="true" className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:flex" style={{ background: "var(--accent-soft)", color: "var(--accent-text)" }}>
             {icon}
           </span>
         ) : null}
       </div>
-      {stats && stats.length > 0 && (
-        <div className="relative mt-4 flex flex-wrap gap-1.5 lg:mt-5 lg:gap-2">
-          {stats.slice(0, 2).map((s) => (
-            <span key={s.label} className="glass-chip inline-flex max-w-full items-baseline gap-1.5 rounded-full px-3 py-1.5 text-[12px] lg:px-3.5 lg:text-[13px]">
-              <span className="text-white/70">{s.label}</span>
-              <b className="truncate font-extrabold tabular-nums">{s.value}</b>
-            </span>
-          ))}
-        </div>
-      )}
       {children && <div className="relative mt-4">{children}</div>}
     </section>
   );

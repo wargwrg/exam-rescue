@@ -32,7 +32,7 @@ export function SbIncome() {
         title="Income"
         right={
           <div className="flex items-center gap-1">
-            <button onClick={() => setEdit(null)} className="h-11 px-3.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
+            <button onClick={() => setEdit(null)} className="h-11 px-3.5 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm flex items-center gap-1.5">
               {Icon.plus(18)} Pay received
             </button>
             <AppsLink />

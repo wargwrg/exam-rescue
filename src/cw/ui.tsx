@@ -61,7 +61,7 @@ export function countdownTone(m: AssignmentMetrics) {
 
 export function Warning({ level, children, href }: { level: "red" | "amber" | "blue"; children: ReactNode; href?: string }) {
   const cls = level === "red" ? "border-[var(--bd-FECACA)] text-[var(--tx-7F1D1D)]" : level === "amber" ? "border-[var(--bd-FDE68A)] text-[var(--tx-78350F)]" : "border-[var(--bd-BFDBFE)] text-[var(--tx-1E3A8A)]";
-  const dot = level === "red" ? "bg-[#DC2626]" : level === "amber" ? "bg-[#D97706]" : "bg-[#2563EB]";
+  const dot = level === "red" ? "bg-[#DC2626]" : level === "amber" ? "bg-[#D97706]" : "bg-[var(--bg-2563EB)]";
   const inner = (
     <>
       <span aria-hidden="true" className={`w-2 h-2 rounded-full shrink-0 mt-1.5 ${dot}`} />
@@ -77,8 +77,8 @@ export function Warning({ level, children, href }: { level: "red" | "amber" | "b
   );
 }
 
-export const selectCls = "h-11 w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[#2563EB]";
-export const textareaCls = "w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 py-2 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[#2563EB]";
+export const selectCls = "h-11 w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[var(--bd-2563EB)]";
+export const textareaCls = "w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 py-2 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[var(--bd-2563EB)]";
 
 /** 0.25 → "15 min", 1.5 → "1h 30m", 2 → "2h" */
 export function fmtDur(h: number): string {

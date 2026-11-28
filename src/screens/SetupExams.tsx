@@ -15,7 +15,7 @@ export function StepHeader({ step, title, sub, back }: { step: number; title: st
       </BackHeader>
       <div aria-hidden="true" className="grid grid-cols-3 gap-1.5">
         {[1, 2, 3].map((i) => (
-          <div key={i} className={`h-1.5 rounded-full ${i <= step ? "bg-[#2563EB]" : "bg-[var(--bg-E2E8F0)]"}`} />
+          <div key={i} className={`h-1.5 rounded-full ${i <= step ? "bg-[var(--bg-2563EB)]" : "bg-[var(--bg-E2E8F0)]"}`} />
         ))}
       </div>
       <h1 className="mt-5 mb-1 text-[26px] font-extrabold tracking-tight">{title}</h1>
@@ -106,7 +106,7 @@ export function SetupExams({ editing = false }: { editing?: boolean }) {
           })}
         </ul>
 
-        <form onSubmit={add} className="mt-3 bg-[var(--bg-FFFFFF)] border-2 border-[#2563EB] rounded-2xl px-4 py-3.5 flex flex-col gap-2.5">
+        <form onSubmit={add} className="mt-3 bg-[var(--bg-FFFFFF)] border-2 border-[var(--bd-2563EB)] rounded-2xl px-4 py-3.5 flex flex-col gap-2.5">
           <Label htmlFor="subj">New subject</Label>
           <input id="subj" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Biology" className={inputCls} />
           <Label htmlFor="date">Exam date</Label>

@@ -111,7 +111,7 @@ export function CwLogSheet({ preset, onClose }: { preset: CwLogPreset | null; on
             <Label>How long?</Label>
             <div className="flex flex-wrap gap-1.5 items-center">
               {TIMES.map((h) => (
-                <button key={h} type="button" aria-pressed={hours === h} onClick={() => setHours(h)} className={`h-10 px-3.5 rounded-[10px] text-sm ${hours === h ? "border-2 border-[#1D4ED8] bg-[var(--bg-EFF6FF)] text-[var(--tx-1D4ED8)] font-bold" : "border border-[var(--bd-CBD5E1)] font-semibold"}`}>
+                <button key={h} type="button" aria-pressed={hours === h} onClick={() => setHours(h)} className={`h-10 px-3.5 rounded-[10px] text-sm ${hours === h ? "border-2 border-[var(--bd-1D4ED8)] bg-[var(--bg-EFF6FF)] text-[var(--tx-1D4ED8)] font-bold" : "border border-[var(--bd-CBD5E1)] font-semibold"}`}>
                   {h < 1 ? "30 min" : `${h}h`}
                 </button>
               ))}
@@ -137,7 +137,7 @@ export function CwLogSheet({ preset, onClose }: { preset: CwLogPreset | null; on
               {err}
             </p>
           )}
-          <button type="submit" disabled={busy} className="h-12 rounded-xl bg-[#1D4ED8] text-white font-bold disabled:opacity-60">
+          <button type="submit" disabled={busy} className="h-12 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold disabled:opacity-60">
             Save
           </button>
         </form>

@@ -123,7 +123,7 @@ export function PrimaryButton(p: { children: ReactNode; onClick?: () => void; di
       type={p.type ?? "button"}
       onClick={p.onClick}
       disabled={p.disabled}
-      className={`h-[54px] w-full rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white font-bold text-base flex items-center justify-center gap-2 ${p.className ?? ""}`}
+      className={`h-[54px] w-full rounded-2xl bg-[var(--bg-2563EB)] hover:bg-[var(--hv-1D4ED8)] disabled:opacity-50 text-white font-bold text-base flex items-center justify-center gap-2 ${p.className ?? ""}`}
     >
       {p.children}
     </button>
@@ -153,7 +153,7 @@ export function Segmented<T extends string | number>(p: { options: { value: T; l
             type="button"
             aria-pressed={on}
             onClick={() => p.onChange(o.value)}
-            className={`h-11 rounded-[10px] text-[15px] ${on ? "border-2 border-[#2563EB] bg-[var(--bg-EFF6FF)] text-[var(--tx-1D4ED8)] font-bold" : "border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] font-semibold"}`}
+            className={`h-11 rounded-[10px] text-[15px] ${on ? "border-2 border-[var(--bd-2563EB)] bg-[var(--bg-EFF6FF)] text-[var(--tx-1D4ED8)] font-bold" : "border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] font-semibold"}`}
           >
             {o.label}
           </button>
@@ -186,7 +186,7 @@ export function Toggle(p: { on: boolean; onChange: (v: boolean) => void; label: 
       aria-checked={p.on}
       aria-label={p.label}
       onClick={() => p.onChange(!p.on)}
-      className={`relative w-12 h-7 rounded-full shrink-0 ${p.on ? "bg-[#2563EB]" : "bg-[var(--bg-CBD5E1)]"}`}
+      className={`relative w-12 h-7 rounded-full shrink-0 ${p.on ? "bg-[var(--bg-2563EB)]" : "bg-[var(--bg-CBD5E1)]"}`}
     >
       <span className={`absolute top-[3px] w-[22px] h-[22px] rounded-full bg-[var(--bg-FFFFFF)] shadow-sm transition-all ${p.on ? "right-[3px]" : "left-[3px]"}`} />
     </button>
@@ -202,7 +202,7 @@ export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: st
 }
 
 export const inputCls =
-  "h-11 w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[#2563EB]";
+  "h-11 w-full border border-[var(--bd-CBD5E1)] rounded-[10px] px-3 text-[15px] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] focus:outline-2 focus:outline-[var(--bd-2563EB)]";
 
 /** Bottom sheet on phones, centred dialog on laptops. */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
@@ -240,7 +240,7 @@ export function PageHeader({ eyebrow, title, right }: { eyebrow?: ReactNode; tit
     <header className="pt-7 pb-5 flex justify-between items-end gap-3">
       <div className="flex flex-col gap-1">
         {eyebrow && <span className="text-[13px] font-semibold text-[var(--accent-text,var(--tx-475569))]">{eyebrow}</span>}
-        <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">{title}</h1>
+        <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">{title}</h1>
       </div>
       {right}
     </header>

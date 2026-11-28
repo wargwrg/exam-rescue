@@ -78,33 +78,29 @@ export function Hub() {
   return (
     <div className="tool-hub app-bg relative min-h-screen">
       <div aria-hidden="true" className="app-glow" />
-      <div className="sidebar relative z-[1] overflow-hidden text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-            maskImage: "linear-gradient(180deg, black, transparent)",
-            WebkitMaskImage: "linear-gradient(180deg, black, transparent)",
-          }}
-        />
-        <div className="relative max-w-[920px] mx-auto px-5 lg:px-8 pt-8 pb-12 flex flex-col gap-6">
-          <Logo size={20} subtitle={false} />
-          <div>
-            <h1 className="m-0 text-[28px] lg:text-[34px] font-extrabold tracking-tight">{data.name ? `Hi ${data.name}` : "Your Clutch Up! tools"}</h1>
-            <p className="m-0 mt-1 text-[#CBD5E1] text-[15px]">One account for revision, coursework, work and money. Switch tools any time without signing in again.</p>
-          </div>
+      <header className="relative z-[1] max-w-[920px] mx-auto px-5 lg:px-8 pt-8 pb-6 flex flex-col gap-5">
+        <span className="logo-light">
+          <Logo dark={false} size={19} subtitle={false} />
+        </span>
+        <span className="logo-dark">
+          <Logo size={19} subtitle={false} />
+        </span>
+        <div>
+          <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">{data.name ? `Hi ${data.name}` : "Your tools"}</h1>
+          <p className="m-0 mt-2 text-[var(--tx-475569)] text-[15px]">One account for revision, coursework, work and money.</p>
         </div>
-      </div>
-      <main className="screen-enter relative z-[1] max-w-[920px] mx-auto px-5 lg:px-8 -mt-6 pb-16 flex flex-col gap-6">
+      </header>
+      <main className="screen-enter relative z-[1] max-w-[920px] mx-auto px-5 lg:px-8 pb-16 flex flex-col gap-7">
         <section aria-label="Tools" className="stagger grid gap-3 lg:grid-cols-3">
           {tools.map((t) => {
             const s = accessText(t.a);
             return (
               <Card key={t.id} className={`${TOOL_CLS[t.id]} relative overflow-hidden p-5 flex flex-col gap-3`}>
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "var(--accent)" }} />
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: "var(--accent-soft)", color: "var(--accent-text)" }}>
+                <span
+                  aria-hidden="true"
+                  className="flex h-12 w-12 items-center justify-center rounded-[13px] text-white"
+                  style={{ background: "linear-gradient(160deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent))", boxShadow: "inset 0 0.5px 0 rgba(255,255,255,0.5), 0 4px 10px -4px color-mix(in srgb, var(--accent) 60%, transparent)" }}
+                >
                   {TOOL_ICON[t.id]}
                 </span>
                 <div className="flex flex-col gap-1">
@@ -113,7 +109,7 @@ export function Hub() {
                 </div>
                 <span className={`self-start text-[11px] font-bold px-2 py-[3px] rounded-full ${TONE[s.tone]}`}>{s.text}</span>
                 <span className="text-xs text-[var(--tx-475569)]">{t.stat}</span>
-                <a href={t.href} className="mt-auto h-11 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm flex items-center justify-center gap-1.5 no-underline shadow-[0_8px_18px_-10px_rgba(37,99,235,0.8)] transition-colors">
+                <a href={t.href} className="mt-auto h-11 rounded-full bg-[var(--tab-pill)] text-[var(--tx-1D4ED8)] font-semibold text-[15px] flex items-center justify-center gap-1.5 no-underline transition-colors hover:bg-[var(--hv-F1F5F9)]">
                   {t.cta}
                 </a>
               </Card>

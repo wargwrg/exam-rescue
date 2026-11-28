@@ -26,7 +26,7 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
           <span className="mx-auto text-[var(--tx-16A34A)]">{Icon.check(40)}</span>
           <h1 className="text-2xl font-extrabold m-0">You're unlocked</h1>
           <p className="text-[var(--tx-475569)] m-0">Your Student Balance pass is active.</p>
-          <button onClick={() => go("sb")} className="h-12 rounded-xl bg-[#1D4ED8] text-white font-bold mt-2">
+          <button onClick={() => go("sb")} className="h-12 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold mt-2">
             Back to Student Balance
           </button>
         </div>
@@ -75,7 +75,7 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
               </li>
             ))}
           </ul>
-          <div className="border-2 border-[#1D4ED8] bg-[var(--bg-EFF6FF)] rounded-2xl px-4 py-3.5 flex items-center gap-3">
+          <div className="border-2 border-[var(--bd-1D4ED8)] bg-[var(--bg-EFF6FF)] rounded-2xl px-4 py-3.5 flex items-center gap-3">
             <span className="flex-1 flex flex-col gap-0.5">
               <span className="font-extrabold">Student Balance pass</span>
               <span className="text-xs text-[var(--tx-475569)]">12 months · pay once, no subscription</span>
@@ -85,7 +85,7 @@ export function SbUnlock({ locked = false }: { locked?: boolean }) {
           <BundleNudge tool="balance" />
           <BuyNote />
           <div className="mt-auto flex flex-col gap-2">
-            <button onClick={() => buy("balance", () => go("sb"))} className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px] flex items-center justify-center gap-2">
+            <button onClick={() => buy("balance", () => go("sb"))} className="h-14 rounded-2xl bg-[var(--bg-1D4ED8)] text-white font-bold text-[17px] flex items-center justify-center gap-2">
               {Icon.lock()} {DEMO_MODE && !offer.url ? "Unlock (demo: no payment)" : "Unlock Student Balance"}
             </button>
             <p className="m-0 text-xs text-[var(--tx-475569)] text-center">Secure checkout · VAT included · your data is kept</p>
@@ -130,7 +130,7 @@ export function PaidReturn({ next, isPaid, name }: { next: string; isPaid: boole
           <>
             <h1 className="text-2xl font-extrabold m-0 mt-4">Still confirming your payment</h1>
             <p className="text-[#CBD5E1] m-0">This can take a minute. If you were charged, your pass will appear shortly.</p>
-            <button onClick={() => setTries(0)} className="h-11 px-5 rounded-xl bg-[#1D4ED8] font-bold mt-2">
+            <button onClick={() => setTries(0)} className="h-11 px-5 rounded-xl bg-[var(--bg-1D4ED8)] font-bold mt-2">
               Check again
             </button>
           </>

@@ -30,10 +30,10 @@ export function SbOverview() {
       <header className="pt-6 pb-3 flex justify-between items-start gap-3">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">Your balance</h1>
+          <h1 className="m-0 text-[34px] lg:text-[42px] leading-[1.05] font-bold tracking-[-0.025em]">Your balance</h1>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          <button onClick={() => setAddExp(true)} className="h-11 px-3.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
+          <button onClick={() => setAddExp(true)} className="h-11 px-3.5 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm flex items-center gap-1.5">
             {Icon.plus(18)} Expense
           </button>
           <button onClick={() => setAddShift(true)} className="hidden sm:flex h-11 px-3.5 rounded-xl border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] font-bold text-sm items-center gap-1.5">
@@ -126,7 +126,7 @@ export function SbOverview() {
                     <div className="flex gap-1 items-end w-full justify-center" style={{ height: 120 }}>
                       <div className="w-3 rounded-t bg-[#16A34A]" style={{ height: `${(m.received / maxFlow) * 120}px` }} title={`Received ${fmt(m.received)}`} />
                       <div className="w-3 rounded-t bg-[#D97706]" style={{ height: `${(m.spent / maxFlow) * 120}px` }} title={`Spent ${fmt(m.spent)}`} />
-                      <div className="w-3 rounded-t bg-[#1D4ED8]" style={{ height: `${(m.saved / maxFlow) * 120}px` }} title={`Saved ${fmt(m.saved)}`} />
+                      <div className="w-3 rounded-t bg-[var(--bg-1D4ED8)]" style={{ height: `${(m.saved / maxFlow) * 120}px` }} title={`Saved ${fmt(m.saved)}`} />
                     </div>
                     <span className={`text-[11px] ${m.month === o.month ? "font-extrabold text-[var(--tx-1D4ED8)]" : "text-[var(--tx-64748B)]"}`}>{MONTHS[Number(m.month.slice(5)) - 1]}</span>
                   </div>
@@ -140,7 +140,7 @@ export function SbOverview() {
                   <span className="w-2.5 h-2.5 rounded-sm bg-[#D97706]" /> Spent
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#1D4ED8]" /> Saved
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[var(--bg-1D4ED8)]" /> Saved
                 </span>
               </div>
             </Section>

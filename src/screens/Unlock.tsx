@@ -50,7 +50,7 @@ export function Unlock({ locked = false }: { locked?: boolean }) {
           <span className="mx-auto text-[var(--tx-16A34A)]">{Icon.check(40)}</span>
           <h1 className="text-2xl font-extrabold m-0">You're unlocked</h1>
           <p className="text-[var(--tx-475569)] m-0">Your season pass is active. Good luck with your exams!</p>
-          <button onClick={() => go("today")} className="h-12 rounded-xl bg-[#2563EB] text-white font-bold mt-2">
+          <button onClick={() => go("today")} className="h-12 rounded-xl bg-[var(--bg-2563EB)] text-white font-bold mt-2">
             Back to today
           </button>
         </div>
@@ -101,7 +101,7 @@ export function Unlock({ locked = false }: { locked?: boolean }) {
               </li>
             ))}
           </ul>
-          <div className="border-2 border-[#2563EB] bg-[var(--bg-EFF6FF)] rounded-2xl px-4 py-3.5 flex items-center gap-3">
+          <div className="border-2 border-[var(--bd-2563EB)] bg-[var(--bg-EFF6FF)] rounded-2xl px-4 py-3.5 flex items-center gap-3">
             <span className="flex-1 flex flex-col gap-0.5">
               <span className="font-extrabold">Season pass</span>
               <span className="text-xs text-[var(--tx-475569)]">12 months · pay once, no subscription</span>
@@ -111,7 +111,7 @@ export function Unlock({ locked = false }: { locked?: boolean }) {
           <BundleNudge tool="exam-rescue" />
           <BuyNote />
           <div className="mt-auto flex flex-col gap-2">
-            <button onClick={buy} className="h-14 rounded-2xl bg-[#2563EB] text-white font-bold text-[17px] flex items-center justify-center gap-2">
+            <button onClick={buy} className="h-14 rounded-2xl bg-[var(--bg-2563EB)] text-white font-bold text-[17px] flex items-center justify-center gap-2">
               {Icon.lock()} {DEMO_MODE && !link ? "Unlock (demo: no payment)" : "Unlock my plan"}
             </button>
             <p className="m-0 text-xs text-[var(--tx-475569)] text-center">Secure checkout · VAT included · your plan and data are kept</p>
@@ -168,7 +168,7 @@ export function PaymentReturn() {
           </>
         ) : tries < 20 ? (
           <>
-            <div className="mt-4 w-10 h-10 rounded-full border-4 border-[#2563EB] border-t-transparent animate-spin" aria-hidden="true" />
+            <div className="mt-4 w-10 h-10 rounded-full border-4 border-[var(--bd-2563EB)] border-t-transparent animate-spin" aria-hidden="true" />
             <h1 className="text-2xl font-extrabold m-0">Confirming your payment…</h1>
             <p className="text-[#CBD5E1] m-0">This usually takes a few seconds.</p>
           </>
@@ -178,7 +178,7 @@ export function PaymentReturn() {
             <p className="text-[#CBD5E1] m-0">
               Your payment went through, but your account hasn't unlocked yet. Refresh this page in a minute. If it still doesn't unlock, reply to your receipt email and we'll sort it out.
             </p>
-            <button onClick={() => location.reload()} className="h-12 px-5 rounded-xl bg-[#2563EB] font-bold mt-2">
+            <button onClick={() => location.reload()} className="h-12 px-5 rounded-xl bg-[var(--bg-2563EB)] font-bold mt-2">
               Refresh
             </button>
           </>

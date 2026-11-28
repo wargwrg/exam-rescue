@@ -196,7 +196,7 @@ export function SbSetup() {
                   {WEEKDAY_SHORT.map((w, i) => {
                     const on = f.classDays.includes(i);
                     return (
-                      <button key={w} type="button" aria-pressed={on} onClick={() => p({ classDays: on ? f.classDays.filter((x) => x !== i) : [...f.classDays, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
+                      <button key={w} type="button" aria-pressed={on} onClick={() => p({ classDays: on ? f.classDays.filter((x) => x !== i) : [...f.classDays, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[var(--bg-1D4ED8)] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
                         {w}
                       </button>
                     );
@@ -226,7 +226,7 @@ export function SbSetup() {
               {err}
             </p>
           )}
-          <button type="submit" className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px]">
+          <button type="submit" className="h-14 rounded-2xl bg-[var(--bg-1D4ED8)] text-white font-bold text-[17px]">
             {step < 3 ? "Next" : "See my dashboard"}
           </button>
           {step > 1 && (

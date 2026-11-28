@@ -1,6 +1,8 @@
 /* Generated colour tokens: light values are the original design, dark values the dark theme. */
 :root,
 [data-theme="light"] {
+  --bd-1D4ED8: #1D4ED8;
+  --bd-2563EB: #2563EB;
   --bd-86EFAC: #86EFAC;
   --bd-93C5FD: #93C5FD;
   --bd-BBF7D0: #BBF7D0;
@@ -14,7 +16,9 @@
   --bd-FECACA: #FECACA;
   --bd-FED7AA: #FED7AA;
   --bg-14213D: #14213D;
+  --bg-1D4ED8: #1D4ED8;
   --bg-1E2B4A: #1E2B4A;
+  --bg-2563EB: #2563EB;
   --bg-BFDBFE: #BFDBFE;
   --bg-CBD5E1: #CBD5E1;
   --bg-DBEAFE: #DBEAFE;
@@ -34,6 +38,8 @@
   --bg-FEF3C7: #FEF3C7;
   --bg-FFFBEB: #FFFBEB;
   --bg-FFFFFF: #FFFFFF;
+  --hv-1D4ED8: #1D4ED8;
+  --hv-1E3A8A: #1E3A8A;
   --hv-DBEAFE: #DBEAFE;
   --hv-E2E8F0: #E2E8F0;
   --hv-EFF6FF: #EFF6FF;
@@ -70,6 +76,8 @@
   --tx-DC2626: #DC2626;
 }
 [data-theme="dark"] {
+  --bd-1D4ED8: #0A84FF;
+  --bd-2563EB: #0A84FF;
   --bd-86EFAC: rgba(74,222,128,0.45);
   --bd-93C5FD: rgba(96,165,250,0.5);
   --bd-BBF7D0: rgba(74,222,128,0.35);
@@ -83,7 +91,9 @@
   --bd-FECACA: rgba(248,113,113,0.35);
   --bd-FED7AA: rgba(251,146,60,0.35);
   --bg-14213D: #1E2A44;
+  --bg-1D4ED8: #0A84FF;
   --bg-1E2B4A: #26344F;
+  --bg-2563EB: #0A84FF;
   --bg-BFDBFE: rgba(59,130,246,0.32);
   --bg-CBD5E1: #3B4A68;
   --bg-DBEAFE: rgba(59,130,246,0.22);
@@ -103,6 +113,8 @@
   --bg-FEF3C7: rgba(245,158,11,0.16);
   --bg-FFFBEB: rgba(245,158,11,0.1);
   --bg-FFFFFF: #131C2E;
+  --hv-1D4ED8: #409CFF;
+  --hv-1E3A8A: #409CFF;
   --hv-DBEAFE: rgba(59,130,246,0.28);
   --hv-E2E8F0: #2B3854;
   --hv-EFF6FF: rgba(59,130,246,0.2);

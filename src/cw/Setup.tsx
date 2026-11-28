@@ -83,7 +83,7 @@ export function CwSetup() {
                 {err}
               </p>
             )}
-            <button type="submit" className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px]">
+            <button type="submit" className="h-14 rounded-2xl bg-[var(--bg-1D4ED8)] text-white font-bold text-[17px]">
               Next: milestones
             </button>
             <button type="button" onClick={() => finish(false)} className="text-sm font-semibold text-[var(--tx-475569)] min-h-11">
@@ -103,7 +103,7 @@ export function CwSetup() {
                 {a.tasks.map((t, i) => (
                   <li key={t.id} className="flex items-center gap-2.5 border border-[var(--bd-E2E8F0)] rounded-xl px-3 py-2">
                     <span className="w-5 text-xs font-bold text-[var(--tx-475569)]">{i + 1}</span>
-                    <input aria-label={`Task ${i + 1} name`} value={t.name} maxLength={120} onChange={(e) => setA({ ...a, tasks: a.tasks.map((x) => (x.id === t.id ? { ...x, name: e.target.value } : x)) })} className="flex-1 min-w-0 text-sm font-semibold bg-transparent h-9 focus:outline-2 focus:outline-[#2563EB] rounded" />
+                    <input aria-label={`Task ${i + 1} name`} value={t.name} maxLength={120} onChange={(e) => setA({ ...a, tasks: a.tasks.map((x) => (x.id === t.id ? { ...x, name: e.target.value } : x)) })} className="flex-1 min-w-0 text-sm font-semibold bg-transparent h-9 focus:outline-2 focus:outline-[var(--bd-2563EB)] rounded" />
                     {t.estHours === 0 && i === a.tasks.length - 1 ? (
                       <span className="text-xs text-[var(--tx-B45309)] font-bold">Milestone</span>
                     ) : (
@@ -144,7 +144,7 @@ export function CwSetup() {
                 </button>
               </form>
             </Card>
-            <button onClick={() => setStep(3)} disabled={!a.tasks.length} className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px] disabled:opacity-50">
+            <button onClick={() => setStep(3)} disabled={!a.tasks.length} className="h-14 rounded-2xl bg-[var(--bg-1D4ED8)] text-white font-bold text-[17px] disabled:opacity-50">
               Next: my study time
             </button>
             <button onClick={() => setStep(1)} className="text-sm font-semibold text-[var(--tx-475569)] min-h-11">
@@ -178,7 +178,7 @@ export function CwSetup() {
                 <span className="text-xs text-[var(--tx-475569)]">{fmtDur(weekly.reduce((s, h) => s + h, 0))} a week</span>
               </Card>
             )}
-            <button onClick={() => finish(true)} className="h-14 rounded-2xl bg-[#1D4ED8] text-white font-bold text-[17px]">
+            <button onClick={() => finish(true)} className="h-14 rounded-2xl bg-[var(--bg-1D4ED8)] text-white font-bold text-[17px]">
               Build my plan
             </button>
             <button onClick={() => setStep(2)} className="text-sm font-semibold text-[var(--tx-475569)] min-h-11">

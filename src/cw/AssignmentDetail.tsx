@@ -98,7 +98,7 @@ export function CwAssignmentDetail({ id }: { id: string }) {
 
         <div className="flex flex-wrap gap-2">
           {a.status === "active" && (
-            <button onClick={() => setLog({ assignmentId: id })} className="h-11 px-4 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
+            <button onClick={() => setLog({ assignmentId: id })} className="h-11 px-4 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold text-sm flex items-center gap-1.5">
               {Icon.clock()} Log time
             </button>
           )}
@@ -439,7 +439,7 @@ function TaskSheet({ aId, taskId, onClose }: { aId: string; taskId: string | nul
           >
             Delete
           </button>
-          <button type="submit" className="flex-1 h-12 rounded-xl bg-[#1D4ED8] text-white font-bold">
+          <button type="submit" className="flex-1 h-12 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold">
             Save task
           </button>
         </div>

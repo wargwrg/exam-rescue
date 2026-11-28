@@ -252,7 +252,7 @@ function CommitmentSheet({ open, onClose }: { open: boolean; onClose: () => void
           {WEEKDAY_NAMES.map((n, i) => {
             const on = c.days.includes(i);
             return (
-              <button key={n} type="button" aria-pressed={on} onClick={() => setC({ ...c, days: on ? c.days.filter((x) => x !== i) : [...c.days, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[#1D4ED8] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
+              <button key={n} type="button" aria-pressed={on} onClick={() => setC({ ...c, days: on ? c.days.filter((x) => x !== i) : [...c.days, i] })} className={`h-10 rounded-lg text-xs font-bold ${on ? "bg-[var(--bg-1D4ED8)] text-white" : "border border-[var(--bd-CBD5E1)]"}`}>
                 {n.slice(0, 3)}
               </button>
             );
@@ -268,7 +268,7 @@ function CommitmentSheet({ open, onClose }: { open: boolean; onClose: () => void
             {err}
           </p>
         )}
-        <button type="submit" className="h-12 rounded-xl bg-[#1D4ED8] text-white font-bold">
+        <button type="submit" className="h-12 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold">
           Add
         </button>
       </form>
@@ -323,7 +323,7 @@ function StudySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             {err}
           </p>
         )}
-        <button type="submit" className="h-12 rounded-xl bg-[#1D4ED8] text-white font-bold">
+        <button type="submit" className="h-12 rounded-xl bg-[var(--bg-1D4ED8)] text-white font-bold">
           Add
         </button>
         {mine.length > 0 && (

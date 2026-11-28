@@ -31,7 +31,7 @@ export function ConfirmHost() {
         <button onClick={() => close(false)} className="h-12 rounded-xl border border-[var(--bd-CBD5E1)] font-bold">
           Cancel
         </button>
-        <button onClick={() => close(true)} className={`h-12 rounded-xl text-white font-bold ${req?.danger ? "bg-[#DC2626]" : "bg-[#2563EB]"}`}>
+        <button onClick={() => close(true)} className={`h-12 rounded-xl text-white font-bold ${req?.danger ? "bg-[#DC2626]" : "bg-[var(--bg-2563EB)]"}`}>
           {req?.confirmLabel}
         </button>
       </div>

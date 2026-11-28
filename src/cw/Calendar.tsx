@@ -97,9 +97,9 @@ export function CwCalendar() {
                       aria-selected={on}
                       aria-label={`${fmtLong(d)}: ${due.length} deadlines, ${fmtDur(ss.reduce((a, s) => a + s.hours, 0))} coursework`}
                       onClick={() => pick(d)}
-                      className={`min-h-[64px] lg:min-h-[84px] rounded-lg p-1 flex flex-col gap-0.5 text-left border ${on ? "border-2 border-[#1D4ED8] bg-[var(--bg-EFF6FF)]" : due.length ? "border-[var(--bd-FECACA)] bg-[var(--bg-FEF2F2)]" : "border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)]"} ${inMonth ? "" : "opacity-40"}`}
+                      className={`min-h-[64px] lg:min-h-[84px] rounded-lg p-1 flex flex-col gap-0.5 text-left border ${on ? "border-2 border-[var(--bd-1D4ED8)] bg-[var(--bg-EFF6FF)]" : due.length ? "border-[var(--bd-FECACA)] bg-[var(--bg-FEF2F2)]" : "border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)]"} ${inMonth ? "" : "opacity-40"}`}
                     >
-                      <span className={`text-xs font-extrabold ${d === today ? "text-white bg-[#1D4ED8] rounded-full w-5 h-5 flex items-center justify-center" : ""}`}>{dayNum(d)}</span>
+                      <span className={`text-xs font-extrabold ${d === today ? "text-white bg-[var(--bg-1D4ED8)] rounded-full w-5 h-5 flex items-center justify-center" : ""}`}>{dayNum(d)}</span>
                       {due.slice(0, 2).map((m) => (
                         <span key={m.assignment.id} className="hidden lg:block text-[10px] leading-tight font-bold text-[var(--tx-B91C1C)] truncate">
                           ⚑ {m.assignment.title}
@@ -127,7 +127,7 @@ export function CwCalendar() {
           {view === "week" && (
             <div className="grid gap-2 lg:grid-cols-7">
               {weekDays.map((d) => (
-                <button key={d} onClick={() => pick(d)} className={`text-left rounded-xl border p-2.5 flex flex-col gap-1.5 min-h-[72px] ${d === sel ? "border-2 border-[#1D4ED8] bg-[var(--bg-EFF6FF)]" : "border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)]"} ${d < today ? "opacity-60" : ""}`}>
+                <button key={d} onClick={() => pick(d)} className={`text-left rounded-xl border p-2.5 flex flex-col gap-1.5 min-h-[72px] ${d === sel ? "border-2 border-[var(--bd-1D4ED8)] bg-[var(--bg-EFF6FF)]" : "border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)]"} ${d < today ? "opacity-60" : ""}`}>
                   <span className="text-xs font-extrabold flex justify-between">
                     <span className={d === today ? "text-[var(--tx-1D4ED8)]" : ""}>
                       {dayShort(d)} {dayNum(d)}
@@ -222,7 +222,7 @@ function Legend({ sharing }: { sharing: boolean }) {
         <span className="w-2.5 h-2.5 rounded-sm bg-[#DC2626]" /> Deadline
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="w-2.5 h-2.5 rounded-sm bg-[#1D4ED8]" /> Coursework session
+        <span className="w-2.5 h-2.5 rounded-sm bg-[var(--bg-1D4ED8)]" /> Coursework session
       </span>
       <span className="flex items-center gap-1.5">
         <span className="w-2.5 h-2.5 rounded-sm bg-[#F59E0B]" /> Your target date

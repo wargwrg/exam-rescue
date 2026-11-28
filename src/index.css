@@ -1,127 +1,232 @@
 @import "tailwindcss";
 @import "./theme-tokens.css";
 
-/* ------------------------------------------------------------------ theme surfaces */
+/* =====================================================================
+   Clutch Up! app look: modelled on Apple's own iOS apps.
+   Solid grouped cards on a soft grey (light) or black (dark) page,
+   system colours, large bold titles, rounded numbers, Fitness-style rings,
+   and Liquid Glass only on the floating tab bar and the top bar.
+   ===================================================================== */
+
+/* ------------------------------------------------------------------ Apple palette (overrides the generated tokens) */
 :root,
 [data-theme="light"] {
-  --page: #f6f8fb;
-  --page-2: #eef2f7;
-  --glass: rgba(255, 255, 255, 0.55);
-  --glass-card: rgba(255, 255, 255, 0.56);
-  --glass-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.18) 48%, rgba(255, 255, 255, 0.34) 100%);
-  --glass-edge: rgba(255, 255, 255, 0.75);
-  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-  --float-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.06);
-  --glass-border: rgba(15, 23, 42, 0.07);
-  --card-border: rgba(15, 23, 42, 0.07);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 12px 28px -14px rgba(15, 23, 42, 0.12);
-  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.05), 0 8px 18px -6px rgba(15, 23, 42, 0.1), 0 22px 40px -18px rgba(15, 23, 42, 0.18);
-  --shadow-bar: 0 -1px 0 rgba(15, 23, 42, 0.04), 0 -8px 24px -12px rgba(15, 23, 42, 0.12);
-  --skeleton: #e6ebf2;
-  --skeleton-shine: rgba(255, 255, 255, 0.7);
-  --ring-track: #e2e8f0;
-  --sidebar: linear-gradient(180deg, #16244a 0%, #111c38 100%);
   color-scheme: light;
+  --bg-F8FAFC: #f2f2f7;
+  --bg-FFFFFF: #ffffff;
+  --bg-F1F5F9: #eeeef0;
+  --bg-E2E8F0: #e5e5ea;
+  --bg-CBD5E1: #d1d1d6;
+  --bg-14213D: #1c1c1e;
+  --bg-1E2B4A: #2c2c2e;
+  --bg-2563EB: #007aff;
+  --bg-1D4ED8: #007aff;
+  --bg-EFF6FF: rgba(0, 122, 255, 0.08);
+  --bg-DBEAFE: rgba(0, 122, 255, 0.13);
+  --bg-BFDBFE: rgba(0, 122, 255, 0.22);
+  --bg-FEE2E2: rgba(255, 59, 48, 0.1);
+  --bg-FEF2F2: rgba(255, 59, 48, 0.07);
+  --bg-FECACA: rgba(255, 59, 48, 0.18);
+  --bg-FEF3C7: rgba(255, 149, 0, 0.13);
+  --bg-FFFBEB: rgba(255, 149, 0, 0.08);
+  --bg-FDE68A: rgba(255, 204, 0, 0.3);
+  --bg-FED7AA: rgba(255, 149, 0, 0.22);
+  --bg-DCFCE7: rgba(52, 199, 89, 0.13);
+  --bg-F0FDF4: rgba(52, 199, 89, 0.08);
+  --bg-EDE9FE: rgba(175, 82, 222, 0.12);
+  --bg-F3E8FF: rgba(175, 82, 222, 0.12);
+  --hv-1D4ED8: #0062cc;
+  --hv-1E3A8A: #0062cc;
+  --hv-F8FAFC: #f2f2f7;
+  --hv-F1F5F9: #e5e5ea;
+  --hv-FFFFFF: #f2f2f7;
+  --hv-EFF6FF: rgba(0, 122, 255, 0.12);
+  --hv-E2E8F0: #d1d1d6;
+  --hv-DBEAFE: rgba(0, 122, 255, 0.18);
+  --tx-0F172A: #000000;
+  --tx-14213D: #000000;
+  --tx-1E293B: #1c1c1e;
+  --tx-334155: #3a3a3c;
+  --tx-475569: #6e6e73;
+  --tx-64748B: #8e8e93;
+  --tx-94A3B8: #aeaeb2;
+  --tx-1D4ED8: #007aff;
+  --tx-2563EB: #007aff;
+  --tx-0038D1: #007aff;
+  --tx-1E3A8A: #0060df;
+  --tx-1E40AF: #0060df;
+  --tx-B91C1C: #e5352b;
+  --tx-DC2626: #ff3b30;
+  --tx-7F1D1D: #c4271d;
+  --tx-991B1B: #c4271d;
+  --tx-15803D: #248a3d;
+  --tx-16A34A: #28a745;
+  --tx-14532D: #1d6e31;
+  --tx-166534: #1d6e31;
+  --tx-78350F: #b25000;
+  --tx-92400E: #b25000;
+  --tx-B45309: #c66900;
+  --tx-D97706: #e08600;
+  --tx-7C2D12: #b25000;
+  --tx-4C1D95: #8944ab;
+  --tx-6B21A8: #8944ab;
+  --tx-7C3AED: #9a4fc0;
+  --bd-E2E8F0: rgba(60, 60, 67, 0.14);
+  --bd-CBD5E1: #d1d1d6;
+  --bd-F1F5F9: rgba(60, 60, 67, 0.1);
+  --bd-2563EB: #007aff;
+  --bd-1D4ED8: #007aff;
+  --bd-BFDBFE: rgba(0, 122, 255, 0.28);
+  --bd-DBEAFE: rgba(0, 122, 255, 0.2);
+  --bd-93C5FD: rgba(0, 122, 255, 0.45);
+  --bd-FECACA: rgba(255, 59, 48, 0.28);
+  --bd-FDE68A: rgba(255, 149, 0, 0.35);
+  --bd-FED7AA: rgba(255, 149, 0, 0.35);
+
+  --page: #f2f2f7;
+  --ring-track: #e5e5ea;
+  --skeleton: #e5e5ea;
+  --skeleton-shine: rgba(255, 255, 255, 0.75);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px -4px rgba(0, 0, 0, 0.05);
+  --glass-bar: rgba(242, 242, 247, 0.72);
+  --glass-tab: rgba(255, 255, 255, 0.66);
+  --glass-line: rgba(0, 0, 0, 0.07);
+  --glass-tab-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --glass-tab-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+  --tab-pill: rgba(120, 120, 128, 0.14);
+  --sidebar-bg: rgba(242, 242, 247, 0.85);
+  --sidebar-line: rgba(60, 60, 67, 0.12);
 }
+
 [data-theme="dark"] {
-  --page: #0a101d;
-  --page-2: #0d1424;
-  --glass: rgba(14, 21, 36, 0.55);
-  --glass-card: rgba(24, 34, 56, 0.52);
-  --glass-sheen: linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 50%, rgba(255, 255, 255, 0.04) 100%);
-  --glass-edge: rgba(255, 255, 255, 0.1);
-  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
-  --float-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --glass-border: rgba(255, 255, 255, 0.07);
-  --card-border: rgba(255, 255, 255, 0.07);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px -16px rgba(0, 0, 0, 0.75);
-  --shadow-bar: 0 -1px 0 rgba(255, 255, 255, 0.04), 0 -10px 30px -12px rgba(0, 0, 0, 0.6);
-  --skeleton: #182237;
-  --skeleton-shine: rgba(255, 255, 255, 0.06);
-  --ring-track: #243049;
-  --sidebar: linear-gradient(180deg, #0f1830 0%, #0b1224 100%);
   color-scheme: dark;
+  --bg-F8FAFC: #000000;
+  --bg-FFFFFF: #1c1c1e;
+  --bg-F1F5F9: #2c2c2e;
+  --bg-E2E8F0: #3a3a3c;
+  --bg-CBD5E1: #48484a;
+  --bg-14213D: #2c2c2e;
+  --bg-1E2B4A: #3a3a3c;
+  --bg-2563EB: #0a84ff;
+  --bg-1D4ED8: #0a84ff;
+  --bg-EFF6FF: rgba(10, 132, 255, 0.16);
+  --bg-DBEAFE: rgba(10, 132, 255, 0.22);
+  --bg-BFDBFE: rgba(10, 132, 255, 0.3);
+  --bg-FEE2E2: rgba(255, 69, 58, 0.16);
+  --bg-FEF2F2: rgba(255, 69, 58, 0.11);
+  --bg-FECACA: rgba(255, 69, 58, 0.24);
+  --bg-FEF3C7: rgba(255, 159, 10, 0.16);
+  --bg-FFFBEB: rgba(255, 159, 10, 0.11);
+  --bg-FDE68A: rgba(255, 214, 10, 0.22);
+  --bg-FED7AA: rgba(255, 159, 10, 0.24);
+  --bg-DCFCE7: rgba(48, 209, 88, 0.16);
+  --bg-F0FDF4: rgba(48, 209, 88, 0.1);
+  --bg-EDE9FE: rgba(191, 90, 242, 0.2);
+  --bg-F3E8FF: rgba(191, 90, 242, 0.2);
+  --hv-1D4ED8: #409cff;
+  --hv-1E3A8A: #409cff;
+  --hv-F8FAFC: #2c2c2e;
+  --hv-F1F5F9: #3a3a3c;
+  --hv-FFFFFF: #2c2c2e;
+  --hv-EFF6FF: rgba(10, 132, 255, 0.22);
+  --hv-E2E8F0: #48484a;
+  --hv-DBEAFE: rgba(10, 132, 255, 0.3);
+  --tx-0F172A: #ffffff;
+  --tx-14213D: #ffffff;
+  --tx-1E293B: #f2f2f7;
+  --tx-334155: #d1d1d6;
+  --tx-475569: #98989f;
+  --tx-64748B: #8e8e93;
+  --tx-94A3B8: #636366;
+  --tx-1D4ED8: #0a84ff;
+  --tx-2563EB: #0a84ff;
+  --tx-0038D1: #0a84ff;
+  --tx-1E3A8A: #64a8ff;
+  --tx-1E40AF: #64a8ff;
+  --tx-B91C1C: #ff453a;
+  --tx-DC2626: #ff453a;
+  --tx-7F1D1D: #ff6961;
+  --tx-991B1B: #ff6961;
+  --tx-15803D: #30d158;
+  --tx-16A34A: #30d158;
+  --tx-14532D: #30d158;
+  --tx-166534: #30d158;
+  --tx-78350F: #ff9f0a;
+  --tx-92400E: #ff9f0a;
+  --tx-B45309: #ff9f0a;
+  --tx-D97706: #ff9f0a;
+  --tx-7C2D12: #ff9f0a;
+  --tx-4C1D95: #bf5af2;
+  --tx-6B21A8: #bf5af2;
+  --tx-7C3AED: #bf5af2;
+  --bd-E2E8F0: rgba(84, 84, 88, 0.5);
+  --bd-CBD5E1: #48484a;
+  --bd-F1F5F9: rgba(84, 84, 88, 0.36);
+  --bd-2563EB: #0a84ff;
+  --bd-1D4ED8: #0a84ff;
+  --bd-BFDBFE: rgba(10, 132, 255, 0.4);
+  --bd-DBEAFE: rgba(10, 132, 255, 0.3);
+  --bd-93C5FD: rgba(10, 132, 255, 0.55);
+  --bd-FECACA: rgba(255, 69, 58, 0.35);
+  --bd-FDE68A: rgba(255, 159, 10, 0.4);
+  --bd-FED7AA: rgba(255, 159, 10, 0.4);
+
+  --page: #000000;
+  --ring-track: #2c2c2e;
+  --skeleton: #1c1c1e;
+  --skeleton-shine: rgba(255, 255, 255, 0.06);
+  --card-shadow: none;
+  --glass-bar: rgba(0, 0, 0, 0.62);
+  --glass-tab: rgba(30, 30, 32, 0.62);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-tab-shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.8);
+  --glass-tab-edge: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --tab-pill: rgba(120, 120, 128, 0.28);
+  --sidebar-bg: rgba(28, 28, 30, 0.9);
+  --sidebar-line: rgba(84, 84, 88, 0.5);
 }
 
-/* softer borders in light mode: depth comes from shadows, not outlines */
-:root,
-[data-theme="light"] {
-  --bd-E2E8F0: rgba(15, 23, 42, 0.07);
-}
-
-/* each tool's colour, set on its shell */
+/* each tool's tint (Apple system colours) */
 .tool-er,
 .tool-hub {
-  --hero-from: #1e3a8a;
-  --hero-to: #2563eb;
+  --accent: #007aff;
+  --accent-text: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.12);
 }
 .tool-cw {
-  --hero-from: #7c2d12;
-  --hero-to: #d97706;
+  --accent: #ff9500;
+  --accent-text: #c66900;
+  --accent-soft: rgba(255, 149, 0, 0.14);
 }
 .tool-sb {
-  --hero-from: #14532d;
-  --hero-to: #16a34a;
+  --accent: #34c759;
+  --accent-text: #248a3d;
+  --accent-soft: rgba(52, 199, 89, 0.14);
 }
 [data-theme="dark"] .tool-er,
 [data-theme="dark"] .tool-hub {
-  --hero-from: #172554;
-  --hero-to: #1d4ed8;
+  --accent: #0a84ff;
+  --accent-text: #0a84ff;
+  --accent-soft: rgba(10, 132, 255, 0.2);
 }
 [data-theme="dark"] .tool-cw {
-  --hero-from: #7c2d12;
-  --hero-to: #b45309;
+  --accent: #ff9f0a;
+  --accent-text: #ff9f0a;
+  --accent-soft: rgba(255, 159, 10, 0.2);
 }
 [data-theme="dark"] .tool-sb {
-  --hero-from: #052e16;
-  --hero-to: #15803d;
-}
-.tool-er {
-  --accent: #2563eb;
-  --accent-text: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.1);
-}
-.tool-cw {
-  --accent: #d97706;
-  --accent-text: #b45309;
-  --accent-soft: rgba(217, 119, 6, 0.12);
-}
-.tool-sb {
-  --accent: #16a34a;
-  --accent-text: #15803d;
-  --accent-soft: rgba(22, 163, 74, 0.1);
-}
-.tool-hub {
-  --accent: #2563eb;
-  --accent-text: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.1);
-}
-[data-theme="dark"] .tool-er,
-[data-theme="dark"] .tool-hub {
-  --accent: #3b82f6;
-  --accent-text: #93c5fd;
-  --accent-soft: rgba(59, 130, 246, 0.16);
-}
-[data-theme="dark"] .tool-cw {
-  --accent: #f59e0b;
-  --accent-text: #fcd34d;
-  --accent-soft: rgba(245, 158, 11, 0.16);
-}
-[data-theme="dark"] .tool-sb {
-  --accent: #22c55e;
-  --accent-text: #86efac;
-  --accent-soft: rgba(34, 197, 94, 0.15);
+  --accent: #30d158;
+  --accent-text: #30d158;
+  --accent-soft: rgba(48, 209, 88, 0.2);
 }
 
 @layer base {
   :root {
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif;
     color: var(--tx-0F172A);
     background: var(--page);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     margin: 0;
@@ -137,158 +242,129 @@
     color: var(--tx-1D4ED8);
   }
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--bg-2563EB);
     outline-offset: 2px;
   }
-  input,
-  select,
-  textarea {
-    color-scheme: inherit;
+  h1,
+  h2 {
+    letter-spacing: -0.022em;
   }
 }
 
-/* ------------------------------------------------------------------ depth */
-/* the app background: a quiet vertical fade, no colour */
-.app-bg {
-  background: linear-gradient(180deg, var(--page) 0%, var(--page-2) 100%) fixed;
+/* rounded figures, like Apple's Fitness and Wallet numbers */
+.num {
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
-/* every white rounded card floats: soft layered shadow and a thin top highlight */
+/* ------------------------------------------------------------------ surfaces */
+.app-bg {
+  background: var(--page);
+}
+.app-glow {
+  display: none;
+}
+
+/* grouped cards: solid, softly rounded, no outline; a whisper of shadow in light mode */
 .ui-card,
 [class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"],
 [class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-3xl"] {
-  /* liquid glass: translucent, blurred, with a sheen and a bright edge */
-  background-color: var(--glass-card);
-  background-image: var(--glass-sheen);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
-  backdrop-filter: blur(22px) saturate(175%);
-  box-shadow: var(--glass-inner), var(--shadow-card);
+  box-shadow: var(--card-shadow);
 }
 .ui-card[class~="border-[var(--bd-E2E8F0)]"],
 [class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"][class~="border-[var(--bd-E2E8F0)]"],
 [class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-3xl"][class~="border-[var(--bd-E2E8F0)]"] {
-  border-color: var(--glass-edge);
+  border-color: transparent;
 }
-/* pop-ups stay solid so text behind never shows through */
-.sheet-panel {
-  background-color: var(--bg-FFFFFF) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+[class~="rounded-2xl"] {
+  border-radius: 20px;
 }
-/* cards you can tap lift slightly */
+
+/* tappable cards and buttons give a gentle press, like iOS */
 a[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"],
 button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"],
-.ui-card-press {
+.ui-card-press,
+button {
   transition:
-    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-@media (hover: hover) {
-  a[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:hover,
-  button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:hover,
-  .ui-card-press:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--glass-inner), var(--shadow-lift);
-  }
+    transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 160ms ease,
+    opacity 160ms ease;
 }
 a[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
 button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
 .ui-card-press:active {
-  transform: translateY(0) scale(0.995);
-  box-shadow: var(--glass-inner), var(--shadow-card);
+  transform: scale(0.985);
+}
+button:not(:disabled):active {
+  transform: scale(0.97);
 }
 
-/* frosted glass bars: content scrolls behind them */
+/* primary actions are capsules in the system blue */
+button[class~="bg-[var(--bg-2563EB)]"],
+a[class~="bg-[var(--bg-2563EB)]"],
+button[class~="bg-[var(--bg-1D4ED8)]"],
+a[class~="bg-[var(--bg-1D4ED8)]"] {
+  border-radius: 9999px;
+  font-weight: 600;
+}
+/* secondary outlined buttons become soft grey fills */
+button[class~="border-[var(--bd-CBD5E1)]"]:not([class~="bg-[var(--bg-FFFFFF)]"]) {
+  background-color: var(--tab-pill);
+  border-color: transparent;
+}
+
+/* ------------------------------------------------------------------ Liquid Glass: only on navigation */
 .glass {
-  background: var(--glass);
-  -webkit-backdrop-filter: saturate(190%) blur(24px);
-  backdrop-filter: saturate(190%) blur(24px);
-}
-/* floating capsule tab bar */
-.glass-float {
-  background-color: var(--glass);
-  background-image: var(--glass-sheen);
-  -webkit-backdrop-filter: saturate(190%) blur(26px);
-  backdrop-filter: saturate(190%) blur(26px);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-inner), var(--float-shadow);
-}
-/* small frosted chips inside hero cards */
-.glass-chip {
-  background: rgba(255, 255, 255, 0.16);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  backdrop-filter: saturate(200%) blur(28px);
 }
 .glass-top {
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 0.5px solid var(--glass-line);
 }
-.glass-bottom {
-  border-top: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-bar);
+.glass-float {
+  background: var(--glass-tab);
+  -webkit-backdrop-filter: saturate(210%) blur(30px);
+  backdrop-filter: saturate(210%) blur(30px);
+  border: 0.5px solid var(--glass-line);
+  box-shadow: var(--glass-tab-edge), var(--glass-tab-shadow);
+}
+.tab-pill {
+  background: var(--tab-pill);
 }
 
+/* laptop sidebar, like a Mac app */
 .sidebar {
-  background: var(--sidebar);
+  background: var(--sidebar-bg);
+  border-right: 0.5px solid var(--sidebar-line);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.logo-light {
+  display: block;
+}
+.logo-dark {
+  display: none;
+}
+[data-theme="dark"] .logo-light {
+  display: none;
+}
+[data-theme="dark"] .logo-dark {
+  display: block;
 }
 
-/* soft glow in the tool's colour behind the content */
-.app-glow {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(640px circle at 12% -8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
-    radial-gradient(720px circle at 105% 28%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
-    radial-gradient(560px circle at 40% 105%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 60%);
-}
-[data-theme="dark"] .app-glow {
-  background:
-    radial-gradient(640px circle at 12% -8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
-    radial-gradient(720px circle at 105% 28%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
-    radial-gradient(560px circle at 40% 110%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%);
-}
-
-/* hero card: deep gradient in the tool's colour, a soft highlight and a faint grid */
+/* summary card at the top of a screen */
 .hero {
-  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 1px 2px rgba(15, 23, 42, 0.08),
-    0 24px 48px -24px color-mix(in srgb, var(--hero-to) 75%, transparent);
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(420px circle at 100% 0%, rgba(255, 255, 255, 0.22), transparent 60%),
-    radial-gradient(360px circle at 0% 120%, rgba(0, 0, 0, 0.22), transparent 60%);
-  pointer-events: none;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.07;
-  background-image:
-    linear-gradient(#fff 1px, transparent 1px),
-    linear-gradient(90deg, #fff 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(ellipse at 85% 10%, black 10%, transparent 65%);
-  mask-image: radial-gradient(ellipse at 85% 10%, black 10%, transparent 65%);
-  pointer-events: none;
+  background: var(--bg-FFFFFF);
+  box-shadow: var(--card-shadow);
 }
 
 /* ------------------------------------------------------------------ motion (short, calm, once) */
 @keyframes ui-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
 }
 @keyframes ui-fade {
@@ -298,13 +374,13 @@ button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
 }
 @keyframes ui-sheet-up {
   from {
-    transform: translateY(24px);
+    transform: translateY(32px);
     opacity: 0;
   }
 }
 @keyframes ui-dialog-in {
   from {
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(8px) scale(0.98);
     opacity: 0;
   }
 }
@@ -320,8 +396,8 @@ button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
 }
 @keyframes ui-tick {
   0% {
-    transform: scale(0.7);
-    opacity: 0.4;
+    transform: scale(0.6);
+    opacity: 0.3;
   }
   100% {
     transform: scale(1);
@@ -334,12 +410,11 @@ button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
   }
 }
 
-/* a screen slides and fades in; its sections follow one after another */
 .screen-enter > * {
-  animation: ui-enter 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: ui-enter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .stagger > * {
-  animation: ui-enter 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: ui-enter 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .screen-enter > :nth-child(2),
 .stagger > :nth-child(2) {
@@ -370,31 +445,27 @@ button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
   animation-delay: 260ms;
 }
 
-/* progress bars and rings fill when they first appear */
 .bar-fill {
   transform-origin: left center;
-  animation: ui-grow-x 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  transition: width 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: ui-grow-x 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .ring-fill {
-  animation: ui-ring 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  transition: stroke-dashoffset 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: ui-ring 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: stroke-dashoffset 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-
-/* finishing a session or step: the circle fills smoothly, the card settles */
 .tick-in {
-  animation: ui-tick 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: ui-tick 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .done-fade {
   transition: opacity 260ms ease;
 }
 
-/* pop-ups slide up (phones) or rise gently (laptops) */
 .sheet-overlay {
-  animation: ui-fade 200ms ease both;
+  animation: ui-fade 220ms ease both;
 }
 .sheet-panel {
-  animation: ui-sheet-up 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: ui-sheet-up 320ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 @media (min-width: 1024px) {
   .sheet-panel {
@@ -403,7 +474,6 @@ button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
   }
 }
 
-/* loading placeholders */
 .skeleton {
   position: relative;
   overflow: hidden;
@@ -419,7 +489,6 @@ button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
   animation: ui-shimmer 1.4s ease-in-out infinite;
 }
 
-/* switching theme: colours ease instead of snapping */
 .theme-fade,
 .theme-fade * {
   transition:
