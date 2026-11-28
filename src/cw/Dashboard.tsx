@@ -8,7 +8,7 @@ import { CwLogSheet, type CwLogPreset } from "./LogSheet";
 import { AssignmentSheet } from "./AssignmentForm";
 import { LabelBadge, Warning, countdown, countdownTone, dueText, useSubjectColor, fmtDur } from "./ui";
 import { tx, bgc } from "../lib/theme";
-import { Hero, Num, SubjectBadge } from "../components/fx";
+import { Hero, Num, SubjectBadge, perDay } from "../components/fx";
 
 export function CwDashboard() {
   const { cw, cwPlan, today, sharing, crunch, plan } = useStore();
@@ -43,7 +43,7 @@ export function CwDashboard() {
   }
   const tasksAll = tracked.reduce((a, m) => a + m.tasksTotal, 0);
   const tasksDone = tracked.reduce((a, m) => a + m.tasksDone, 0);
-  const warnings = allWarnings ? cwPlan.warnings : cwPlan.warnings.slice(0, 4);
+  const warnings = allWarnings ? cwPlan.warnings : cwPlan.warnings.slice(0, 2);
   const next = cwPlan.nextDeadline;
   const hour = new Date().getHours();
 
@@ -79,6 +79,9 @@ export function CwDashboard() {
             )
           }
           ring={{ pct: t.completionPct, label: `${t.completionPct} percent of all coursework done`, caption: "all coursework" }}
+          chart={{ values: perDay(cw.logs, today, 14, (l) => l.hours), label: "Coursework hours logged each day for the last two weeks", caption: "Coursework hours, last 2 weeks" }}
+          href={next ? `#/cc/a/${next.assignment.id}` : "#/cc/assignments"}
+          hrefLabel={next ? `Open ${next.assignment.title}` : "See assignments"}
           stats={[
             { label: "Due this week", value: <Num value={t.dueThisWeek} /> },
             { label: "Overdue", value: <Num value={t.overdue} /> },
@@ -93,7 +96,7 @@ export function CwDashboard() {
                 {w.text}
               </Warning>
             ))}
-            {cwPlan.warnings.length > 4 && (
+            {cwPlan.warnings.length > 2 && (
               <button onClick={() => setAllWarnings(!allWarnings)} className="self-start text-sm font-semibold text-[var(--tx-1D4ED8)] min-h-11">
                 {allWarnings ? "Show fewer" : `Show all ${cwPlan.warnings.length} alerts`}
               </button>
@@ -129,7 +132,7 @@ export function CwDashboard() {
                         <span className="text-[15px] font-bold truncate">{task?.name ?? "Work logged"}</span>
                       </div>
                       <span className="flex items-center gap-1.5 text-[var(--tx-15803D)] font-bold text-[13px]">
-                        <span className="tick-in flex h-6 w-6 items-center justify-center rounded-full bg-[#16A34A] text-white">{Icon.check(13)}</span>
+                        <span className="tick-in glass-btn flex h-7 w-7 items-center justify-center rounded-full">{Icon.check(13)}</span>
                         Done
                       </span>
                     </li>

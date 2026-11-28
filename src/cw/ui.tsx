@@ -1,18 +1,19 @@
 import type { ReactNode } from "react";
+import { GlassTag } from "../components/ui";
 import type { AssignmentMetrics, CwLabel, ProgressStatus } from "../lib/cw/engine";
 import { subjectColor } from "../lib/cw/engine";
 import { useStore } from "../lib/store";
 import { dayShort, fmtShort } from "../lib/dates";
 
-const LABEL: Record<CwLabel, string> = {
-  Critical: "bg-[#DC2626] text-white",
-  High: "bg-[var(--bg-FED7AA)] text-[var(--tx-7C2D12)]",
-  Medium: "bg-[var(--bg-FDE68A)] text-[var(--tx-78350F)]",
-  Low: "bg-[var(--bg-DBEAFE)] text-[var(--tx-1E3A8A)]",
-  Completed: "bg-[var(--bg-DCFCE7)] text-[var(--tx-14532D)]",
+const LABEL_DOT: Record<CwLabel, string> = {
+  Critical: "#FF6B5E",
+  High: "#FF9F5A",
+  Medium: "#FFC44D",
+  Low: "#8EC5FF",
+  Completed: "#5EE08A",
 };
 export function LabelBadge({ label }: { label: CwLabel }) {
-  return <span className={`text-[11px] font-bold px-2 py-[3px] rounded-full whitespace-nowrap ${LABEL[label]}`}>{label}</span>;
+  return <GlassTag dot={LABEL_DOT[label]}>{label}</GlassTag>;
 }
 
 const STATUS: Record<ProgressStatus, string> = {

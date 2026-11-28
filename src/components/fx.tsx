@@ -250,6 +250,61 @@ export function AppearanceRow() {
   );
 }
 
+// ---------------------------------------------------------------- sparkline
+
+/** Totals per day for the last `n` days (oldest first), e.g. hours studied. */
+export function perDay<T extends { date: string }>(items: T[], today: string, n: number, value: (x: T) => number): number[] {
+  const days: string[] = [];
+  const d = new Date(today + "T12:00:00Z");
+  for (let i = n - 1; i >= 0; i--) days.push(new Date(d.getTime() - i * 86400000).toISOString().slice(0, 10));
+  const sum = new Map<string, number>();
+  for (const x of items) sum.set(x.date, (sum.get(x.date) ?? 0) + value(x));
+  return days.map((k) => sum.get(k) ?? 0);
+}
+
+/** Soft line chart, like the one in Apple's glass cards: a smooth white line with a fading fill. */
+export function Sparkline({ values, className = "", label }: { values: number[]; className?: string; label?: string }) {
+  const id = useRef(`sp${Math.random().toString(36).slice(2, 8)}`).current;
+  const v = values.length > 1 ? values : [0, ...(values.length ? values : [0])];
+  const max = Math.max(...v, 0.0001);
+  const min = Math.min(...v, 0);
+  const pts = v.map((y, i) => [(i / (v.length - 1)) * 100, 28 - ((y - min) / (max - min || 1)) * 24] as const);
+  // smooth curve through the points (Catmull-Rom as cubic Béziers)
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C ${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${p2[0]} ${p2[1]}`;
+  }
+  return (
+    <svg viewBox="0 0 100 30" preserveAspectRatio="none" className={`spark ${className}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={`${d} L 100 30 L 0 30 Z`} fill={`url(#${id})`} />
+      <path d={d} fill="none" stroke="#fff" strokeOpacity="0.9" strokeWidth="1.6" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Round glass button with an arrow, for "see more" on a card. */
+export function ArrowButton({ href, label }: { href: string; label: string }) {
+  return (
+    <a href={href} aria-label={label} className="glass-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-full no-underline">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M7 17L17 7M9 7h8v8" />
+      </svg>
+    </a>
+  );
+}
+
 // ---------------------------------------------------------------- hero card
 
 export type HeroStat = { label: string; value: ReactNode };
@@ -264,6 +319,9 @@ export function Hero({
   stats,
   action,
   children,
+  chart,
+  href,
+  hrefLabel,
 }: {
   kicker: string;
   value: ReactNode;
@@ -273,6 +331,9 @@ export function Hero({
   stats?: HeroStat[];
   action?: ReactNode;
   children?: ReactNode;
+  chart?: { values: number[]; label: string; caption?: string };
+  href?: string;
+  hrefLabel?: string;
 }) {
   const track = "rgba(255,255,255,0.2)";
   return (
@@ -313,6 +374,25 @@ export function Hero({
           </span>
         ) : null}
       </div>
+      {(chart || href) && (
+        <div className="relative mt-4 flex items-end gap-3">
+          {chart ? (
+            <div className="min-w-0 flex-1">
+              {chart.values.some((x) => x > 0) ? (
+                <>
+                  <Sparkline values={chart.values} label={chart.label} className="block h-14 w-full lg:h-16" />
+                  {chart.caption && <p className="m-0 mt-1.5 text-[12px] text-white/65">{chart.caption}</p>}
+                </>
+              ) : (
+                chart.caption && <p className="m-0 text-[12px] text-white/65">{chart.caption}: nothing logged yet</p>
+              )}
+            </div>
+          ) : (
+            <span className="flex-1" />
+          )}
+          {href && <ArrowButton href={href} label={hrefLabel ?? "See more"} />}
+        </div>
+      )}
       {children && <div className="relative mt-4">{children}</div>}
     </section>
   );

@@ -93,16 +93,25 @@ export function Dot({ color }: { color: string }) {
   return <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: color }} />;
 }
 
-const BADGE: Record<string, string> = {
-  High: "bg-[#DC2626] text-white",
-  Medium: "bg-[var(--bg-FDE68A)] text-[var(--tx-78350F)]",
-  Low: "bg-[var(--bg-DBEAFE)] text-[var(--tx-1E3A8A)]",
-  Mastered: "bg-[var(--bg-DCFCE7)] text-[var(--tx-14532D)]",
-  "Past paper": "bg-[var(--bg-EDE9FE)] text-[var(--tx-4C1D95)]",
-  Buffer: "bg-[var(--bg-E2E8F0)] text-[var(--tx-334155)]",
+/** Priority labels: a quiet glass pill with a small coloured dot. */
+const BADGE_DOT: Record<string, string> = {
+  High: "#FF6B5E",
+  Medium: "#FFC44D",
+  Low: "#8EC5FF",
+  Mastered: "#5EE08A",
+  "Past paper": "#C9A6FF",
+  Buffer: "rgba(255,255,255,0.7)",
 };
+export function GlassTag({ dot, children }: { dot: string; children: ReactNode }) {
+  return (
+    <span className="glass-tag inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-[3px] text-[11px] font-medium text-white">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: dot, boxShadow: `0 0 6px ${dot}` }} />
+      {children}
+    </span>
+  );
+}
 export function Badge({ label }: { label: PriorityLabel | "Past paper" | "Buffer" }) {
-  return <span className={`text-[11px] font-bold px-2 py-[3px] rounded-full whitespace-nowrap ${BADGE[label]}`}>{label}</span>;
+  return <GlassTag dot={BADGE_DOT[label]}>{label}</GlassTag>;
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {

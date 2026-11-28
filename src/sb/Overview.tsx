@@ -8,7 +8,7 @@ import { Alert, HBars, Section, Stat, fmtHours, useMoney } from "./ui";
 import { ExpenseSheet, ShiftSheet } from "./Sheets";
 import { useAcademic } from "./Academic";
 import { tx, bgc } from "../lib/theme";
-import { Hero, Num, PercentRing } from "../components/fx";
+import { Hero, Num, PercentRing, perDay } from "../components/fx";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -48,6 +48,9 @@ export function SbOverview() {
           kicker="Left this month"
           value={<Num value={o.moneyLeft} format={fmt} />}
           sub={`Forecast ${fmt(o.forecastLeft)} by month end`}
+          chart={{ values: perDay(sb.expenses, today, 14, (x) => x.amount), label: "Spending each day for the last two weeks", caption: "Spending, last 2 weeks" }}
+          href="#/sb/expenses"
+          hrefLabel="See your spending"
           ring={{
             pct: Math.min(100, bal.totals.pct),
             label: `${bal.totals.pct} percent of your usable time is committed this week`,

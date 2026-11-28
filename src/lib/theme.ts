@@ -28,31 +28,16 @@ export function applyTheme(p: ThemePref = getThemePref()) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0A101D" : "#F8FAFC");
 }
 
-/** Save the choice and switch with a soft circular reveal that grows from where you tapped. */
-export function setThemePref(p: ThemePref, from?: { x: number; y: number }) {
+/** Save the choice and apply it straight away (only the switch's thumb animates). */
+export function setThemePref(p: ThemePref, _from?: { x: number; y: number }) {
   try {
     if (p === "system") localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, p);
   } catch {
     /* private mode: still applies for this visit */
   }
-  const root = document.documentElement;
-  const before = root.dataset.theme;
-  const after = resolveTheme(p);
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-  const done = () => window.dispatchEvent(new Event("clutchup-theme"));
-  if (before !== after && doc.startViewTransition && !reduce) {
-    root.style.setProperty("--vt-x", `${from?.x ?? window.innerWidth / 2}px`);
-    root.style.setProperty("--vt-y", `${from?.y ?? 0}px`);
-    doc.startViewTransition(() => applyTheme(p));
-    done();
-    return;
-  }
-  root.classList.add("theme-fade");
   applyTheme(p);
-  window.setTimeout(() => root.classList.remove("theme-fade"), 320);
-  done();
+  window.dispatchEvent(new Event("clutchup-theme"));
 }
 
 /** Follow the phone's setting while the choice is "system". Call once at start-up. */

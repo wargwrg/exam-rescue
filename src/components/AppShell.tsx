@@ -88,7 +88,7 @@ export function AppShell({
               {trial && (
                 <a
                   href={trial.href}
-                  className="glass-circle flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-white no-underline"
+                  className="glass-btn flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium text-white no-underline"
                 >
                   <span className="hidden sm:inline">{trial.text} ·</span>
                   <span className="sm:hidden whitespace-nowrap">{trial.text.replace("Free trial · ", "").replace(" days left", "d left")} ·</span>
@@ -98,7 +98,7 @@ export function AppShell({
               <a
                 href="#/hub"
                 aria-label="All Clutch Up! tools and account"
-                className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full text-[var(--tx-334155)] hover:bg-[var(--hv-F1F5F9)]"
+                className="glass-btn lg:hidden flex h-10 w-10 items-center justify-center rounded-full no-underline"
               >
                 {Icon.apps(20)}
               </a>

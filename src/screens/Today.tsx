@@ -7,7 +7,7 @@ import { LogSheet, type LogPreset } from "../components/LogSheet";
 import { AppsLink } from "../components/Tools";
 import { ShiftNotice } from "../components/ShiftNotice";
 import { tx, bgc } from "../lib/theme";
-import { Hero, SubjectBadge } from "../components/fx";
+import { Hero, SubjectBadge, perDay } from "../components/fx";
 
 export function Today() {
   const { data, plan, today } = useStore();
@@ -96,7 +96,7 @@ export function Today() {
         </div>
         <div className="lg:hidden flex -mr-2.5">
           <AppsLink />
-          <a href="#/settings" aria-label="Settings" className="w-11 h-11 flex items-center justify-center text-[var(--tx-334155)]">
+          <a href="#/settings" aria-label="Settings" className="glass-btn w-11 h-11 rounded-full flex items-center justify-center no-underline">
             {Icon.gear()}
           </a>
         </div>
@@ -114,25 +114,16 @@ export function Today() {
                 : `${fmtH(todays.length * plan.sessionLen)} of revision left today`
           }
           ring={totalToday ? { pct: (doneToday.length / totalToday) * 100, label: `${doneToday.length} of ${totalToday} sessions done today`, caption: `${doneToday.length} of ${totalToday} done` } : undefined}
-          icon={Icon.today(30)}
+          chart={{ values: perDay(data.logs, today, 14, (l) => l.hours), label: "Hours studied each day for the last two weeks", caption: "Hours studied, last 2 weeks" }}
+          href="#/plan"
+          hrefLabel="See your plan"
           stats={[
             { label: "Next exam", value: plan.nextExam ? `${plan.nextExam.days} days` : "—" },
             { label: "This week", value: `${fmtH(week)} / ${fmtH(weekTarget)}` },
           ]}
         />
 
-        {/* phone countdown chips */}
-        <section aria-label="Exam countdown" className="flex gap-2 lg:hidden overflow-x-auto">
-          {exams.map((s) => (
-            <div key={s.subject.id} className={`flex-1 min-w-[96px] rounded-xl px-3 py-2.5 flex flex-col gap-0.5 ${s.daysLeft! <= 21 ? "bg-[var(--bg-FEF3C7)]" : "bg-[var(--bg-DBEAFE)]"}`}>
-              <span className={`text-[22px] font-extrabold ${s.daysLeft! <= 7 ? "text-[var(--tx-B91C1C)]" : s.daysLeft! <= 21 ? "text-[var(--tx-B45309)]" : "text-[var(--tx-1E3A8A)]"}`}>
-                {s.daysLeft}
-                <span className="text-xs font-bold"> days</span>
-              </span>
-              <span className="text-xs font-semibold text-[var(--tx-334155)] truncate">{s.subject.name}</span>
-            </div>
-          ))}
-        </section>
+
 
         <ShiftNotice />
         {plan.totals.workload > 0 &&
@@ -173,7 +164,7 @@ export function Today() {
                       <span className="text-base font-bold truncate">{t?.name ?? (l.type === "pastpaper" ? "Past paper" : "Study session")}</span>
                     </div>
                     <span className="flex items-center gap-1.5 text-[var(--tx-15803D)] font-bold text-[13px]">
-                      <span className="tick-in flex h-6 w-6 items-center justify-center rounded-full bg-[#16A34A] text-white">{Icon.check(13)}</span>
+                      <span className="tick-in glass-btn flex h-7 w-7 items-center justify-center rounded-full">{Icon.check(13)}</span>
                       Done
                     </span>
                   </li>
@@ -219,7 +210,7 @@ export function Today() {
                 </div>
               ))}
             </Card>
-            {alerts.map((a, i) => {
+            {alerts.slice(0, 2).map((a, i) => {
               const cls = a.tone === "red" ? "border-[var(--bd-FECACA)] text-[var(--tx-7F1D1D)]" : a.tone === "amber" ? "border-[var(--bd-FDE68A)] text-[var(--tx-78350F)]" : "border-[var(--bd-BFDBFE)] text-[var(--tx-1E3A8A)]";
               const inner = (
                 <>
