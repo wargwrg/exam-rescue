@@ -47,7 +47,7 @@ export function SbOverview() {
         <Hero
           kicker="Left this month"
           value={<Num value={o.moneyLeft} format={fmt} />}
-          sub={`Received − spent − saved · forecast ${fmt(o.forecastLeft)} by month end`}
+          sub={`Forecast ${fmt(o.forecastLeft)} by month end`}
           ring={{
             pct: Math.min(100, bal.totals.pct),
             label: `${bal.totals.pct} percent of your usable time is committed this week`,
