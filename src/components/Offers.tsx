@@ -2,7 +2,7 @@ import { BuyNote } from "../screens/Legal";
 // Single tools and bundles, with the best option for this student shown first.
 import { useState } from "react";
 import { useStore } from "../lib/store";
-import { DEMO_MODE, demoGrant, offerLink } from "../lib/backend";
+import { DEMO_MODE, demoGrant, offerLink, redeemCode } from "../lib/backend";
 import { OFFERS, PASS_MONTHS, TOOL_NAMES, bundleUpsell, money, optionsFor, type OfferId, type ToolId } from "../lib/pricing";
 import { Icon } from "./ui";
 
@@ -91,5 +91,64 @@ export function BundleNudge({ tool }: { tool: ToolId }) {
         Get bundle
       </button>
     </div>
+  );
+}
+
+/** "Have a code?" box: redeems a store, school or gift code. A code can unlock one tool or all three. */
+export function RedeemBox() {
+  const { refresh } = useStore();
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const redeem = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMsg(null);
+    setBusy(true);
+    try {
+      await redeemCode(code);
+      await refresh();
+      setCode("");
+      setMsg({ ok: true, text: "Code redeemed. Your tools are unlocked." });
+    } catch (x) {
+      setMsg({ ok: false, text: x instanceof Error ? x.message : "That code didn't work." });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="self-start text-sm font-semibold text-[#2563EB] underline underline-offset-2">
+        Have a code? Redeem it
+      </button>
+    );
+
+  return (
+    <form onSubmit={redeem} className="flex flex-col gap-2 rounded-2xl border border-[#E2E8F0] bg-white p-4">
+      <label htmlFor="redeem-code" className="text-sm font-bold">
+        Redeem a code
+      </label>
+      <div className="flex gap-2">
+        <input
+          id="redeem-code"
+          required
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          placeholder="CLUTCH-XXXX-XXXX"
+          autoComplete="off"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-[#CBD5E1] px-3 text-[16px] uppercase placeholder:normal-case"
+        />
+        <button disabled={busy} className="h-11 rounded-xl bg-[#14213D] px-4 text-sm font-bold text-white disabled:opacity-60">
+          {busy ? "Checking…" : "Redeem"}
+        </button>
+      </div>
+      {msg && (
+        <p role={msg.ok ? "status" : "alert"} className={`m-0 text-sm ${msg.ok ? "text-[#15803D]" : "text-[#B91C1C]"}`}>
+          {msg.text}
+        </p>
+      )}
+    </form>
   );
 }

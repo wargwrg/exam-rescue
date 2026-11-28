@@ -7,7 +7,7 @@ import { fmtShort, toISO } from "../lib/dates";
 import { go } from "../lib/router";
 import { Card, Logo } from "../components/ui";
 import { askConfirm } from "../components/Confirm";
-import { OfferList } from "../components/Offers";
+import { OfferList, RedeemBox } from "../components/Offers";
 import { PaidReturn } from "../sb/Unlock";
 import { LegalLinks } from "./Legal";
 
@@ -102,7 +102,7 @@ export function Hub() {
 
         <section aria-labelledby="billing" className="flex flex-col gap-2">
           <h2 id="billing" className="m-0 text-[17px] font-extrabold">
-            Subscription & billing
+            Passes & billing
           </h2>
           <Card className="divide-y divide-[#E2E8F0]">
             {tools.map((t) => {
@@ -122,6 +122,7 @@ export function Hub() {
           </Card>
           <h3 className="m-0 mt-3 text-[15px] font-extrabold">Ways to unlock</h3>
           <OfferList />
+          {!DEMO_MODE && <RedeemBox />}
           <p className="m-0 text-xs text-[#475569]">Each tool has its own pass. Buying one never unlocks or removes another, and bundles simply unlock several at once.</p>
         </section>
 
