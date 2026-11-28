@@ -57,7 +57,7 @@ export function TopicDetail({ id }: { id: string }) {
           <Card className="p-4 flex flex-col gap-2">
             <div className="flex justify-between items-baseline">
               <h2 className="m-0 text-sm font-extrabold">Why it's a priority</h2>
-              <span className="glow-num text-[22px] font-extrabold text-[var(--tx-B91C1C)]" style={{ ["--c" as string]: "#F97316" }}>
+              <span className="glow-num text-[22px] font-extrabold text-[var(--tx-B91C1C)]" style={{ ["--c" as string]: "#FF9F0A" }}>
                 {Math.round(tm.score)}
                 <span className="text-xs text-[var(--tx-475569)] font-semibold"> / 100</span>
               </span>
@@ -66,7 +66,7 @@ export function TopicDetail({ id }: { id: string }) {
               <div key={p.l} className="flex items-center gap-2.5">
                 <span className="w-[86px] text-xs text-[var(--tx-334155)] font-semibold">{p.l}</span>
                 <div className="flex-1">
-                  <Bar pct={p.max ? (p.v / p.max) * 100 : 0} color="#F97316" h={9} />
+                  <Bar pct={p.max ? (p.v / p.max) * 100 : 0} color="#FF9F0A" h={8} />
                 </div>
                 <span className="w-8 text-right text-xs font-bold">{p.l === "Past papers" ? `+${p.v}` : Math.round(p.v)}</span>
               </div>
