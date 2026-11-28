@@ -122,7 +122,42 @@ export function Bar({ pct, color = "#3B82F6", h = 8 }: { pct: number; color?: st
   const p = Math.max(0, Math.min(100, Number.isFinite(pct) ? pct : 0));
   return (
     <div aria-hidden="true" className="glow-track w-full" style={{ height: Math.max(8, h + 4) }}>
-      {p > 0 && <div className="glow-fill bar-fill" style={{ width: `max(${p}%, ${Math.max(8, h + 4) - 4}px)`, ["--c" as string]: color }} />}
+      {p > 0 && (
+        <div
+          className="glow-fill bar-fill"
+          style={{ width: `max(${p}%, ${Math.max(8, h + 4) - 4}px)`, ["--c" as string]: color, ["--p" as string]: p / 100 }}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Slider: the same lit glass channel as the progress bars, with a real (accessible) range input on top. */
+export function Range(p: {
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (v: number) => void;
+  label: string;
+  className?: string;
+}) {
+  const f = p.max > p.min ? Math.max(0, Math.min(1, (p.value - p.min) / (p.max - p.min))) : 0;
+  return (
+    <div className={`glass-range relative flex h-8 items-center ${p.className ?? ""}`}>
+      <div aria-hidden="true" className="glow-track w-full" style={{ height: 12 }}>
+        <div className="glow-fill" style={{ width: `calc(10px + (100% - 20px) * ${f})`, ["--p" as string]: f, ["--c" as string]: "#fff" }} />
+      </div>
+      <input
+        type="range"
+        min={p.min}
+        max={p.max}
+        step={p.step ?? 1}
+        value={p.value}
+        aria-label={p.label}
+        onChange={(e) => p.onChange(Number(e.target.value))}
+        className="range-overlay absolute inset-0 h-full w-full"
+      />
     </div>
   );
 }

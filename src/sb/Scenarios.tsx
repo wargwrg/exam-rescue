@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useStore } from "../lib/store";
 import { addMonths, goalCalc, hoursToAfford, monthMoney, monthOf, monthlyEquivalent, r2, scenario, typicalRate, typicalWeeklyHours, weekBalance } from "../lib/sb/engine";
 import { weekStart } from "../lib/dates";
-import { Card, Label, PageHeader, inputCls } from "../components/ui";
+import { Card, Label, PageHeader, Range, inputCls } from "../components/ui";
 import { AppsLink } from "../components/Tools";
 import { Section, fmtHours, parseAmount, useMoney } from "./ui";
 import { tx, bgc } from "../lib/theme";
@@ -56,14 +56,14 @@ export function SbScenarios() {
               <b>Hours you work now</b>
               <span>{fmtHours(current)} / week</span>
             </span>
-            <input type="range" min={0} max={50} step={0.5} value={current} onChange={(e) => setCurrent(Number(e.target.value))} className="accent-[#64748B]" aria-label="Hours you work now per week" />
+            <Range min={0} max={50} step={0.5} value={current} onChange={setCurrent} label="Hours you work now per week" />
           </label>
           <label className="flex flex-col gap-1.5">
             <span className="flex justify-between text-sm">
               <b>What if you worked</b>
               <span className="font-extrabold text-[var(--tx-1D4ED8)]">{fmtHours(next)} / week</span>
             </span>
-            <input type="range" min={0} max={50} step={0.5} value={next} onChange={(e) => setNext(Number(e.target.value))} className="accent-[#1D4ED8] h-8" aria-label="Hours per week in this scenario" />
+            <Range min={0} max={50} step={0.5} value={next} onChange={setNext} label="Hours per week in this scenario" />
           </label>
           <div className="flex gap-1.5 flex-wrap">
             {[-10, -5, 5, 10].map((d) => (
@@ -77,7 +77,7 @@ export function SbScenarios() {
               <b>Share of what's left over you save</b>
               <span>{share}%</span>
             </span>
-            <input type="range" min={0} max={100} step={10} value={share} onChange={(e) => setShare(Number(e.target.value))} className="accent-[#16A34A]" aria-label="Share of leftover money saved" />
+            <Range min={0} max={100} step={10} value={share} onChange={setShare} label="Share of leftover money saved" />
           </label>
           <p className="m-0 text-xs text-[var(--tx-475569)]">Starting values come from your upcoming shifts and recent spending. Change anything to explore.</p>
         </Section>

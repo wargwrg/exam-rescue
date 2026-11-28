@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useStore } from "../lib/store";
 import { WEEKDAY_NAMES, fmtShort, isValidISO } from "../lib/dates";
-import { Card, Label, PageHeader, Stepper, Toggle, inputCls } from "../components/ui";
+import { Card, Label, PageHeader, Range, Stepper, Toggle, inputCls } from "../components/ui";
 import { AppsLink } from "../components/Tools";
 import { askConfirm } from "../components/Confirm";
 import { toCsv } from "./actions";
@@ -104,15 +104,14 @@ export function CwSettings() {
                 <span className="block text-xs text-[var(--tx-475569)]">If a deadline won't fit in your spare time, coursework can use up to this much of a day. Exam Rescue re-plans around it and warns you if revision gets tight.</span>
               </span>
               <div className="flex items-center gap-3">
-                <input
-                  type="range"
+                <Range
                   min={0}
                   max={90}
                   step={10}
-                  aria-label="Share of a day coursework may use"
+                  label="Share of a day coursework may use"
                   value={Math.round((cw.prefs.crunchShare ?? 0.5) * 100)}
-                  onChange={(e) => updateCw((d) => void (d.prefs.crunchShare = Number(e.target.value) / 100))}
-                  className="flex-1 accent-[#1D4ED8]"
+                  onChange={(v) => updateCw((d) => void (d.prefs.crunchShare = v / 100))}
+                  className="flex-1"
                 />
                 <b className="w-20 text-right text-sm">{Math.round((cw.prefs.crunchShare ?? 0.5) * 100)}% of a day</b>
               </div>

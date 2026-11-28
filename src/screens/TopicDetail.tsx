@@ -57,7 +57,7 @@ export function TopicDetail({ id }: { id: string }) {
           <Card className="p-4 flex flex-col gap-2">
             <div className="flex justify-between items-baseline">
               <h2 className="m-0 text-sm font-extrabold">Why it's a priority</h2>
-              <span className="glow-num text-[22px] font-extrabold text-[var(--tx-B91C1C)]" style={{ ["--c" as string]: "#FF9F0A" }}>
+              <span className="glow-num text-[22px] font-extrabold text-[var(--tx-B91C1C)]" style={{ ["--c" as string]: "#FFFFFF" }}>
                 {Math.round(tm.score)}
                 <span className="text-xs text-[var(--tx-475569)] font-semibold"> / 100</span>
               </span>
