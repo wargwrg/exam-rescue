@@ -142,9 +142,18 @@ export function SecondaryButton(p: { children: ReactNode; onClick?: () => void; 
   );
 }
 
+/** Segmented control with a glass thumb that slides to the chosen option. */
 export function Segmented<T extends string | number>(p: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
+  const n = p.options.length;
+  const idx = Math.max(0, p.options.findIndex((o) => o.value === p.value));
+  const found = p.options.some((o) => o.value === p.value);
   return (
-    <div role="group" aria-label={p.label} className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${p.options.length}, minmax(0, 1fr))` }}>
+    <div role="group" aria-label={p.label} className="seg-track relative grid rounded-[14px] p-1" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+      <span
+        aria-hidden="true"
+        className="seg-thumb absolute top-1 bottom-1 left-1 rounded-[11px]"
+        style={{ width: `calc((100% - 8px) / ${n})`, transform: `translateX(${idx * 100}%)`, opacity: found ? 1 : 0 }}
+      />
       {p.options.map((o) => {
         const on = o.value === p.value;
         return (
@@ -153,7 +162,7 @@ export function Segmented<T extends string | number>(p: { options: { value: T; l
             type="button"
             aria-pressed={on}
             onClick={() => p.onChange(o.value)}
-            className={`h-11 rounded-[10px] text-[15px] ${on ? "border-2 border-[var(--bd-2563EB)] bg-[var(--bg-EFF6FF)] text-[var(--tx-1D4ED8)] font-bold" : "border border-[var(--bd-CBD5E1)] bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] font-semibold"}`}
+            className={`relative z-[1] h-10 rounded-[11px] text-[15px] transition-colors duration-300 ${on ? "font-semibold text-white" : "font-medium text-white/70 hover:text-white"}`}
           >
             {o.label}
           </button>

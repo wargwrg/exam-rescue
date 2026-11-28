@@ -78,6 +78,7 @@ export function Hub() {
   return (
     <div className="tool-hub app-bg relative min-h-screen">
       <div aria-hidden="true" className="app-glow" />
+      <div aria-hidden="true" className="app-grain" />
       <header className="relative z-[1] max-w-[920px] mx-auto px-5 lg:px-8 pt-8 pb-6 flex flex-col gap-5">
         <span className="logo-light">
           <Logo dark={false} size={19} subtitle={false} />

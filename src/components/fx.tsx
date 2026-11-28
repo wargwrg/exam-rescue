@@ -214,8 +214,10 @@ const THEME_OPTS: { v: ThemePref; label: string }[] = [
 
 export function ThemeSwitch() {
   const [pref, setPref] = useThemePref();
+  const idx = Math.max(0, THEME_OPTS.findIndex((o) => o.v === pref));
   return (
-    <div role="radiogroup" aria-label="Appearance" className="inline-flex rounded-xl bg-[var(--bg-F1F5F9)] p-1">
+    <div role="radiogroup" aria-label="Appearance" className="seg-track relative inline-grid grid-cols-3 rounded-[14px] p-1">
+      <span aria-hidden="true" className="seg-thumb absolute top-1 bottom-1 left-1 rounded-[11px]" style={{ width: "calc((100% - 8px) / 3)", transform: `translateX(${idx * 100}%)` }} />
       {THEME_OPTS.map((o) => {
         const on = pref === o.v;
         return (
@@ -224,10 +226,8 @@ export function ThemeSwitch() {
             type="button"
             role="radio"
             aria-checked={on}
-            onClick={() => setPref(o.v)}
-            className={`h-9 min-w-[64px] rounded-[9px] px-3 text-[13px] font-semibold transition ${
-              on ? "bg-[var(--bg-FFFFFF)] text-[var(--tx-0F172A)] shadow-[0_1px_3px_rgba(15,23,42,0.12)]" : "text-[var(--tx-475569)] hover:text-[var(--tx-0F172A)]"
-            }`}
+            onClick={(e) => setPref(o.v, { x: e.clientX, y: e.clientY })}
+            className={`relative z-[1] h-9 min-w-[70px] rounded-[11px] px-3 text-[13px] transition-colors duration-300 ${on ? "font-semibold text-white" : "font-medium text-white/70 hover:text-white"}`}
           >
             {o.label}
           </button>

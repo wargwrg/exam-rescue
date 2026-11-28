@@ -28,7 +28,8 @@ export function applyTheme(p: ThemePref = getThemePref()) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0A101D" : "#F8FAFC");
 }
 
-export function setThemePref(p: ThemePref) {
+/** Save the choice and switch with a soft circular reveal that grows from where you tapped. */
+export function setThemePref(p: ThemePref, from?: { x: number; y: number }) {
   try {
     if (p === "system") localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, p);
@@ -36,10 +37,22 @@ export function setThemePref(p: ThemePref) {
     /* private mode: still applies for this visit */
   }
   const root = document.documentElement;
+  const before = root.dataset.theme;
+  const after = resolveTheme(p);
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const done = () => window.dispatchEvent(new Event("clutchup-theme"));
+  if (before !== after && doc.startViewTransition && !reduce) {
+    root.style.setProperty("--vt-x", `${from?.x ?? window.innerWidth / 2}px`);
+    root.style.setProperty("--vt-y", `${from?.y ?? 0}px`);
+    doc.startViewTransition(() => applyTheme(p));
+    done();
+    return;
+  }
   root.classList.add("theme-fade");
   applyTheme(p);
   window.setTimeout(() => root.classList.remove("theme-fade"), 320);
-  window.dispatchEvent(new Event("clutchup-theme"));
+  done();
 }
 
 /** Follow the phone's setting while the choice is "system". Call once at start-up. */
@@ -48,7 +61,7 @@ export function watchSystemTheme() {
   m?.addEventListener?.("change", () => getThemePref() === "system" && applyTheme("system"));
 }
 
-export function useThemePref(): [ThemePref, (p: ThemePref) => void] {
+export function useThemePref(): [ThemePref, (p: ThemePref, from?: { x: number; y: number }) => void] {
   const [p, setP] = useState(getThemePref);
   useEffect(() => {
     const on = () => setP(getThemePref());

@@ -1,6 +1,6 @@
 // The frame every tool shares: navy sidebar on laptops, a frosted top bar and tab bar on phones,
 // the tool's own colour, and a calm slide-in for each screen.
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Icon, Logo } from "./ui";
 import { ToolSwitcher, type ToolKey } from "./Tools";
 import { go, useRoute } from "../lib/router";
@@ -31,9 +31,17 @@ export function AppShell({
 }) {
   const route = useRoute();
   const routeKey = route.join("/");
+  // which way to slide the new screen: towards the tab you picked
+  const tabIdx = Math.max(0, tabs.findIndex((t) => t.key === tabActive));
+  const lastIdx = useRef(tabIdx);
+  const dir = tabIdx > lastIdx.current ? "left" : tabIdx < lastIdx.current ? "right" : "up";
+  useEffect(() => {
+    lastIdx.current = tabIdx;
+  }, [tabIdx]);
   return (
     <div className={`${TOOL_CLASS[tool]} app-bg relative min-h-screen lg:flex`}>
       <div aria-hidden="true" className="app-glow" />
+      <div aria-hidden="true" className="app-grain" />
       {/* laptop sidebar */}
       <aside className="sidebar relative z-[1] hidden lg:flex w-[248px] shrink-0 px-3 py-6 flex-col gap-6 sticky top-0 h-screen overflow-y-auto">
         <div className="px-2">
@@ -98,16 +106,21 @@ export function AppShell({
           </div>
         </header>
 
-        <main key={routeKey} className="screen-enter flex-1 w-full max-w-[1100px] mx-auto px-5 lg:px-8 pb-32 lg:pb-12">
+        <main key={routeKey} data-dir={dir} className="screen-enter flex-1 w-full max-w-[1100px] mx-auto px-5 lg:px-8 pb-32 lg:pb-12">
           {children}
         </main>
 
         {/* phone tab bar: a floating glass capsule */}
         <nav
           aria-label={name}
-          className="glass-float lg:hidden fixed inset-x-4 z-40 flex h-[64px] items-center justify-around rounded-[32px] px-1.5"
+          className="glass-float lg:hidden fixed inset-x-4 z-40 flex h-[64px] items-center justify-around rounded-[32px] px-[6px]"
           style={{ bottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
         >
+          <span
+            aria-hidden="true"
+            className="tab-thumb absolute top-[5px] bottom-[5px] left-[6px] rounded-[26px]"
+            style={{ width: `calc((100% - 12px) / ${tabs.length})`, transform: `translateX(${tabIdx * 100}%)` }}
+          />
           {tabs.map((t) => {
             const on = tabActive === t.key;
             return (
@@ -115,8 +128,7 @@ export function AppShell({
                 key={t.key}
                 onClick={() => go(t.path)}
                 aria-current={on ? "page" : undefined}
-                className={`relative flex h-[54px] min-w-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10.5px] tracking-[0.01em] transition-colors duration-300 ${on ? "font-semibold" : "font-medium text-[var(--tx-1E293B)]"}`}
-                style={on ? { color: "var(--accent-text)", background: "var(--tab-pill)" } : undefined}
+                className={`relative z-[1] flex h-[54px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[24px] text-[10.5px] tracking-[0.01em] transition-colors duration-300 ${on ? "font-semibold text-white" : "font-medium text-white/70"}`}
               >
                 {t.icon(21)}
                 <span>{t.label}</span>
