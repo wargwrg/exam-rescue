@@ -9,6 +9,7 @@ import { askConfirm } from "../components/Confirm";
 import { useAcademic } from "./Academic";
 import { Alert, Section, Stat, fmtHours, selectCls } from "./ui";
 import { tx, bgc } from "../lib/theme";
+import { Hero } from "../components/fx";
 
 const C = { work: "#1D4ED8", classes: "#0891B2", other: "#64748B", study: "#7C3AED", free: bgc("#E2E8F0") };
 
@@ -39,12 +40,17 @@ export function SbBalance() {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Stat label="Committed" value={fmtHours(t.committed)} sub={`of ${fmtHours(t.usable)} usable (${t.pct}%)`} tone={statusColor} />
-          <Stat label="Work" value={fmtHours(t.work)} sub="shift time incl. breaks" />
-          <Stat label="Study planned" value={fmtHours(t.study)} sub={`target ${fmtHours(t.studyTarget)}`} tone="#7C3AED" />
-          <Stat label="Free time" value={fmtHours(Math.max(0, t.free))} sub="after everything above" tone="#15803D" />
-        </div>
+        <Hero
+          kicker="This week"
+          value={t.status === "overloaded" ? "Overloaded" : t.status === "tight" ? "Tight" : "Balanced"}
+          sub={`${fmtHours(t.committed)} of ${fmtHours(t.usable)} usable hours committed`}
+          ring={{ pct: Math.min(100, t.pct), label: `${t.pct} percent of your usable time is committed`, caption: "time committed" }}
+          stats={[
+            { label: "Work", value: fmtHours(t.work) },
+            { label: "Study", value: `${fmtHours(t.study)} / ${fmtHours(t.studyTarget)}` },
+            { label: "Free time", value: fmtHours(Math.max(0, t.free)) },
+          ]}
+        />
 
         <div className="bg-[var(--bg-FFFFFF)] rounded-2xl p-4 flex flex-col gap-2 border-2" style={{ borderColor: statusColor + "66" }}>
           <span className="text-sm">

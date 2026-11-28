@@ -34,7 +34,7 @@ export function CwSettings() {
         </div>
         
         <Card className="p-4 flex flex-col gap-3.5">
-          <h2 className="m-0 text-[17px] font-extrabold">Study time</h2>
+          <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Study time</h2>
           {erReady && (
             <div className="flex items-start justify-between gap-3">
               <span className="text-sm">
@@ -129,7 +129,7 @@ export function CwSettings() {
 
         <div className="flex flex-col gap-4">
           <Card className="p-4 flex flex-col gap-2 text-sm text-[var(--tx-334155)] leading-relaxed">
-            <h2 className="m-0 text-[17px] font-extrabold text-[var(--tx-0F172A)]">How your plan works</h2>
+            <h2 className="m-0 text-[19px] font-extrabold tracking-tight text-[var(--tx-0F172A)]">How your plan works</h2>
             <p className="m-0">Each assignment is split into tasks. The plan aims to finish everything the day before it's due, works through tasks in order, and only starts a task once the steps it depends on are done.</p>
             <p className="m-0">Every day's time is shared out by urgency. If an assignment won't make its deadline otherwise, it gets the time first. The rest get a steady daily share, so big projects move forward from the start.</p>
             <p className="m-0">Priority combines how close the deadline is (35%), how much of your free time the work needs (35%), how important you said it is (15%) and how far behind you are (15%).</p>
@@ -137,7 +137,7 @@ export function CwSettings() {
             <p className="m-0">Tick off tasks or log time and the plan updates straight away.</p>
           </Card>
           <Card className="p-4 flex flex-col gap-2.5">
-            <h2 className="m-0 text-[17px] font-extrabold">Account & data</h2>
+            <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Account & data</h2>
             <a href="#/hub" className="h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm flex items-center no-underline text-[var(--tx-0F172A)] self-start">
               Account, billing and other tools
             </a>

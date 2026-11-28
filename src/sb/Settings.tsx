@@ -52,7 +52,7 @@ export function SbSettings() {
         </div>
         
         <Card className="p-4 flex flex-col gap-3.5">
-          <h2 className="m-0 text-[17px] font-extrabold">Money</h2>
+          <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Money</h2>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="st-cur">Currency</Label>
             <select id="st-cur" className={selectCls} value={sb.prefs.currency} onChange={(e) => set({ currency: e.target.value })}>
@@ -88,7 +88,7 @@ export function SbSettings() {
         </Card>
 
         <Card className="p-4 flex flex-col gap-3.5">
-          <h2 className="m-0 text-[17px] font-extrabold">Time</h2>
+          <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Time</h2>
           {(
             [
               ["Study target per week", "weeklyStudyTarget", 1, 0, 80],
@@ -113,7 +113,7 @@ export function SbSettings() {
 
         <Card className="p-4 flex flex-col gap-2.5">
           <div className="flex justify-between items-center">
-            <h2 className="m-0 text-[17px] font-extrabold">Jobs and pay rates</h2>
+            <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Jobs and pay rates</h2>
             <button onClick={() => setJob(null)} className="text-[13px] font-bold text-[var(--tx-1D4ED8)]">
               + Add job
             </button>
@@ -131,7 +131,7 @@ export function SbSettings() {
         </Card>
 
         <Card className="p-4 flex flex-col gap-2.5">
-          <h2 className="m-0 text-[17px] font-extrabold">Account & data</h2>
+          <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Account & data</h2>
           <p className="m-0 text-xs text-[var(--tx-475569)]">Student Balance only stores what you type in. It never asks for bank details or connects to your bank.</p>
           <a href="#/hub" className="h-10 px-4 rounded-xl border border-[var(--bd-CBD5E1)] font-bold text-sm flex items-center no-underline text-[var(--tx-0F172A)] self-start">
             Account, billing and other tools

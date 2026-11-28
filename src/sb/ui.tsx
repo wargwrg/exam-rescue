@@ -17,7 +17,7 @@ export function Stat({ label, value, sub, tone = "#1E3A8A" }: { label: string; v
   return (
     <Card className="p-3.5 lg:p-4 flex flex-col gap-0.5 min-w-0">
       <span className="text-[11px] font-extrabold text-[var(--tx-475569)] tracking-wide uppercase">{label}</span>
-      <span className="text-[22px] lg:text-[26px] font-extrabold truncate" style={{ color: tx(tone) }}>
+      <span className="text-[24px] lg:text-[30px] font-extrabold tracking-tight tabular-nums truncate" style={{ color: tx(tone) }}>
         {value}
       </span>
       {sub && <span className="text-xs text-[var(--tx-475569)]">{sub}</span>}
@@ -76,7 +76,7 @@ export function Section({ title, right, children, className = "" }: { title: str
   return (
     <Card className={`p-4 flex flex-col gap-3 ${className}`}>
       <div className="flex justify-between items-center gap-2">
-        <h2 className="m-0 text-[15px] font-extrabold">{title}</h2>
+        <h2 className="m-0 text-[16px] font-extrabold tracking-tight">{title}</h2>
         {right}
       </div>
       {children}

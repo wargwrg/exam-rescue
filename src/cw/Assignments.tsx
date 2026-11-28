@@ -7,7 +7,7 @@ import type { CwLabel } from "../lib/cw/engine";
 import { AssignmentSheet } from "./AssignmentForm";
 import { LabelBadge, StatusText, countdown, countdownTone, dueText, selectCls, useSubjectColor } from "./ui";
 import { PercentRing, SubjectBadge } from "../components/fx";
-import { EmptyState } from "../components/fx";
+import { EmptyState, Hero } from "../components/fx";
 
 type StatusFilter = "active" | "submitted" | "archived" | "all";
 const RANK: Record<CwLabel, number> = { Critical: 0, High: 1, Medium: 2, Low: 3, Completed: 4 };
@@ -52,6 +52,19 @@ export function CwAssignments() {
         }
       />
       <div className="flex flex-col gap-3">
+        <div className="mb-1">
+          <Hero
+            kicker="Your assignments"
+            value={`${cwPlan.totals.active} active`}
+            sub={`${cwPlan.totals.dueThisWeek} due this week${cwPlan.totals.overdue ? ` · ${cwPlan.totals.overdue} overdue` : ""}`}
+            ring={{ pct: cwPlan.totals.completionPct, label: `${cwPlan.totals.completionPct} percent of coursework done`, caption: "done" }}
+            stats={[
+              { label: "Submitted", value: `${cwPlan.totals.completed}` },
+              { label: "Hours left", value: `${Math.round(cwPlan.assignments.filter((m) => m.active).reduce((a, m) => a + m.remaining, 0))}h` },
+              { label: "Subjects", value: `${subjects.length}` },
+            ]}
+          />
+        </div>
         <div className="relative">
           <span className="absolute left-3 top-3 text-[var(--tx-64748B)]">{Icon.search()}</span>
           <input aria-label="Search assignments" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, subject, notes…" className={inputCls + " pl-9"} />

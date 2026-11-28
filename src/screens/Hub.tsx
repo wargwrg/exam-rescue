@@ -76,8 +76,9 @@ export function Hub() {
   ];
 
   return (
-    <div className="tool-hub app-bg min-h-screen">
-      <div className="sidebar relative overflow-hidden text-white">
+    <div className="tool-hub app-bg relative min-h-screen">
+      <div aria-hidden="true" className="app-glow" />
+      <div className="sidebar relative z-[1] overflow-hidden text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -96,7 +97,7 @@ export function Hub() {
           </div>
         </div>
       </div>
-      <main className="screen-enter max-w-[920px] mx-auto px-5 lg:px-8 -mt-6 pb-16 flex flex-col gap-6">
+      <main className="screen-enter relative z-[1] max-w-[920px] mx-auto px-5 lg:px-8 -mt-6 pb-16 flex flex-col gap-6">
         <section aria-label="Tools" className="stagger grid gap-3 lg:grid-cols-3">
           {tools.map((t) => {
             const s = accessText(t.a);
@@ -121,7 +122,7 @@ export function Hub() {
         </section>
 
         <section aria-labelledby="billing" className="flex flex-col gap-2">
-          <h2 id="billing" className="m-0 text-[17px] font-extrabold">
+          <h2 id="billing" className="m-0 text-[19px] font-extrabold tracking-tight">
             Passes & billing
           </h2>
           <Card className="divide-y divide-[var(--bd-E2E8F0)]">
@@ -147,7 +148,7 @@ export function Hub() {
         </section>
 
         <section aria-labelledby="acct" className="flex flex-col gap-2">
-          <h2 id="acct" className="m-0 text-[17px] font-extrabold">
+          <h2 id="acct" className="m-0 text-[19px] font-extrabold tracking-tight">
             Account
           </h2>
           <Card className="p-4">

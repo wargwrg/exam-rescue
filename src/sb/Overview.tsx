@@ -8,7 +8,7 @@ import { Alert, HBars, Section, Stat, fmtHours, useMoney } from "./ui";
 import { ExpenseSheet, ShiftSheet } from "./Sheets";
 import { useAcademic } from "./Academic";
 import { tx, bgc } from "../lib/theme";
-import { Num, PercentRing } from "../components/fx";
+import { Hero, Num, PercentRing } from "../components/fx";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -30,7 +30,7 @@ export function SbOverview() {
       <header className="pt-6 pb-3 flex justify-between items-start gap-3">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[26px] lg:text-[32px] font-extrabold tracking-tight">Your balance</h1>
+          <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">Your balance</h1>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <button onClick={() => setAddExp(true)} className="h-11 px-3.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm flex items-center gap-1.5">
@@ -44,12 +44,22 @@ export function SbOverview() {
       </header>
 
       <div className="flex flex-col gap-4">
-        <section aria-label="Money this month" className="stagger grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Stat label="Expected income" value={<Num value={o.expectedIncome} format={fmt} />} sub={`${MONTHS[Number(o.month.slice(5)) - 1]} shifts · gross estimate`} />
-          <Stat label="Received" value={<Num value={o.mm.received} format={fmt} />} sub={o.pendingIncome > 0 ? `${fmt(o.pendingIncome)} still to come` : "pay you've recorded"} tone="#15803D" />
-          <Stat label="Spent" value={<Num value={o.mm.spent} format={fmt} />} sub={o.changeVsPrev === null ? `${fmt(o.avgDaily)} a day` : `${o.changeVsPrev > 0 ? "+" : ""}${o.changeVsPrev}% vs last month`} tone="#B45309" />
-          <Stat label="Net this month" value={<Num value={o.moneyLeft} format={fmt} />} sub={`received − spent − saved · forecast ${fmt(o.forecastLeft)}`} tone={o.moneyLeft < 0 ? "#B91C1C" : "#1E3A8A"} />
-        </section>
+        <Hero
+          kicker="Left this month"
+          value={<Num value={o.moneyLeft} format={fmt} />}
+          sub={`Received − spent − saved · forecast ${fmt(o.forecastLeft)} by month end`}
+          ring={{
+            pct: Math.min(100, bal.totals.pct),
+            label: `${bal.totals.pct} percent of your usable time is committed this week`,
+            caption: bal.totals.status === "overloaded" ? "week: overloaded" : bal.totals.status === "tight" ? "week: tight" : "week: balanced",
+          }}
+          stats={[
+            { label: "Expected income", value: <Num value={o.expectedIncome} format={fmt} /> },
+            { label: "Received", value: <Num value={o.mm.received} format={fmt} /> },
+            { label: "Spent", value: <Num value={o.mm.spent} format={fmt} /> },
+            { label: "Still to come", value: <Num value={o.pendingIncome} format={fmt} /> },
+          ]}
+        />
 
         {o.alerts.length > 0 && (
           <section aria-label="Alerts" className="flex flex-col gap-2">
@@ -162,7 +172,7 @@ export function SbOverview() {
           <aside className="flex flex-col gap-4">
             <div className="bg-[var(--bg-FFFFFF)] rounded-2xl p-4 flex flex-col gap-2.5 border-2" style={{ borderColor: statusColor + "55" }}>
               <div className="flex justify-between items-center">
-                <h2 className="m-0 text-[15px] font-extrabold">Work–study balance</h2>
+                <h2 className="m-0 text-[16px] font-extrabold tracking-tight">Work–study balance</h2>
                 <span className="text-xs font-extrabold px-2 py-0.5 rounded-full text-white" style={{ background: statusColor }}>
                   {bal.totals.status === "overloaded" ? "Overloaded" : bal.totals.status === "tight" ? "Tight" : "Balanced"}
                 </span>

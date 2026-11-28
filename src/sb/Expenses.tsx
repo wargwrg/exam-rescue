@@ -11,6 +11,7 @@ import { HBars, Section, Stat, selectCls, useMoney } from "./ui";
 import { payRecurring } from "./actions";
 import { EmptyState } from "../components/fx";
 import { SbIcon } from "./SbShell";
+import { Hero, Num } from "../components/fx";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -60,12 +61,17 @@ export function SbExpenses() {
             {Icon.chevron(20)}
           </button>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Stat label="Spent" value={fmt(mm.spent)} sub={change === null ? "no data for last month" : `${change > 0 ? "+" : ""}${change}% vs last month`} tone="#B45309" />
-          <Stat label="Per day" value={fmt(mm.spent / Math.max(1, daysSoFar))} sub={`over ${daysSoFar} days`} />
-          <Stat label="Biggest category" value={top && top[1] > 0 ? top[0] : "—"} sub={top && top[1] > 0 ? fmt(top[1]) : "nothing yet"} />
-          <Stat label="Bills next 30 days" value={fmt(upcoming.reduce((a, u) => a + u.r.amount, 0))} sub={`${fmt(monthlyFixed)} a month in fixed costs`} />
-        </div>
+        <Hero
+          kicker={isCurrent ? "Spent this month" : "Spent that month"}
+          value={<Num value={mm.spent} format={fmt} />}
+          sub={change === null ? "No data for the month before" : `${change > 0 ? "+" : ""}${change}% vs the month before`}
+          icon={SbIcon.spend(30)}
+          stats={[
+            { label: "Per day", value: fmt(mm.spent / Math.max(1, daysSoFar)) },
+            { label: "Biggest", value: top && top[1] > 0 ? top[0] : "—" },
+            { label: "Bills next 30 days", value: fmt(upcoming.reduce((a, u) => a + u.r.amount, 0)) },
+          ]}
+        />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.3fr_1fr] items-start">
           <Section

@@ -7,7 +7,7 @@ import { LogSheet, type LogPreset } from "../components/LogSheet";
 import { AppsLink } from "../components/Tools";
 import { ShiftNotice } from "../components/ShiftNotice";
 import { tx, bgc } from "../lib/theme";
-import { SubjectBadge } from "../components/fx";
+import { Hero, SubjectBadge } from "../components/fx";
 
 export function Today() {
   const { data, plan, today } = useStore();
@@ -89,7 +89,7 @@ export function Today() {
       <header className="pt-6 pb-3 flex justify-between items-start">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[26px] lg:text-[32px] font-extrabold tracking-tight">
+          <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">
             {greet}
             {data.name ? `, ${data.name}` : ""}
           </h1>
@@ -103,23 +103,25 @@ export function Today() {
       </header>
 
       <div className="flex flex-col gap-3.5">
-        {/* laptop stat cards */}
-        <div className="hidden lg:grid grid-cols-4 gap-3">
-          {[
-            { l: "NEXT EXAM", v: plan.nextExam ? `${plan.nextExam.days} days` : "—", s: plan.nextExam ? `${plan.nextExam.subject.name} · ${fmtShort(plan.nextExam.date)}` : "Add an exam", c: "#B45309" },
-            { l: "TOPICS MASTERED", v: `${plan.totals.mastered} / ${plan.totals.topics}`, s: `${plan.totals.topics ? Math.round((plan.totals.mastered / plan.totals.topics) * 100) : 0}% complete`, c: "#15803D" },
-            { l: "HOURS STILL NEEDED", v: fmtH(plan.totals.workload), s: `${fmtH(plan.totals.capacity)} available before last exam`, c: "#1E3A8A" },
-            { l: "STUDY STREAK", v: `${streak} day${streak === 1 ? "" : "s"}`, s: `${fmtH(week)} of ${fmtH(weekTarget)} this week`, c: "#1E3A8A" },
-          ].map((k) => (
-            <Card key={k.l} className="p-4 flex flex-col gap-1">
-              <span className="text-[11px] font-extrabold text-[var(--tx-475569)] tracking-wide">{k.l}</span>
-              <span className="text-[28px] font-extrabold" style={{ color: tx(k.c) }}>
-                {k.v}
-              </span>
-              <span className="text-xs text-[var(--tx-475569)]">{k.s}</span>
-            </Card>
-          ))}
-        </div>
+        <Hero
+          kicker="Today's plan"
+          value={totalToday === 0 ? "A day off" : doneToday.length === totalToday ? "All done" : `${todays.length} session${todays.length === 1 ? "" : "s"} to go`}
+          sub={
+            totalToday === 0
+              ? "Nothing planned today. Enjoy the break."
+              : doneToday.length === totalToday
+                ? "Everything for today is ticked off. Nice work."
+                : `${fmtH(todays.length * plan.sessionLen)} left today${plan.nextExam ? ` · ${plan.nextExam.subject.name} exam in ${plan.nextExam.days} days` : ""}`
+          }
+          ring={totalToday ? { pct: (doneToday.length / totalToday) * 100, label: `${doneToday.length} of ${totalToday} sessions done today`, caption: `${doneToday.length} of ${totalToday} done` } : undefined}
+          icon={Icon.today(30)}
+          stats={[
+            { label: "Next exam", value: plan.nextExam ? `${plan.nextExam.days} days` : "—" },
+            { label: "Topics mastered", value: `${plan.totals.mastered} / ${plan.totals.topics}` },
+            { label: "Study streak", value: `${streak} day${streak === 1 ? "" : "s"}` },
+            { label: "This week", value: `${fmtH(week)} / ${fmtH(weekTarget)}` },
+          ]}
+        />
 
         {/* phone countdown chips */}
         <section aria-label="Exam countdown" className="flex gap-2 lg:hidden overflow-x-auto">
@@ -152,7 +154,7 @@ export function Today() {
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] items-start">
           <section className="flex flex-col gap-2">
             <div className="flex justify-between items-baseline">
-              <h2 className="m-0 text-[17px] font-extrabold">Today's plan</h2>
+              <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Today's plan</h2>
               <span className="text-[13px] text-[var(--tx-475569)] font-semibold">
                 {doneToday.length} of {totalToday} done{todays.length ? ` · ${fmtH(todays.length * plan.sessionLen)} left` : ""}
               </span>
@@ -204,7 +206,7 @@ export function Today() {
 
           <aside className="flex flex-col gap-3">
             <Card className="p-4 hidden lg:flex flex-col gap-3">
-              <h2 className="m-0 text-[17px] font-extrabold">Exam countdown</h2>
+              <h2 className="m-0 text-[19px] font-extrabold tracking-tight">Exam countdown</h2>
               {exams.map((s) => (
                 <div key={s.subject.id} className="flex flex-col gap-1.5">
                   <div className="flex justify-between items-center">

@@ -142,7 +142,7 @@ export function CwCalendar() {
 
           {(
             <Card className={`p-4 flex flex-col gap-2.5 ${view === "week" ? "lg:col-span-2" : ""}`}>
-              <h2 className="m-0 text-[17px] font-extrabold">{fmtLong(sel)}</h2>
+              <h2 className="m-0 text-[19px] font-extrabold tracking-tight">{fmtLong(sel)}</h2>
               <DayItems d={sel} />
             </Card>
           )}

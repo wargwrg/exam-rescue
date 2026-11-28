@@ -32,9 +32,10 @@ export function AppShell({
   const route = useRoute();
   const routeKey = route.join("/");
   return (
-    <div className={`${TOOL_CLASS[tool]} app-bg min-h-screen lg:flex`}>
+    <div className={`${TOOL_CLASS[tool]} app-bg relative min-h-screen lg:flex`}>
+      <div aria-hidden="true" className="app-glow" />
       {/* laptop sidebar */}
-      <aside className="sidebar hidden lg:flex w-[248px] shrink-0 px-4 py-6 flex-col gap-6 sticky top-0 h-screen overflow-y-auto border-r border-white/5">
+      <aside className="sidebar relative z-[1] hidden lg:flex w-[248px] shrink-0 px-4 py-6 flex-col gap-6 sticky top-0 h-screen overflow-y-auto border-r border-white/5">
         <Logo size={18} product={name} />
         <nav aria-label={name} className="flex flex-col gap-0.5">
           {sidebar.map((t) => {
@@ -60,7 +61,7 @@ export function AppShell({
         </div>
       </aside>
 
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+      <div className="relative z-[1] flex-1 min-w-0 flex flex-col min-h-screen">
         {/* frosted top bar */}
         <header className="glass glass-top sticky top-0 z-30" style={{ paddingTop: "env(safe-area-inset-top)" }}>
           <div className="mx-auto flex h-[52px] w-full max-w-[1100px] items-center gap-3 px-5 lg:px-8">

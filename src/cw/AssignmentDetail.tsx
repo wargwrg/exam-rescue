@@ -137,7 +137,7 @@ export function CwAssignmentDetail({ id }: { id: string }) {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr] items-start">
           <section aria-labelledby="tasks-h" className="flex flex-col gap-2">
             <div className="flex justify-between items-baseline">
-              <h2 id="tasks-h" className="m-0 text-[17px] font-extrabold">
+              <h2 id="tasks-h" className="m-0 text-[19px] font-extrabold tracking-tight">
                 Tasks and milestones
               </h2>
               <span className="text-[13px] text-[var(--tx-475569)] font-semibold">

@@ -6,6 +6,8 @@ import { Card, Icon, PageHeader } from "../components/ui";
 import { AppsLink } from "../components/Tools";
 import { ShiftSheet, JobSheet } from "./Sheets";
 import { Section, Stat, fmtHours, useMoney } from "./ui";
+import { Hero, Num } from "../components/fx";
+import { SbIcon } from "./SbShell";
 
 export function SbWork() {
   const { sb, today, nowMinutes, updateSb } = useStore();
@@ -38,12 +40,19 @@ export function SbWork() {
         }
       />
       <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Stat label="This week" value={fmtHours(week.paidHours)} sub={`${fmt(week.gross)} gross · ${week.shifts} shifts`} />
-          <Stat label="This month" value={fmtHours(month.paidHours)} sub={`${fmt(month.gross)} expected gross`} />
-          <Stat label="Worked so far" value={fmt(monthWorked.gross)} sub={`${fmtHours(monthWorked.paidHours)} this month`} tone="#15803D" />
-          <Stat label="Next month" value={fmt(nm.gross)} sub={`${fmtHours(nm.paidHours)} booked so far`} />
-        </div>
+        <Hero
+          kicker="Work this week"
+          value={fmtHours(week.paidHours)}
+          sub={`${fmt(week.gross)} gross · ${week.shifts} shift${week.shifts === 1 ? "" : "s"}`}
+          ring={month.gross > 0 ? { pct: (monthWorked.gross / month.gross) * 100, label: "Share of this month's pay already worked", caption: "month worked" } : undefined}
+          icon={SbIcon.work(30)}
+          stats={[
+            { label: "This month", value: fmtHours(month.paidHours) },
+            { label: "Worked so far", value: <Num value={monthWorked.gross} format={fmt} /> },
+            { label: "Expected", value: fmt(month.gross) },
+            { label: "Next month", value: fmt(nm.gross) },
+          ]}
+        />
 
         <div className="flex items-center justify-between">
           <button aria-label="Previous week" onClick={() => setOffset(offset - 1)} className="w-11 h-11 flex items-center justify-center">

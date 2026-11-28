@@ -6,6 +6,8 @@ import { Icon, PageHeader } from "../components/ui";
 import { AppsLink } from "../components/Tools";
 import { PaymentSheet } from "./Sheets";
 import { Section, Stat, useMoney } from "./ui";
+import { Hero, Num } from "../components/fx";
+import { SbIcon } from "./SbShell";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -38,12 +40,18 @@ export function SbIncome() {
         }
       />
       <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Stat label="Scheduled this month" value={fmt(mm.scheduledGross)} sub="all shifts this month (gross)" />
-          <Stat label="Worked this month" value={fmt(mm.workedGross)} sub="shifts already done (gross)" tone="#15803D" />
-          <Stat label="Received this month" value={fmt(mm.received)} sub="what reached your account" tone="#15803D" />
-          <Stat label="Still to come" value={fmt(future)} sub="future shifts (gross)" />
-        </div>
+        <Hero
+          kicker="Received this month"
+          value={<Num value={mm.received} format={fmt} />}
+          sub={`${fmt(mm.workedGross)} worked so far · ${fmt(future)} still to come`}
+          ring={mm.scheduledGross > 0 ? { pct: Math.min(100, (mm.workedGross / mm.scheduledGross) * 100), label: "Share of this month's shifts already worked", caption: "month worked" } : undefined}
+          icon={SbIcon.income(30)}
+          stats={[
+            { label: "Scheduled", value: fmt(mm.scheduledGross) },
+            { label: "Worked", value: fmt(mm.workedGross) },
+            { label: "Still to come", value: fmt(future) },
+          ]}
+        />
         {pending > 0 && (
           <div className="bg-[var(--bg-FEF3C7)] text-[var(--tx-78350F)] rounded-xl px-3 py-2.5 text-[13px] font-semibold">
             Worked but not yet recorded as paid: {fmt(pending)}. If you've been paid, record it. If not, it may be on your next payslip.

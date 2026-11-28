@@ -8,7 +8,7 @@ import { CwLogSheet, type CwLogPreset } from "./LogSheet";
 import { AssignmentSheet } from "./AssignmentForm";
 import { LabelBadge, Warning, countdown, countdownTone, dueText, useSubjectColor, fmtDur } from "./ui";
 import { tx, bgc } from "../lib/theme";
-import { Num, SubjectBadge } from "../components/fx";
+import { Hero, Num, SubjectBadge } from "../components/fx";
 
 export function CwDashboard() {
   const { cw, cwPlan, today, sharing, crunch, plan } = useStore();
@@ -66,22 +66,26 @@ export function CwDashboard() {
     <>
       <Header />
       <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {[
-            { l: "ACTIVE", v: t.active, s: "assignments", c: "#1E3A8A" },
-            { l: "COMPLETED", v: t.completed, s: "submitted", c: "#15803D" },
-            { l: "DUE THIS WEEK", v: t.dueThisWeek, s: `by Sun ${fmtShort(addDays(weekStart(today), 6))}`, c: "#B45309" },
-            { l: "OVERDUE", v: t.overdue, s: t.overdue ? "needs action" : "none, nice", c: t.overdue ? "#B91C1C" : "#15803D" },
-          ].map((k) => (
-            <Card key={k.l} className="p-3.5 lg:p-4 flex flex-col gap-0.5">
-              <span className="text-[11px] font-extrabold text-[var(--tx-475569)] tracking-wide">{k.l}</span>
-              <span className="text-[26px] font-extrabold tabular-nums" style={{ color: tx(k.c) }}>
-                <Num value={k.v} />
-              </span>
-              <span className="text-xs text-[var(--tx-475569)]">{k.s}</span>
-            </Card>
-          ))}
-        </div>
+        <Hero
+          kicker={next ? "Next deadline" : "Coursework"}
+          value={next ? countdown(next).replace(/^./, (c) => c.toUpperCase()) : t.active ? "On track" : "All clear"}
+          sub={
+            next ? (
+              <a href={`#/cc/a/${next.assignment.id}`} className="text-white/85 no-underline hover:text-white">
+                <b className="text-white">{next.assignment.title}</b> · {dueText(next)}
+              </a>
+            ) : (
+              "No upcoming deadlines."
+            )
+          }
+          ring={{ pct: t.completionPct, label: `${t.completionPct} percent of all coursework done`, caption: "all coursework" }}
+          stats={[
+            { label: "Active", value: <Num value={t.active} /> },
+            { label: "Due this week", value: <Num value={t.dueThisWeek} /> },
+            { label: "Overdue", value: <Num value={t.overdue} /> },
+            { label: "Submitted", value: <Num value={t.completed} /> },
+          ]}
+        />
 
         <ShiftNotice />
         {warnings.length > 0 && (
@@ -103,7 +107,7 @@ export function CwDashboard() {
           <div className="flex flex-col gap-4">
             <section className="flex flex-col gap-2" aria-labelledby="today-h">
               <div className="flex justify-between items-baseline">
-                <h2 id="today-h" className="m-0 text-[17px] font-extrabold">Today's tasks</h2>
+                <h2 id="today-h" className="m-0 text-[19px] font-extrabold tracking-tight">Today's tasks</h2>
                 <span className="text-[13px] text-[var(--tx-475569)] font-semibold">
                   {fmtDur(todays.reduce((a, s) => a + s.hours, 0))} planned{doneToday.length ? ` · ${fmtDur(doneToday.reduce((a, l) => a + l.hours, 0))} done` : ""}
                 </span>
@@ -174,7 +178,7 @@ export function CwDashboard() {
 
             <Card className="p-4 flex flex-col gap-3">
               <div className="flex justify-between items-baseline">
-                <h2 className="m-0 text-[15px] font-extrabold">Next 7 days</h2>
+                <h2 className="m-0 text-[16px] font-extrabold tracking-tight">Next 7 days</h2>
                 <span className="flex gap-3 text-[11px] text-[var(--tx-475569)]">
                   <span className="flex items-center gap-1">
                     <Dot color="#1D4ED8" /> Coursework
@@ -209,7 +213,7 @@ export function CwDashboard() {
             </Card>
 
             <Card className="p-4 flex flex-col gap-3">
-              <h2 className="m-0 text-[15px] font-extrabold">Progress by assignment</h2>
+              <h2 className="m-0 text-[16px] font-extrabold tracking-tight">Progress by assignment</h2>
               {tracked.length === 0 && <span className="text-sm text-[var(--tx-475569)]">Nothing to show yet.</span>}
               {tracked
                 .slice()
@@ -232,21 +236,10 @@ export function CwDashboard() {
           </div>
 
           <aside className="flex flex-col gap-4">
-            {next && (
-              <Card className="p-4 flex flex-col gap-1.5 border-2 border-[var(--bd-BFDBFE)]">
-                <span className="text-[11px] font-extrabold text-[var(--tx-475569)] tracking-wide">NEXT DEADLINE</span>
-                <a href={`#/cc/a/${next.assignment.id}`} className="text-lg font-extrabold text-[var(--tx-0F172A)] no-underline">
-                  {next.assignment.title}
-                </a>
-                <span className={`text-[28px] font-extrabold ${countdownTone(next)}`}>{countdown(next)}</span>
-                <span className="text-xs text-[var(--tx-475569)]">
-                  {dueText(next)} · {next.pctHours}% done
-                </span>
-              </Card>
-            )}
+
 
             <Card className="p-4 flex flex-col gap-2.5">
-              <h2 className="m-0 text-[15px] font-extrabold">Workload</h2>
+              <h2 className="m-0 text-[16px] font-extrabold tracking-tight">Workload</h2>
               {[
                 ["Hours of work left", fmtDur(t.remaining)],
                 ["Planned this week", fmtDur(t.scheduledThisWeek)],
@@ -273,7 +266,7 @@ export function CwDashboard() {
             </Card>
 
             <Card className="p-4 flex flex-col gap-2.5">
-              <h2 className="m-0 text-[15px] font-extrabold">Upcoming deadlines</h2>
+              <h2 className="m-0 text-[16px] font-extrabold tracking-tight">Upcoming deadlines</h2>
               {upcoming.length === 0 && <span className="text-sm text-[var(--tx-475569)]">No active deadlines.</span>}
               <ol className="list-none m-0 p-0 flex flex-col">
                 {upcoming.slice(0, 6).map((m, i) => (
@@ -297,7 +290,7 @@ export function CwDashboard() {
             </Card>
 
             <Card className="p-4 flex flex-col gap-3">
-              <h2 className="m-0 text-[15px] font-extrabold">Completion</h2>
+              <h2 className="m-0 text-[16px] font-extrabold tracking-tight">Completion</h2>
               <div className="flex items-center gap-3">
                 <span className="text-[30px] font-extrabold text-[var(--tx-1D4ED8)]">{t.completionPct}%</span>
                 <span className="text-xs text-[var(--tx-475569)]">
@@ -333,7 +326,7 @@ export function CwDashboard() {
       <header className="pt-6 pb-3 flex justify-between items-start gap-3">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{fmtLong(today)}</span>
-          <h1 className="m-0 text-[26px] lg:text-[32px] font-extrabold tracking-tight">{hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening"}: here's your coursework</h1>
+          <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">{hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening"}: here's your coursework</h1>
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <button onClick={() => setAdding(true)} className="hidden lg:flex h-11 px-4 rounded-xl bg-[#1D4ED8] text-white font-bold text-sm items-center gap-1.5">

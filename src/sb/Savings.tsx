@@ -7,7 +7,7 @@ import { AppsLink } from "../components/Tools";
 import { askConfirm } from "../components/Confirm";
 import { ContributionSheet, GoalSheet } from "./Sheets";
 import { Section, useMoney } from "./ui";
-import { Num, PercentRing } from "../components/fx";
+import { Hero, Num, PercentRing } from "../components/fx";
 import { EmptyState } from "../components/fx";
 import { SbIcon } from "./SbShell";
 
@@ -44,6 +44,23 @@ export function SbSavings() {
                 Create a goal
               </button>
             }
+          />
+        )}
+        {goals.length > 0 && (
+          <Hero
+            kicker="Saved towards your goals"
+            value={<Num value={goals.reduce((a, x) => a + x.c.saved, 0)} format={fmt} />}
+            sub={`of ${fmt(goals.reduce((a, x) => a + x.g.target, 0))} across ${goals.length} goal${goals.length === 1 ? "" : "s"}`}
+            ring={{
+              pct: Math.min(100, (goals.reduce((a, x) => a + Math.min(x.c.saved, x.g.target), 0) / Math.max(1, goals.reduce((a, x) => a + x.g.target, 0))) * 100),
+              label: "Share of all goals saved",
+              caption: "saved",
+            }}
+            stats={[
+              { label: "Reached", value: `${goals.filter((x) => x.c.done).length}` },
+              { label: "At risk", value: `${goals.filter((x) => x.c.atRisk && !x.c.done).length}` },
+              { label: "Left to save", value: fmt(goals.reduce((a, x) => a + x.c.remaining, 0)) },
+            ]}
           />
         )}
         <div className="stagger grid grid-cols-1 gap-3 lg:grid-cols-2">

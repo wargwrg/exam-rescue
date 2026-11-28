@@ -2,10 +2,10 @@ import { useMemo, useState } from "react";
 import { useStore } from "../lib/store";
 import { go } from "../lib/router";
 import { uid } from "../lib/demo";
-import { Badge, Bar, Dot, Icon, Label, PageHeader, PrimaryButton, Segmented, Sheet, Stepper, inputCls } from "../components/ui";
+import { Badge, Bar, Dot, Icon, Label, PageHeader, PrimaryButton, Segmented, Sheet, Stepper, fmtH, inputCls } from "../components/ui";
 import { StepHeader } from "./SetupExams";
 import type { TopicMetrics } from "../lib/engine";
-import { EmptyState, SubjectBadge, SubjectIcon } from "../components/fx";
+import { EmptyState, Hero, SubjectBadge, SubjectIcon } from "../components/fx";
 
 const RATINGS = [1, 2, 3, 4, 5].map((v) => ({ value: v, label: String(v) }));
 
@@ -56,6 +56,21 @@ export function Topics({ setup = false }: { setup?: boolean }) {
       )}
 
       <div className="flex flex-col gap-2.5">
+        {!setup && (
+          <div className="mb-2">
+            <Hero
+              kicker="Topics mastered"
+              value={`${plan.totals.mastered} of ${plan.totals.topics}`}
+              sub={`${fmtH(plan.totals.workload)} of revision left across ${data.subjects.length} subject${data.subjects.length === 1 ? "" : "s"}`}
+              ring={{ pct: plan.totals.topics ? (plan.totals.mastered / plan.totals.topics) * 100 : 0, label: "Share of topics mastered", caption: "mastered" }}
+              stats={[
+                { label: "High priority", value: `${plan.topics.filter((t) => t.label === "High" && !t.topic.mastered).length}` },
+                { label: "Need fixing", value: `${plan.topics.filter((t) => t.issue).length}` },
+                { label: "Subjects", value: `${data.subjects.length}` },
+              ]}
+            />
+          </div>
+        )}
         <label className="h-11 rounded-xl bg-[var(--bg-FFFFFF)] border border-[var(--bd-E2E8F0)] flex items-center gap-2 px-3 text-[var(--tx-64748B)]">
           {Icon.search()}
           <input aria-label="Search topics" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search topics" className="border-0 outline-none flex-1 text-[15px] bg-transparent text-[var(--tx-0F172A)]" />

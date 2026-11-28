@@ -5,7 +5,7 @@ import { fmtShort } from "../lib/dates";
 import { hoursThisWeek, studyStreak } from "../lib/engine";
 import { Bar, Card, Dot, Icon, Label, PageHeader, Sheet, fmtH, inputCls } from "../components/ui";
 import { tx, bgc } from "../lib/theme";
-import { PercentRing } from "../components/fx";
+import { Hero } from "../components/fx";
 
 export function Progress() {
   const { data, plan, today, update } = useStore();
@@ -32,30 +32,18 @@ export function Progress() {
     <>
       <PageHeader eyebrow={msg} title="Progress" />
       <div className="grid gap-4 lg:grid-cols-2 items-start">
-        <div className="flex flex-col gap-3.5">
-          <section className="sidebar ui-card text-white rounded-2xl p-4 flex items-center gap-4">
-            <PercentRing pct={pct * 100} size={88} stroke={9} color="#22C55E" track="rgba(255,255,255,0.14)" textClass="text-[19px] text-white" label={`${Math.round(pct * 100)} percent of topics mastered`} />
-            <div className="flex flex-col gap-1">
-              <span className="text-lg font-extrabold">
-                {plan.totals.mastered} of {plan.totals.topics} topics mastered
-              </span>
-              <span className="text-[13px] text-[#CBD5E1]">
-                {fmtH(plan.totals.workload)} of revision left · {fmtH(plan.totals.capacity)} available
-              </span>
-            </div>
-          </section>
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              [fmtH(plan.totals.hoursLogged), "studied"],
-              [`${streak} day${streak === 1 ? "" : "s"}`, "streak"],
-              [`${fmtH(week)} / ${fmtH(target)}`, "this week"],
-            ].map(([v, l]) => (
-              <Card key={l} className="px-3 py-2.5 flex flex-col gap-0.5">
-                <span className="text-[17px] font-extrabold">{v}</span>
-                <span className="text-[11px] font-semibold text-[var(--tx-475569)]">{l}</span>
-              </Card>
-            ))}
-          </div>
+        <div className="flex flex-col gap-4">
+          <Hero
+            kicker="Your progress"
+            value={`${plan.totals.mastered} of ${plan.totals.topics}`}
+            sub={`topics mastered · ${fmtH(plan.totals.workload)} of revision left`}
+            ring={{ pct: pct * 100, label: `${Math.round(pct * 100)} percent of topics mastered`, caption: "mastered" }}
+            stats={[
+              { label: "Studied", value: fmtH(plan.totals.hoursLogged) },
+              { label: "Streak", value: `${streak} day${streak === 1 ? "" : "s"}` },
+              { label: "This week", value: `${fmtH(week)} / ${fmtH(target)}` },
+            ]}
+          />
           {target > 0 && week >= target && <p className="m-0 text-sm font-bold text-[var(--tx-15803D)]">Weekly target hit. Great consistency!</p>}
           <Card className="p-4 flex flex-col gap-2.5">
             <h2 className="m-0 text-[15px] font-extrabold">By subject</h2>

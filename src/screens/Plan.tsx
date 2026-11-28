@@ -3,6 +3,7 @@ import { useStore } from "../lib/store";
 import { addDays, dayNum, dayShort, fmtLong, fmtShort, weekStart } from "../lib/dates";
 import { Badge, Card, Dot, Icon, PageHeader, fmtH } from "../components/ui";
 import { tx, bgc } from "../lib/theme";
+import { Hero } from "../components/fx";
 
 export function PlanScreen() {
   const { data, plan, today } = useStore();
@@ -22,9 +23,27 @@ export function PlanScreen() {
       <PageHeader
         eyebrow={`Week of ${fmtShort(start)}`}
         title="Your plan"
-        right={<span className="text-xs font-semibold text-[var(--tx-475569)] text-right">{plan.sessions.filter((s) => s.kind !== "buffer").length} sessions to last exam</span>}
       />
       <div className="flex flex-col gap-4">
+        <Hero
+          kicker="Until your last exam"
+          value={`${plan.sessions.filter((s) => s.kind !== "buffer").length} sessions`}
+          sub={
+            plan.totals.shortfall > 0
+              ? `${fmtH(plan.totals.scheduled)} planned · ${fmtH(plan.totals.shortfall)} won't fit yet`
+              : `${fmtH(plan.totals.scheduled)} planned · everything fits`
+          }
+          ring={{
+            pct: plan.totals.workload > 0 ? Math.min(100, (plan.totals.scheduled / plan.totals.workload) * 100) : 100,
+            label: "Share of the revision you need that fits in your plan",
+            caption: "fits in your time",
+          }}
+          stats={[
+            { label: "This week", value: fmtH(week.reduce((a, d) => a + byDate(d).length * plan.sessionLen, 0)) },
+            { label: "Exams left", value: `${openSubs.length}` },
+            { label: "Next exam", value: plan.nextExam ? `${plan.nextExam.days} days` : "—" },
+          ]}
+        />
         {plan.totals.shortfall > 0 && (
           <div className="bg-[var(--bg-FEE2E2)] text-[var(--tx-7F1D1D)] rounded-xl px-3 py-2.5 text-[13px] font-semibold flex gap-2">
             <span className="text-[var(--tx-DC2626)]">{Icon.alert()}</span>
@@ -77,7 +96,7 @@ export function PlanScreen() {
         <div className="grid gap-4 lg:grid-cols-2 items-start">
           <section className="flex flex-col gap-2">
             <div className="flex justify-between items-baseline">
-              <h2 className="m-0 text-[17px] font-extrabold">{fmtLong(sel)}</h2>
+              <h2 className="m-0 text-[19px] font-extrabold tracking-tight">{fmtLong(sel)}</h2>
               <span className="text-[13px] text-[var(--tx-475569)] font-semibold">
                 {day.length} session{day.length === 1 ? "" : "s"} · {fmtH(day.length * plan.sessionLen)}
               </span>

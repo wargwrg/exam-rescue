@@ -237,10 +237,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 
 export function PageHeader({ eyebrow, title, right }: { eyebrow?: ReactNode; title: string; right?: ReactNode }) {
   return (
-    <header className="pt-7 pb-3 flex justify-between items-end gap-3">
+    <header className="pt-7 pb-5 flex justify-between items-end gap-3">
       <div className="flex flex-col gap-1">
-        {eyebrow && <span className="text-[13px] font-semibold text-[var(--tx-475569)]">{eyebrow}</span>}
-        <h1 className="m-0 text-[26px] lg:text-[32px] font-extrabold tracking-tight">{title}</h1>
+        {eyebrow && <span className="text-[13px] font-semibold text-[var(--accent-text,var(--tx-475569))]">{eyebrow}</span>}
+        <h1 className="m-0 text-[32px] lg:text-[42px] leading-[1.05] font-extrabold tracking-[-0.025em]">{title}</h1>
       </div>
       {right}
     </header>

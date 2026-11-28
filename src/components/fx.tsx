@@ -248,3 +248,67 @@ export function AppearanceRow() {
     </div>
   );
 }
+
+// ---------------------------------------------------------------- hero card
+
+export type HeroStat = { label: string; value: ReactNode };
+
+/** The rich card at the top of a main screen, in the tool's colour. */
+export function Hero({
+  kicker,
+  value,
+  sub,
+  ring,
+  icon,
+  stats,
+  action,
+  children,
+}: {
+  kicker: string;
+  value: ReactNode;
+  sub?: ReactNode;
+  ring?: { pct: number; label: string; caption?: string };
+  icon?: ReactNode;
+  stats?: HeroStat[];
+  action?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="hero relative overflow-hidden rounded-[28px] p-5 text-white lg:p-7">
+      <div className="relative flex items-center gap-5">
+        <div className="min-w-0 flex-1">
+          <p className="m-0 text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/70">{kicker}</p>
+          <div className="mt-2 text-[34px] leading-[1.02] font-extrabold tracking-[-0.02em] tabular-nums lg:text-[46px]">{value}</div>
+          {sub && <div className="mt-2 text-[14px] leading-snug text-white/75 lg:text-[15px]">{sub}</div>}
+          {action && <div className="mt-4">{action}</div>}
+        </div>
+        {ring ? (
+          <div className="flex shrink-0 flex-col items-center gap-1.5">
+            <span className="lg:hidden">
+              <PercentRing pct={ring.pct} size={92} stroke={9} color="#fff" track="rgba(255,255,255,0.16)" textClass="text-[20px] text-white" label={ring.label} />
+            </span>
+            <span className="hidden lg:block">
+              <PercentRing pct={ring.pct} size={118} stroke={10} color="#fff" track="rgba(255,255,255,0.16)" textClass="text-[26px] text-white" label={ring.label} />
+            </span>
+            {ring.caption && <span className="text-[11px] font-semibold text-white/70">{ring.caption}</span>}
+          </div>
+        ) : icon ? (
+          <span aria-hidden="true" className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/15 sm:flex">
+            {icon}
+          </span>
+        ) : null}
+      </div>
+      {stats && stats.length > 0 && (
+        <div className={`relative mt-5 grid grid-cols-2 gap-2 ${stats.length >= 4 ? "lg:grid-cols-4" : stats.length === 3 ? "lg:grid-cols-3" : ""}`}>
+          {stats.map((s) => (
+            <div key={s.label} className="min-w-0 rounded-2xl bg-white/[0.11] px-3.5 py-2.5 ring-1 ring-white/[0.12] backdrop-blur-sm">
+              <div className="truncate text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/65">{s.label}</div>
+              <div className="mt-0.5 truncate text-[17px] font-extrabold tabular-nums lg:text-[19px]">{s.value}</div>
+            </div>
+          ))}
+        </div>
+      )}
+      {children && <div className="relative mt-4">{children}</div>}
+    </section>
+  );
+}

@@ -36,7 +36,39 @@
   color-scheme: dark;
 }
 
+/* softer borders in light mode: depth comes from shadows, not outlines */
+:root,
+[data-theme="light"] {
+  --bd-E2E8F0: rgba(15, 23, 42, 0.07);
+}
+
 /* each tool's colour, set on its shell */
+.tool-er,
+.tool-hub {
+  --hero-from: #1e3a8a;
+  --hero-to: #2563eb;
+}
+.tool-cw {
+  --hero-from: #7c2d12;
+  --hero-to: #d97706;
+}
+.tool-sb {
+  --hero-from: #14532d;
+  --hero-to: #16a34a;
+}
+[data-theme="dark"] .tool-er,
+[data-theme="dark"] .tool-hub {
+  --hero-from: #172554;
+  --hero-to: #1d4ed8;
+}
+[data-theme="dark"] .tool-cw {
+  --hero-from: #7c2d12;
+  --hero-to: #b45309;
+}
+[data-theme="dark"] .tool-sb {
+  --hero-from: #052e16;
+  --hero-to: #15803d;
+}
 .tool-er {
   --accent: #2563eb;
   --accent-text: #1d4ed8;
@@ -156,6 +188,55 @@ button[class~="bg-[var(--bg-FFFFFF)]"][class~="rounded-2xl"]:active,
 
 .sidebar {
   background: var(--sidebar);
+}
+
+/* soft glow in the tool's colour behind the content */
+.app-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(640px circle at 12% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+    radial-gradient(720px circle at 105% 28%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
+    radial-gradient(560px circle at 40% 110%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%);
+}
+[data-theme="dark"] .app-glow {
+  background:
+    radial-gradient(640px circle at 12% -8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    radial-gradient(720px circle at 105% 28%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    radial-gradient(560px circle at 40% 110%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%);
+}
+
+/* hero card: deep gradient in the tool's colour, a soft highlight and a faint grid */
+.hero {
+  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 24px 48px -24px color-mix(in srgb, var(--hero-to) 75%, transparent);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(420px circle at 100% 0%, rgba(255, 255, 255, 0.22), transparent 60%),
+    radial-gradient(360px circle at 0% 120%, rgba(0, 0, 0, 0.22), transparent 60%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image:
+    linear-gradient(#fff 1px, transparent 1px),
+    linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 85% 10%, black 10%, transparent 65%);
+  mask-image: radial-gradient(ellipse at 85% 10%, black 10%, transparent 65%);
+  pointer-events: none;
 }
 
 /* ------------------------------------------------------------------ motion (short, calm, once) */

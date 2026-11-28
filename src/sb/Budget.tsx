@@ -7,6 +7,7 @@ import { AppsLink } from "../components/Tools";
 import { Section, Stat, TONE_BG, parseAmount, useMoney } from "./ui";
 import { EmptyState } from "../components/fx";
 import { SbIcon } from "./SbShell";
+import { Hero, Num } from "../components/fx";
 
 export function SbBudget() {
   const { sb, updateSb, today, nowMinutes } = useStore();
@@ -44,12 +45,18 @@ export function SbBudget() {
     <>
       <PageHeader eyebrow="This month" title="Budget" right={<AppsLink />} />
       <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Stat label="Budgeted" value={fmt(total)} sub={`${lines.length} categories`} />
-          <Stat label="Spent in budget" value={fmt(spentInBudget)} sub={total ? `${Math.round((spentInBudget / total) * 100)}% used` : "set budgets below"} tone="#B45309" />
-          <Stat label="Remaining" value={fmt(total - spentInBudget)} sub={`${monthShare}% of the month gone`} tone={total - spentInBudget < 0 ? "#B91C1C" : "#15803D"} />
-          <Stat label="Outside budgets" value={fmt(unbudgeted)} sub="spending in other categories" />
-        </div>
+        <Hero
+          kicker="Left in your budget"
+          value={<Num value={total - spentInBudget} format={fmt} />}
+          sub={total ? `${fmt(spentInBudget)} of ${fmt(total)} spent · ${monthShare}% of the month gone` : "Set budgets to see how much is left"}
+          ring={total ? { pct: Math.min(100, (spentInBudget / total) * 100), label: "Share of your budget spent", caption: "used" } : undefined}
+          icon={SbIcon.budget(30)}
+          stats={[
+            { label: "Budgeted", value: fmt(total) },
+            { label: "Spent in budget", value: fmt(spentInBudget) },
+            { label: "Outside budgets", value: fmt(unbudgeted) },
+          ]}
+        />
 
         {editing ? (
           <Section title="Set monthly budgets">
