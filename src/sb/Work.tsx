@@ -49,8 +49,6 @@ export function SbWork() {
           stats={[
             { label: "This month", value: fmtHours(month.paidHours) },
             { label: "Worked so far", value: <Num value={monthWorked.gross} format={fmt} /> },
-            { label: "Expected", value: fmt(month.gross) },
-            { label: "Next month", value: fmt(nm.gross) },
           ]}
         />
 

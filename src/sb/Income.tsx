@@ -48,8 +48,6 @@ export function SbIncome() {
           icon={SbIcon.income(30)}
           stats={[
             { label: "Scheduled", value: fmt(mm.scheduledGross) },
-            { label: "Worked", value: fmt(mm.workedGross) },
-            { label: "Still to come", value: fmt(future) },
           ]}
         />
         {pending > 0 && (

@@ -80,10 +80,8 @@ export function CwDashboard() {
           }
           ring={{ pct: t.completionPct, label: `${t.completionPct} percent of all coursework done`, caption: "all coursework" }}
           stats={[
-            { label: "Active", value: <Num value={t.active} /> },
             { label: "Due this week", value: <Num value={t.dueThisWeek} /> },
             { label: "Overdue", value: <Num value={t.overdue} /> },
-            { label: "Submitted", value: <Num value={t.completed} /> },
           ]}
         />
 

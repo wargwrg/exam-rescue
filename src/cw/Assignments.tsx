@@ -59,9 +59,8 @@ export function CwAssignments() {
             sub={`${cwPlan.totals.dueThisWeek} due this week${cwPlan.totals.overdue ? ` · ${cwPlan.totals.overdue} overdue` : ""}`}
             ring={{ pct: cwPlan.totals.completionPct, label: `${cwPlan.totals.completionPct} percent of coursework done`, caption: "done" }}
             stats={[
-              { label: "Submitted", value: `${cwPlan.totals.completed}` },
               { label: "Hours left", value: `${Math.round(cwPlan.assignments.filter((m) => m.active).reduce((a, m) => a + m.remaining, 0))}h` },
-              { label: "Subjects", value: `${subjects.length}` },
+              { label: "Submitted", value: `${cwPlan.totals.completed}` },
             ]}
           />
         </div>

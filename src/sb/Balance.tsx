@@ -46,7 +46,6 @@ export function SbBalance() {
           sub={`${fmtHours(t.committed)} of ${fmtHours(t.usable)} usable hours committed`}
           ring={{ pct: Math.min(100, t.pct), label: `${t.pct} percent of your usable time is committed`, caption: "time committed" }}
           stats={[
-            { label: "Work", value: fmtHours(t.work) },
             { label: "Study", value: `${fmtHours(t.study)} / ${fmtHours(t.studyTarget)}` },
             { label: "Free time", value: fmtHours(Math.max(0, t.free)) },
           ]}

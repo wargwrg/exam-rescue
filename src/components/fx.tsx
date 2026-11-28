@@ -274,11 +274,11 @@ export function Hero({
   children?: ReactNode;
 }) {
   return (
-    <section className="hero relative overflow-hidden rounded-[28px] p-5 text-white lg:p-7">
+    <section className="hero relative overflow-hidden rounded-[28px] p-5 text-white lg:px-7 lg:py-6">
       <div className="relative flex items-center gap-5">
         <div className="min-w-0 flex-1">
           <p className="m-0 text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/70">{kicker}</p>
-          <div className="mt-2 text-[34px] leading-[1.02] font-extrabold tracking-[-0.02em] tabular-nums lg:text-[46px]">{value}</div>
+          <div className="mt-2 text-[32px] leading-[1.02] font-extrabold tracking-[-0.02em] tabular-nums lg:text-[44px]">{value}</div>
           {sub && <div className="mt-2 text-[14px] leading-snug text-white/75 lg:text-[15px]">{sub}</div>}
           {action && <div className="mt-4">{action}</div>}
         </div>
@@ -299,12 +299,12 @@ export function Hero({
         ) : null}
       </div>
       {stats && stats.length > 0 && (
-        <div className={`relative mt-5 grid grid-cols-2 gap-2 ${stats.length >= 4 ? "lg:grid-cols-4" : stats.length === 3 ? "lg:grid-cols-3" : ""}`}>
-          {stats.map((s) => (
-            <div key={s.label} className="min-w-0 rounded-2xl bg-white/[0.11] px-3.5 py-2.5 ring-1 ring-white/[0.12] backdrop-blur-sm">
-              <div className="truncate text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/65">{s.label}</div>
-              <div className="mt-0.5 truncate text-[17px] font-extrabold tabular-nums lg:text-[19px]">{s.value}</div>
-            </div>
+        <div className="relative mt-4 flex flex-wrap gap-1.5 lg:mt-5 lg:gap-2">
+          {stats.slice(0, 2).map((s) => (
+            <span key={s.label} className="glass-chip inline-flex max-w-full items-baseline gap-1.5 rounded-full px-3 py-1.5 text-[12px] lg:px-3.5 lg:text-[13px]">
+              <span className="text-white/70">{s.label}</span>
+              <b className="truncate font-extrabold tabular-nums">{s.value}</b>
+            </span>
           ))}
         </div>
       )}

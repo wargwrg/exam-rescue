@@ -40,7 +40,6 @@ export function Progress() {
             ring={{ pct: pct * 100, label: `${Math.round(pct * 100)} percent of topics mastered`, caption: "mastered" }}
             stats={[
               { label: "Studied", value: fmtH(plan.totals.hoursLogged) },
-              { label: "Streak", value: `${streak} day${streak === 1 ? "" : "s"}` },
               { label: "This week", value: `${fmtH(week)} / ${fmtH(target)}` },
             ]}
           />

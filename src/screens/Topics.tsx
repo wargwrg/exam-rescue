@@ -66,7 +66,6 @@ export function Topics({ setup = false }: { setup?: boolean }) {
               stats={[
                 { label: "High priority", value: `${plan.topics.filter((t) => t.label === "High" && !t.topic.mastered).length}` },
                 { label: "Need fixing", value: `${plan.topics.filter((t) => t.issue).length}` },
-                { label: "Subjects", value: `${data.subjects.length}` },
               ]}
             />
           </div>

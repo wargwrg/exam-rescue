@@ -69,7 +69,6 @@ export function SbExpenses() {
           stats={[
             { label: "Per day", value: fmt(mm.spent / Math.max(1, daysSoFar)) },
             { label: "Biggest", value: top && top[1] > 0 ? top[0] : "—" },
-            { label: "Bills next 30 days", value: fmt(upcoming.reduce((a, u) => a + u.r.amount, 0)) },
           ]}
         />
 

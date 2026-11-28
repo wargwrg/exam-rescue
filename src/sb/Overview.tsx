@@ -54,10 +54,8 @@ export function SbOverview() {
             caption: bal.totals.status === "overloaded" ? "week: overloaded" : bal.totals.status === "tight" ? "week: tight" : "week: balanced",
           }}
           stats={[
-            { label: "Expected income", value: <Num value={o.expectedIncome} format={fmt} /> },
             { label: "Received", value: <Num value={o.mm.received} format={fmt} /> },
             { label: "Spent", value: <Num value={o.mm.spent} format={fmt} /> },
-            { label: "Still to come", value: <Num value={o.pendingIncome} format={fmt} /> },
           ]}
         />
 

@@ -91,15 +91,15 @@ export function AppShell({
           </div>
         </header>
 
-        <main key={routeKey} className="screen-enter flex-1 w-full max-w-[1100px] mx-auto px-5 lg:px-8 pb-28 lg:pb-12">
+        <main key={routeKey} className="screen-enter flex-1 w-full max-w-[1100px] mx-auto px-5 lg:px-8 pb-32 lg:pb-12">
           {children}
         </main>
 
-        {/* phone tab bar */}
+        {/* phone tab bar: a floating glass capsule */}
         <nav
           aria-label={name}
-          className="glass glass-bottom lg:hidden fixed bottom-0 inset-x-0 h-[76px] flex justify-around items-start pt-2 z-40"
-          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+          className="glass-float lg:hidden fixed inset-x-3 z-40 flex h-[66px] items-center justify-around rounded-[26px] px-1.5"
+          style={{ bottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
         >
           {tabs.map((t) => {
             const on = tabActive === t.key;
@@ -108,15 +108,10 @@ export function AppShell({
                 key={t.key}
                 onClick={() => go(t.path)}
                 aria-current={on ? "page" : undefined}
-                className={`relative flex flex-col items-center gap-1 min-w-14 min-h-11 pt-1.5 text-[11px] transition-colors ${on ? "font-bold" : "font-medium text-[var(--tx-64748B)]"}`}
-                style={on ? { color: "var(--accent-text)" } : undefined}
+                className={`relative flex h-[54px] min-w-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[20px] text-[11px] transition-colors duration-300 ${on ? "font-bold" : "font-medium text-[var(--tx-64748B)]"}`}
+                style={on ? { color: "var(--accent-text)", background: "var(--accent-soft)" } : undefined}
               >
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-0 h-[3px] rounded-full transition-all duration-300 ${on ? "w-6 opacity-100" : "w-0 opacity-0"}`}
-                  style={{ background: "var(--accent)" }}
-                />
-                {t.icon()}
+                {t.icon(21)}
                 <span>{t.label}</span>
               </button>
             );

@@ -53,7 +53,6 @@ export function SbBudget() {
           icon={SbIcon.budget(30)}
           stats={[
             { label: "Budgeted", value: fmt(total) },
-            { label: "Spent in budget", value: fmt(spentInBudget) },
             { label: "Outside budgets", value: fmt(unbudgeted) },
           ]}
         />

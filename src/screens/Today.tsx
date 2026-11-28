@@ -111,14 +111,12 @@ export function Today() {
               ? "Nothing planned today. Enjoy the break."
               : doneToday.length === totalToday
                 ? "Everything for today is ticked off. Nice work."
-                : `${fmtH(todays.length * plan.sessionLen)} left today${plan.nextExam ? ` · ${plan.nextExam.subject.name} exam in ${plan.nextExam.days} days` : ""}`
+                : `${fmtH(todays.length * plan.sessionLen)} of revision left today`
           }
           ring={totalToday ? { pct: (doneToday.length / totalToday) * 100, label: `${doneToday.length} of ${totalToday} sessions done today`, caption: `${doneToday.length} of ${totalToday} done` } : undefined}
           icon={Icon.today(30)}
           stats={[
             { label: "Next exam", value: plan.nextExam ? `${plan.nextExam.days} days` : "—" },
-            { label: "Topics mastered", value: `${plan.totals.mastered} / ${plan.totals.topics}` },
-            { label: "Study streak", value: `${streak} day${streak === 1 ? "" : "s"}` },
             { label: "This week", value: `${fmtH(week)} / ${fmtH(weekTarget)}` },
           ]}
         />

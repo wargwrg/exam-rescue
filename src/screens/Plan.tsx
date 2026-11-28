@@ -40,7 +40,6 @@ export function PlanScreen() {
           }}
           stats={[
             { label: "This week", value: fmtH(week.reduce((a, d) => a + byDate(d).length * plan.sessionLen, 0)) },
-            { label: "Exams left", value: `${openSubs.length}` },
             { label: "Next exam", value: plan.nextExam ? `${plan.nextExam.days} days` : "—" },
           ]}
         />

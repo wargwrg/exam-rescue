@@ -57,9 +57,8 @@ export function SbSavings() {
               caption: "saved",
             }}
             stats={[
-              { label: "Reached", value: `${goals.filter((x) => x.c.done).length}` },
-              { label: "At risk", value: `${goals.filter((x) => x.c.atRisk && !x.c.done).length}` },
               { label: "Left to save", value: fmt(goals.reduce((a, x) => a + x.c.remaining, 0)) },
+              { label: "Reached", value: `${goals.filter((x) => x.c.done).length}` },
             ]}
           />
         )}
