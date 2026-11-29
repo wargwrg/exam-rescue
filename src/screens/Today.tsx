@@ -8,6 +8,7 @@ import { AppsLink } from "../components/Tools";
 import { ShiftNotice } from "../components/ShiftNotice";
 import { tx, bgc } from "../lib/theme";
 import { Hero, SubjectBadge, perDay } from "../components/fx";
+import { FirstRunTips } from "../components/FirstRunTips";
 
 export function Today() {
   const { data, plan, today } = useStore();
@@ -103,6 +104,7 @@ export function Today() {
       </header>
 
       <div className="flex flex-col gap-3.5">
+        <FirstRunTips tool="er" />
         <Hero
           kicker="Today's plan"
           icon={Icon.today(16)}

@@ -12,5 +12,5 @@ export const LEGAL = {
   email: env.VITE_SUPPORT_EMAIL || "support@clutchup.org",
   /** Days after buying in which a student can ask for a full refund. */
   refundDays: Number(env.VITE_REFUND_DAYS) || 14,
-  updated: "22 November 2026",
+  updated: "29 November 2026",
 };

@@ -9,6 +9,7 @@ import { ExpenseSheet, ShiftSheet } from "./Sheets";
 import { useAcademic } from "./Academic";
 import { tx, bgc } from "../lib/theme";
 import { Hero, Num, PercentRing, perDay } from "../components/fx";
+import { FirstRunTips } from "../components/FirstRunTips";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -44,6 +45,7 @@ export function SbOverview() {
       </header>
 
       <div className="flex flex-col gap-4">
+        <FirstRunTips tool="sb" />
         <Hero
           kicker="Left this month"
           icon={Icon.dashboard(16)}

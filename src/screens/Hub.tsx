@@ -1,7 +1,7 @@
 // Clutch Up! home: every tool, the student's account and billing in one place.
 import { useState } from "react";
 import { useStore } from "../lib/store";
-import { DEMO_MODE, TRIAL_DAYS, signOut, type ProductAccess } from "../lib/backend";
+import { DEMO_MODE, OWNER_EMAIL, TRIAL_DAYS, signOut, type ProductAccess } from "../lib/backend";
 import { OFFERS, PASS_MONTHS, type ToolId } from "../lib/pricing";
 import { fmtShort, toISO } from "../lib/dates";
 import { go } from "../lib/router";
@@ -12,14 +12,15 @@ import { PaidReturn } from "../sb/Unlock";
 import { LegalLinks } from "./Legal";
 import { AppearanceRow } from "../components/fx";
 import { InstallApp } from "../components/InstallApp";
+import { InviteFriends, ReferralWelcome } from "../components/Invite";
 import { Icon } from "../components/ui";
 import { SbIcon } from "../sb/SbShell";
 
 const TOOL_CLS: Record<ToolId, string> = { "exam-rescue": "tool-er", coursework: "tool-cw", balance: "tool-sb" };
 const TOOL_ICON: Record<ToolId, React.ReactNode> = { "exam-rescue": Icon.plan(22), coursework: Icon.topics(22), balance: SbIcon.balance(22) };
 
-export function accessText(a: ProductAccess | null): { text: string; tone: "green" | "amber" | "red" | "grey" } {
-  if (!a || a.kind === "none") return { text: `Not started · ${TRIAL_DAYS}-day free trial`, tone: "grey" };
+export function accessText(a: ProductAccess | null, bonusDays = 0): { text: string; tone: "green" | "amber" | "red" | "grey" } {
+  if (!a || a.kind === "none") return { text: `Not started · ${TRIAL_DAYS + bonusDays}-day free trial`, tone: "grey" };
   if (a.kind === "paid") return { text: `Active until ${fmtShort(toISO(new Date(a.until)))} ${a.until.slice(0, 4)}`, tone: "green" };
   if (a.kind === "trial") return { text: `Free trial · ${a.daysLeft > 1 ? `${a.daysLeft} days left` : `${a.hoursLeft}h left`}`, tone: "amber" };
   return { text: "Trial ended", tone: "red" };
@@ -93,9 +94,10 @@ export function Hub() {
         </div>
       </header>
       <main className="screen-enter relative z-[1] max-w-[920px] mx-auto px-5 lg:px-8 pb-16 flex flex-col gap-7">
+        <ReferralWelcome />
         <section aria-label="Tools" className="stagger grid gap-3 lg:grid-cols-3">
           {tools.map((t) => {
-            const s = accessText(t.a);
+            const s = accessText(t.a, account?.bonusDays ?? 0);
             return (
               <Card key={t.id} className={`${TOOL_CLS[t.id]} relative overflow-hidden p-5 flex flex-col gap-3`}>
                 <span aria-hidden="true" className="glass-circle flex h-12 w-12 items-center justify-center rounded-full text-white">
@@ -115,13 +117,15 @@ export function Hub() {
           })}
         </section>
 
+        <InviteFriends />
+
         <section aria-labelledby="billing" className="flex flex-col gap-2">
           <h2 id="billing" className="m-0 text-[19px] font-extrabold tracking-tight">
             Passes & billing
           </h2>
           <Card className="divide-y divide-[var(--bd-E2E8F0)]">
             {tools.map((t) => {
-              const s = accessText(t.a);
+              const s = accessText(t.a, account?.bonusDays ?? 0);
               return (
                 <div key={t.id} className="p-4 flex flex-wrap items-center gap-3">
                   <div className="flex-1 min-w-[180px] flex flex-col gap-0.5">
@@ -145,6 +149,15 @@ export function Hub() {
           <h2 id="acct" className="m-0 text-[19px] font-extrabold tracking-tight">
             Account
           </h2>
+          {account?.email === OWNER_EMAIL && (
+            <a href="#/stats" className="ui-card rounded-2xl border border-[var(--bd-E2E8F0)] bg-[var(--bg-FFFFFF)] p-4 flex items-center justify-between no-underline text-inherit">
+              <span className="flex flex-col gap-0.5">
+                <span className="text-[15px] font-bold">Stats</span>
+                <span className="text-xs text-[var(--tx-475569)]">Sign-ups, trials and passes. Only you can see this.</span>
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
           <Card className="p-4">
             <AppearanceRow />
           </Card>

@@ -59,6 +59,11 @@ function Terms() {
         Checkout is handled by Stripe, which acts as the reseller (merchant of record) for these purchases. Stripe takes your payment, charges the right tax and
         emails your receipt. Its own buyer terms apply to the payment itself. We never see or store your card details.
       </p>
+      <H>Invite bonus</H>
+      <p>
+        When a friend joins with your invite link, they get 7 extra free days and you get 7 extra days on your tools, for up to 5 friends. Invites are for real people
+        you know: we may remove bonus days that come from fake or duplicate accounts. Bonus days have no cash value.
+      </p>
       <H>Your account</H>
       <p>
         Keep your sign-in details to yourself; a pass is for one person. You must give a real email address. If you are under 18, ask a parent or guardian before
@@ -102,6 +107,9 @@ function Privacy() {
         <li><b>Coursework Command:</b> your assignments, deadlines, tasks and progress.</li>
         <li><b>Student Balance:</b> the shifts, pay, income, expenses, budgets and savings goals you enter.</li>
         <li><b>Purchases:</b> which passes you bought and when they end. Stripe gives us a payment reference, never your card details.</li>
+        <li><b>Invites:</b> if you joined with a friend's invite link, which account invited you, so both of you get your bonus days.</li>
+        <li><b>Emails we sent you:</b> which trial reminder emails you've had, so you never get the same one twice.</li>
+        <li><b>Visit statistics:</b> anonymous counts of page visits (such as which page and country), without cookies and without identifying you.</li>
       </ul>
       <p className="mt-2">We don't use advertising or tracking cookies, and we never sell your data.</p>
       <H>Why we use it</H>
@@ -109,10 +117,16 @@ function Privacy() {
         Only to run the tools you signed up for: to save your data, build your plans, show which tools you can use and answer you when you contact us. The legal basis
         is our contract with you (providing the service) and, for payment records, our legal duty to keep accounts.
       </p>
+      <p className="mt-2">
+        During a free trial we may email you once before it ends and once after it ends, to remind you. Every reminder has an unsubscribe link, and you can also
+        email <Mail /> to stop them. Sign-in emails are only sent when you ask for them. We use anonymous visit statistics to see which pages are useful and to improve
+        the site (our legitimate interest).
+      </p>
       <H>Who processes it for us</H>
       <ul className="list-disc pl-5 space-y-1">
         <li><b>Supabase</b>: database and sign-in. Your data is stored in Frankfurt, Germany (EU).</li>
-        <li><b>Vercel</b>: hosts the website.</li>
+        <li><b>Vercel</b>: hosts the website and counts anonymous visits (Vercel Web Analytics).</li>
+        <li><b>Resend</b>: sends our emails (sign-in links and trial reminders).</li>
         <li><b>Stripe</b>: payments, receipts and refunds.</li>
         <li><b>Google</b>: only if you choose "Sign in with Google".</li>
       </ul>

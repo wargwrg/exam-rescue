@@ -37,7 +37,7 @@ export default defineConfig({
         globIgnores: ["og.png"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/_vercel\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,

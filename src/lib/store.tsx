@@ -165,8 +165,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const startCourseworkTrial = useCallback(() => startTrial("coursework"), [startTrial]);
 
   const access = account ? accessOf(account) : null;
-  const cwAccess: ProductAccess = account ? productAccess(account.products.coursework) : { kind: "none" };
-  const sbAccess: ProductAccess = account ? productAccess(account.products.balance) : { kind: "none" };
+  const cwAccess: ProductAccess = account ? productAccess(account.products.coursework, account.bonusDays) : { kind: "none" };
+  const sbAccess: ProductAccess = account ? productAccess(account.products.balance, account.bonusDays) : { kind: "none" };
   const erUsable = usable(access) && data.setupDone;
   const cwUsable = cw.setupDone && usable(cwAccess);
   const sbSync = sb.setupDone && sb.prefs.syncStudyPlans && usable(sbAccess);

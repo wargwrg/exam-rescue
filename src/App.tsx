@@ -20,6 +20,8 @@ import { DEMO_MODE, demoGrant, hasStoredSession, offerLink, takeNextRoute, takeP
 import { AppSkeleton } from "./components/fx";
 import { OFFERS } from "./lib/pricing";
 import { go } from "./lib/router";
+import { Stats } from "./screens/Stats";
+import { OWNER_EMAIL } from "./lib/backend";
 
 export default function App() {
   const { loading, error, account, setAccount, data, access, cw, sb } = useStore();
@@ -73,6 +75,7 @@ export default function App() {
   if (!account) return page === "cc" ? <Welcome product="coursework" /> : page === "sb" ? <Welcome product="balance" /> : <Welcome />;
 
   // Clutch Up! home and Coursework Command have their own access rules, so they come before Exam Rescue's
+  if (page === "stats" && account.email === OWNER_EMAIL) return <Stats />;
   if (page === "hub" && arg === "paid") return <HubPaid />;
   if (page === "hub") return <Hub />;
   if (page === "cc") return <CwApp sub={parts[1]} arg={parts[2]} />;

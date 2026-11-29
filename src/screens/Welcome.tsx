@@ -1,7 +1,7 @@
 // Sign-up page for every Clutch Up! tool: pitch and sign-up, an interactive preview, how it works,
 // pricing (pick a pass before signing up; checkout opens right after sign-in), FAQ.
 import { useState, type ReactNode } from "react";
-import { DEMO_MODE, TRIAL_DAYS, demoGrant, sendMagicLink, setNextRoute, setPendingOffer, signInWithGoogle, startLocalTrial } from "../lib/backend";
+import { DEMO_MODE, GOOGLE_SIGNIN, TRIAL_DAYS, demoGrant, pendingRef, sendMagicLink, setNextRoute, setPendingOffer, signInWithGoogle, startLocalTrial } from "../lib/backend";
 import { OFFERS, PASS_MONTHS, PRICES, TOOL_NAMES, money, type OfferId, type ToolId } from "../lib/pricing";
 import { LEGAL } from "../lib/legal";
 import { useStore } from "../lib/store";
@@ -343,12 +343,15 @@ const GoogleG = () => (
  * Email or Google sign-up, right on the page. The same form signs existing students in.
  * With `offer`, the chosen pass opens in checkout straight after sign-in.
  */
+const REF_DAYS = 7;
+
 function SignUpCard({ product, offer, bare = false, onPickBundle }: { product: Product; offer?: OfferId; bare?: boolean; onPickBundle?: () => void }) {
   const [mode, setMode] = useState<"new" | "existing">("new");
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [friend] = useState(() => !!pendingRef());
   const c = COPY[product];
   const fieldId = offer ? "email-buy" : "email";
 
@@ -414,7 +417,12 @@ function SignUpCard({ product, offer, bare = false, onPickBundle }: { product: P
     <div className={card}>
       {!offer && (
         <>
-          <p className="m-0 text-[17px] font-bold">{mode === "new" ? `Start your free ${TRIAL_DAYS}-day trial` : "Welcome back"}</p>
+          {mode === "new" && friend && (
+            <p className="m-0 mb-3 inline-flex items-center gap-1.5 self-start rounded-full bg-[#ECFDF5] px-3 py-1 text-[12px] font-bold text-[#047857]">
+              🎁 A friend invited you: {REF_DAYS} extra free days
+            </p>
+          )}
+          <p className="m-0 text-[17px] font-bold">{mode === "new" ? `Start your free ${TRIAL_DAYS + (friend ? REF_DAYS : 0)}-day trial` : "Welcome back"}</p>
           <p className="m-0 mt-1 text-[13px] text-[#64748B]">
             {mode === "new" ? "No card, no password. Just your email." : "We'll email you a link to sign in. No password needed."}
           </p>
@@ -451,16 +459,20 @@ function SignUpCard({ product, offer, bare = false, onPickBundle }: { product: P
         )}
       </form>
 
-      <div className="my-3 flex items-center gap-3 text-xs text-[#94A3B8]">
-        <span className="h-px flex-1 bg-[#E2E8F0]" />
-        or
-        <span className="h-px flex-1 bg-[#E2E8F0]" />
-      </div>
+      {GOOGLE_SIGNIN && (
+        <>
+          <div className="my-3 flex items-center gap-3 text-xs text-[#94A3B8]">
+            <span className="h-px flex-1 bg-[#E2E8F0]" />
+            or
+            <span className="h-px flex-1 bg-[#E2E8F0]" />
+          </div>
 
-      <button type="button" onClick={google} className="flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-[#CBD5E1] bg-white text-[15px] font-semibold text-[#0F172A] hover:bg-[#F8FAFC]">
-        <GoogleG />
-        Continue with Google
-      </button>
+          <button type="button" onClick={google} className="flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-[#CBD5E1] bg-white text-[15px] font-semibold text-[#0F172A] hover:bg-[#F8FAFC]">
+            <GoogleG />
+            Continue with Google
+          </button>
+        </>
+      )}
 
       {err && (
         <p role="alert" className="m-0 mt-3 text-sm text-[#B91C1C]">

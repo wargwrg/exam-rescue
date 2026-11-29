@@ -8,6 +8,8 @@ import { OFFERS, type OfferId, type ToolId } from "./pricing";
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const TRIAL_DAYS = 3;
+/** Show "Continue with Google"? Only once Google sign-in is switched on in Supabase (Authentication → Providers → Google). */
+export const GOOGLE_SIGNIN = false;
 // Kept for older screens; prices and links now live in pricing.ts.
 export const CHECKOUT_URL = OFFERS["exam-rescue"].url;
 export const PRICE_LABEL = OFFERS["exam-rescue"].label;
@@ -36,6 +38,8 @@ export interface Account {
   sb: unknown | null;
   /** Access records for products other than Exam Rescue. */
   products: Partial<Record<NewProduct, ProductRecord>>;
+  /** Extra free days (from referrals) added to every tool's trial. */
+  bonusDays?: number;
 }
 
 const LS_ACCOUNT = "clutchup.account.v1";
@@ -108,6 +112,16 @@ async function fetchOrCreateRow(user: User): Promise<Account> {
     if (e2) throw e2;
     row = created;
   }
+  // Arrived through a friend's link? Claim the referral once (the server checks it's a new account).
+  const ref = takeRef();
+  if (ref) {
+    const { data: res } = await sb.rpc("claim_referral", { p_code: ref });
+    if (res === "ok") {
+      lsSet(LS_REF_RESULT, { at: Date.now() });
+      const { data: again } = await sb.from("accounts").select("*").eq("user_id", user.id).maybeSingle();
+      if (again) row = again;
+    }
+  }
   return {
     userId: user.id,
     email: user.email ?? null,
@@ -117,8 +131,74 @@ async function fetchOrCreateRow(user: User): Promise<Account> {
     cw: cwRow.data?.data ?? null,
     sb: sbRow.data?.data ?? null,
     products,
+    bonusDays: Number(row.bonus_days) || 0,
   };
 }
+
+// ------------------------------------------------------------------ referrals
+const LS_REF = "clutchup.ref";
+const LS_REF_RESULT = "clutchup.refResult";
+const REF_RE = /^[A-HJ-NP-Z2-9]{6}$/;
+
+/** Reads ?ref=CODE (or #/r/CODE) from the address once and keeps it until the student signs in. */
+export function captureRef() {
+  try {
+    const q = new URLSearchParams(window.location.search).get("ref");
+    const h = window.location.hash.match(/^#\/r\/([A-Za-z0-9]{6})/)?.[1];
+    const code = (q || h || "").toUpperCase();
+    if (REF_RE.test(code)) {
+      lsSet(LS_REF, { code, at: Date.now() });
+      if (q) {
+        const u = new globalThis.URL(window.location.href);
+        u.searchParams.delete("ref");
+        window.history.replaceState(null, "", u.toString());
+      }
+      if (h) window.location.hash = "#/";
+    }
+  } catch {
+    /* ignore */
+  }
+}
+/** A friend's code waiting to be claimed (kept for 14 days). */
+export function pendingRef(): string | null {
+  const r = lsGet<{ code: string; at: number }>(LS_REF);
+  return r && Date.now() - r.at < 14 * 86400000 ? r.code : null;
+}
+function takeRef(): string | null {
+  const c = pendingRef();
+  lsSet(LS_REF, null);
+  return c;
+}
+/** True once, right after a referral gave this student bonus days. */
+export function takeReferralWelcome(): boolean {
+  const r = lsGet<{ at: number }>(LS_REF_RESULT);
+  if (!r) return false;
+  lsSet(LS_REF_RESULT, null);
+  return Date.now() - r.at < 86400000;
+}
+export interface MyReferral {
+  code: string;
+  link: string;
+  rewarded: number;
+  max: number;
+  days: number;
+}
+export async function myReferral(): Promise<MyReferral | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc("my_referral");
+  if (error || !data) return null;
+  const r = (Array.isArray(data) ? data[0] : data) as { code: string; rewarded: number; max_rewards: number; days: number };
+  if (!r?.code) return null;
+  return { code: r.code, link: `https://www.clutchup.org/?ref=${r.code}`, rewarded: r.rewarded, max: r.max_rewards, days: r.days };
+}
+
+/** Owner-only numbers (the server refuses everyone else). */
+export async function ownerStats(): Promise<Record<string, unknown> | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc("owner_stats");
+  return error ? null : (data as Record<string, unknown>);
+}
+export const OWNER_EMAIL = "julianjborg10@gmail.com";
 
 /** Demo mode only: start a local trial without an account. */
 export function startLocalTrial(): Account {
@@ -315,15 +395,15 @@ export type Access = { kind: "paid"; until: string } | { kind: "trial"; daysLeft
 /** Access to a newer product: "none" means the student hasn't opened it yet (no trial started). */
 export type ProductAccess = Access | { kind: "none" };
 
-export function productAccess(rec: ProductRecord | undefined): ProductAccess {
+export function productAccess(rec: ProductRecord | undefined, bonusDays = 0): ProductAccess {
   if (!rec || (!rec.trialStartedAt && !rec.paidUntil)) return { kind: "none" };
-  return accessOf({ trialStartedAt: rec.trialStartedAt ?? new Date(0).toISOString(), paidUntil: rec.paidUntil });
+  return accessOf({ trialStartedAt: rec.trialStartedAt ?? new Date(0).toISOString(), paidUntil: rec.paidUntil, bonusDays: rec.trialStartedAt ? bonusDays : 0 });
 }
 
-export function accessOf(a: Pick<Account, "trialStartedAt" | "paidUntil">): Access {
+export function accessOf(a: Pick<Account, "trialStartedAt" | "paidUntil" | "bonusDays">): Access {
   const now = Date.now();
   if (a.paidUntil && Date.parse(a.paidUntil) > now) return { kind: "paid", until: a.paidUntil };
-  const end = Date.parse(a.trialStartedAt) + TRIAL_DAYS * 86400000;
+  const end = Date.parse(a.trialStartedAt) + (TRIAL_DAYS + (a.bonusDays ?? 0)) * 86400000;
   if (end > now) {
     const ms = end - now;
     return { kind: "trial", daysLeft: Math.ceil(ms / 86400000), hoursLeft: Math.ceil(ms / 3600000) };

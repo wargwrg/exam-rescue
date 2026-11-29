@@ -9,6 +9,7 @@ import { AssignmentSheet } from "./AssignmentForm";
 import { LabelBadge, Warning, countdown, countdownTone, dueText, useSubjectColor, fmtDur } from "./ui";
 import { tx, bgc } from "../lib/theme";
 import { Hero, Num, SubjectBadge, perDay } from "../components/fx";
+import { FirstRunTips } from "../components/FirstRunTips";
 
 export function CwDashboard() {
   const { cw, cwPlan, today, sharing, crunch, plan } = useStore();
@@ -66,6 +67,7 @@ export function CwDashboard() {
     <>
       <Header />
       <div className="flex flex-col gap-4">
+        <FirstRunTips tool="cw" />
         <Hero
           kicker={next ? "Next deadline" : "Coursework"}
           icon={Icon.flag(16)}
