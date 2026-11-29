@@ -100,6 +100,7 @@ function layout(o: { preheader: string; title: string; intro: string; button: st
 }
 
 /** Subject + HTML for one email. Exported so it can be previewed and tested. */
+/** The discount (promo) only goes in the "trial ended" email, as a reason to come back. */
 export function buildEmail(kind: Kind, tools: Tool[], unsubscribe: string, promo?: { code: string; text: string }) {
   const names = listNames(tools);
   const one = tools.length === 1;
@@ -115,7 +116,7 @@ export function buildEmail(kind: Kind, tools: Tool[], unsubscribe: string, promo
         intro: `Your free trial of <b>${esc(names)}</b> ends in less than a day. Get a pass now and ${esc(what)} keeps going without a gap.`,
         button: one ? `Keep ${TOOL_NAME[tools[0]]}` : "See my passes",
         href,
-        after: `One payment for 12 months. No subscription, nothing renews, and there's a 14-day money-back guarantee. Everything you've set up stays exactly as it is.${promoLine ? `<br><br>${promoLine}` : ""}`,
+        after: "One payment for 12 months. No subscription, nothing renews, and there's a 14-day money-back guarantee. Everything you've set up stays exactly as it is.",
         note: "You're getting this because you started a free trial on clutchup.org.",
         unsubscribe,
       }),

@@ -47,6 +47,7 @@ describe("trial emails", () => {
     expect(e.html).toContain("https://www.clutchup.org/#/unlock");
     expect(e.html).toContain("https://x/unsub");
     expect(e.html).toContain("CLUTCH10");
+    expect(buildEmail("trial_ending", ["exam-rescue"], "u", { code: "CLUTCH10", text: "x" }).html).not.toContain("CLUTCH10");
   });
   it("makes stable, user-specific unsubscribe tokens", () => {
     expect(unsubscribeToken("a", "s")).toBe(unsubscribeToken("a", "s"));
