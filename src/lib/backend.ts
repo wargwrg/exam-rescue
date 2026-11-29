@@ -9,7 +9,7 @@ const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const TRIAL_DAYS = 3;
 /** Show "Continue with Google"? Only once Google sign-in is switched on in Supabase (Authentication → Providers → Google). */
-export const GOOGLE_SIGNIN = false;
+export const GOOGLE_SIGNIN = true;
 // Kept for older screens; prices and links now live in pricing.ts.
 export const CHECKOUT_URL = OFFERS["exam-rescue"].url;
 export const PRICE_LABEL = OFFERS["exam-rescue"].label;
